@@ -1,0 +1,137 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Twitter: Código-Fonte de twitter-PDS-2/backend/include/usuario.hpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Twitter<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Trabalho de PDS2 - 2025-2-DCC-204-TN1-grupo2</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.14.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',false);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a href="dir_ed546027e0b8a90d0ed0abd339566f5d.html">twitter-PDS-2</a></li><li class="navelem"><a href="dir_2480d471c272e08444197e83dd03b42b.html">backend</a></li><li class="navelem"><a href="dir_03ee940520554382e7f0b5424819d892.html">include</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div id="doc-content">
+<div class="header">
+  <div class="headertitle"><div class="title">usuario.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="usuario_8hpp.html">Ir para a documentação desse arquivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef USUARIO_HPP</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define USUARIO_HPP</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &quot;<a class="code" href="post_8hpp.html">post.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="foldopen" id="foldopen00008" data-start="{" data-end="};">
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno"><a class="line" href="class_usuario.html">    8</a></span><span class="keyword">class </span><a class="code hl_function" href="class_usuario.html#ace1f5e465bf2e2243ba60e62716b4d50">Usuario</a> {</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>    <span class="keywordtype">int</span> id;</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>    std::string nome;</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>    std::string email;</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>    std::string senha;</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>    std::string nickname;</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    std::vector&lt;int&gt; seguidores;</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>    std::vector&lt;int&gt; seguindo;</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="class_usuario.html#ace1f5e465bf2e2243ba60e62716b4d50">   19</a></span>    <a class="code hl_function" href="class_usuario.html#ace1f5e465bf2e2243ba60e62716b4d50">Usuario</a>(<span class="keywordtype">int</span> <span class="keywordtype">id</span>, std::string nome, std::string email, std::string senha);</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="class_usuario.html#a654c2014a73c6361cbcf40af60098229">   21</a></span>    <span class="keywordtype">int</span> <a class="code hl_function" href="class_usuario.html#a654c2014a73c6361cbcf40af60098229">getId</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="class_usuario.html#a7ecc74b7950190ce12e3cd6cc551238b">   22</a></span>    std::string <a class="code hl_function" href="class_usuario.html#a7ecc74b7950190ce12e3cd6cc551238b">getNome</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="class_usuario.html#a0c21683626e3f095d4ca366bd8289362">   23</a></span>    std::string <a class="code hl_function" href="class_usuario.html#a0c21683626e3f095d4ca366bd8289362">getNickname</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="class_usuario.html#a4a20c0d7a5bbc9fea6b0efef97d4d0d8">   25</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_usuario.html#a4a20c0d7a5bbc9fea6b0efef97d4d0d8">criarPost</a>(<span class="keyword">const</span> std::string&amp; conteudo);</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="class_usuario.html#a0a9ac0b92461372e6e10023df9626bbf">   26</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_usuario.html#a0a9ac0b92461372e6e10023df9626bbf">removerPost</a>(<span class="keywordtype">int</span> postId);</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="class_usuario.html#a8d9ddadf13640e49808dfd6e424e2669">   27</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_usuario.html#a8d9ddadf13640e49808dfd6e424e2669">editarPerfil</a>(<span class="keyword">const</span> std::string&amp; novoNome);</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="class_usuario.html#a8fe382695581723c2d6eba76ce896fa8">   28</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_usuario.html#a8fe382695581723c2d6eba76ce896fa8">seguirUsuario</a>(<span class="keywordtype">int</span> idUsuario);</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="class_usuario.html#ac460b61d7f2c8254de547b081149e5ea">   29</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_usuario.html#ac460b61d7f2c8254de547b081149e5ea">deixarDeSeguir</a>(<span class="keywordtype">int</span> idUsuario);</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="class_usuario.html#a9c4c5799af57ed3f34969e1b2bc635f1">   30</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_usuario.html#a9c4c5799af57ed3f34969e1b2bc635f1">adicionarSeguidor</a>(<span class="keywordtype">int</span> idSeguidor);</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="class_usuario.html#a5a6df8fafae0d0e3a2ef4abbe2924650">   31</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_usuario.html#a5a6df8fafae0d0e3a2ef4abbe2924650">removerSeguidor</a>(<span class="keywordtype">int</span> idSeguidor);</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>};</div>
+</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aclass_usuario_html_a0a9ac0b92461372e6e10023df9626bbf"><div class="ttname"><a href="class_usuario.html#a0a9ac0b92461372e6e10023df9626bbf">Usuario::removerPost</a></div><div class="ttdeci">void removerPost(int postId)</div></div>
+<div class="ttc" id="aclass_usuario_html_a0c21683626e3f095d4ca366bd8289362"><div class="ttname"><a href="class_usuario.html#a0c21683626e3f095d4ca366bd8289362">Usuario::getNickname</a></div><div class="ttdeci">std::string getNickname() const</div></div>
+<div class="ttc" id="aclass_usuario_html_a4a20c0d7a5bbc9fea6b0efef97d4d0d8"><div class="ttname"><a href="class_usuario.html#a4a20c0d7a5bbc9fea6b0efef97d4d0d8">Usuario::criarPost</a></div><div class="ttdeci">void criarPost(const std::string &amp;conteudo)</div></div>
+<div class="ttc" id="aclass_usuario_html_a5a6df8fafae0d0e3a2ef4abbe2924650"><div class="ttname"><a href="class_usuario.html#a5a6df8fafae0d0e3a2ef4abbe2924650">Usuario::removerSeguidor</a></div><div class="ttdeci">void removerSeguidor(int idSeguidor)</div></div>
+<div class="ttc" id="aclass_usuario_html_a654c2014a73c6361cbcf40af60098229"><div class="ttname"><a href="class_usuario.html#a654c2014a73c6361cbcf40af60098229">Usuario::getId</a></div><div class="ttdeci">int getId() const</div></div>
+<div class="ttc" id="aclass_usuario_html_a7ecc74b7950190ce12e3cd6cc551238b"><div class="ttname"><a href="class_usuario.html#a7ecc74b7950190ce12e3cd6cc551238b">Usuario::getNome</a></div><div class="ttdeci">std::string getNome() const</div></div>
+<div class="ttc" id="aclass_usuario_html_a8d9ddadf13640e49808dfd6e424e2669"><div class="ttname"><a href="class_usuario.html#a8d9ddadf13640e49808dfd6e424e2669">Usuario::editarPerfil</a></div><div class="ttdeci">void editarPerfil(const std::string &amp;novoNome)</div></div>
+<div class="ttc" id="aclass_usuario_html_a8fe382695581723c2d6eba76ce896fa8"><div class="ttname"><a href="class_usuario.html#a8fe382695581723c2d6eba76ce896fa8">Usuario::seguirUsuario</a></div><div class="ttdeci">void seguirUsuario(int idUsuario)</div></div>
+<div class="ttc" id="aclass_usuario_html_a9c4c5799af57ed3f34969e1b2bc635f1"><div class="ttname"><a href="class_usuario.html#a9c4c5799af57ed3f34969e1b2bc635f1">Usuario::adicionarSeguidor</a></div><div class="ttdeci">void adicionarSeguidor(int idSeguidor)</div></div>
+<div class="ttc" id="aclass_usuario_html_ac460b61d7f2c8254de547b081149e5ea"><div class="ttname"><a href="class_usuario.html#ac460b61d7f2c8254de547b081149e5ea">Usuario::deixarDeSeguir</a></div><div class="ttdeci">void deixarDeSeguir(int idUsuario)</div></div>
+<div class="ttc" id="aclass_usuario_html_ace1f5e465bf2e2243ba60e62716b4d50"><div class="ttname"><a href="class_usuario.html#ace1f5e465bf2e2243ba60e62716b4d50">Usuario::Usuario</a></div><div class="ttdeci">Usuario(int id, std::string nome, std::string email, std::string senha)</div></div>
+<div class="ttc" id="apost_8hpp_html"><div class="ttname"><a href="post_8hpp.html">post.hpp</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Gerado por&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Twitter: Código-Fonte de twitter-PDS-2/backend/include/sistema.hpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Twitter<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Trabalho de PDS2 - 2025-2-DCC-204-TN1-grupo2</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.14.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',false);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a href="dir_ed546027e0b8a90d0ed0abd339566f5d.html">twitter-PDS-2</a></li><li class="navelem"><a href="dir_2480d471c272e08444197e83dd03b42b.html">backend</a></li><li class="navelem"><a href="dir_03ee940520554382e7f0b5424819d892.html">include</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div id="doc-content">
+<div class="header">
+  <div class="headertitle"><div class="title">sistema.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="sistema_8hpp.html">Ir para a documentação desse arquivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef SISTEMA_HPP</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define SISTEMA_HPP</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &quot;<a class="code" href="usuario_8hpp.html">usuario.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &quot;<a class="code" href="post_8hpp.html">post.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &quot;<a class="code" href="timeline_8hpp.html">timeline.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;<a class="code" href="gerenciador_de_dados_8hpp.html">gerenciadorDeDados.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="autenticacao_8hpp.html">autenticacao.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="foldopen" id="foldopen00011" data-start="{" data-end="};">
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno"><a class="line" href="class_sistema.html">   11</a></span><span class="keyword">class </span><a class="code hl_function" href="class_sistema.html#a815b07845ef6b03247b239333fe75e28">Sistema</a> {</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>    std::vector&lt;Usuario&gt; usuarios;</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>    std::vector&lt;Post&gt; posts;</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    <a class="code hl_class" href="class_autenticador.html">Autenticador</a> autenticador;</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>    <a class="code hl_class" href="class_gerenciador_dados.html">GerenciadorDados</a> gerenciador;</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="class_sistema.html#a815b07845ef6b03247b239333fe75e28">   19</a></span>    <a class="code hl_function" href="class_sistema.html#a815b07845ef6b03247b239333fe75e28">Sistema</a>();</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="class_sistema.html#aa6017b8fde8827379ffdd271c344511d">   21</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_sistema.html#aa6017b8fde8827379ffdd271c344511d">registrarUsuario</a>(<span class="keyword">const</span> std::string&amp; nome, <span class="keyword">const</span> std::string&amp; email, <span class="keyword">const</span> std::string&amp; senha);</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="class_sistema.html#aa262a4a770b2a2cea4b2c5937f87de82">   22</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_sistema.html#aa262a4a770b2a2cea4b2c5937f87de82">login</a>(<span class="keyword">const</span> std::string&amp; email, <span class="keyword">const</span> std::string&amp; senha);</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="class_sistema.html#a1fbddea49dc7d9635538e63dd74defa8">   23</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_sistema.html#a1fbddea49dc7d9635538e63dd74defa8">logout</a>();</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="class_sistema.html#a29309df195032fe300d6c285a4c1f5c1">   25</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_sistema.html#a29309df195032fe300d6c285a4c1f5c1">criarPost</a>(<span class="keyword">const</span> std::string&amp; conteudo);</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="class_sistema.html#af1e936d9ce9c5a4f2f26f512084ce98b">   26</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_sistema.html#af1e936d9ce9c5a4f2f26f512084ce98b">deletarPost</a>(<span class="keywordtype">int</span> postId);</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="class_sistema.html#aa89dcaa3cd8b5070762ed2f8dd0d1c0f">   27</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_sistema.html#aa89dcaa3cd8b5070762ed2f8dd0d1c0f">carregarPosts</a>();</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="class_sistema.html#ae89cd4fdce7e440148d17306dd6c5724">   28</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_sistema.html#ae89cd4fdce7e440148d17306dd6c5724">curtirPost</a>(<span class="keywordtype">int</span> postId);</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="class_sistema.html#af9fad791d477db8eda40c48871b655ba">   29</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_sistema.html#af9fad791d477db8eda40c48871b655ba">comentarPost</a>(<span class="keywordtype">int</span> postId, <span class="keyword">const</span> std::string&amp; texto);</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="class_sistema.html#a415796d30edfaffffa1748e04f7db7ec">   30</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_sistema.html#a415796d30edfaffffa1748e04f7db7ec">removerComentario</a>(<span class="keywordtype">int</span> postId, <span class="keywordtype">int</span> comentarioId);</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="class_sistema.html#a515a83edd2e4316db384ffc5b1daff19">   32</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_sistema.html#a515a83edd2e4316db384ffc5b1daff19">carregarDados</a>();</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="class_sistema.html#a5339fcb70db0fed14a46e0eeee31618b">   33</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_sistema.html#a5339fcb70db0fed14a46e0eeee31618b">salvarDados</a>();</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="class_sistema.html#a7e3d7ae188f04fa71399c25b3c00754d">   35</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_sistema.html#a7e3d7ae188f04fa71399c25b3c00754d">mostrarTimelineGlobal</a>();</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="class_sistema.html#a2d9cf6bdbf51d578bc8b9f1edd46e33d">   36</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_sistema.html#a2d9cf6bdbf51d578bc8b9f1edd46e33d">mostrarTimelineSeguindo</a>();</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>};</div>
+</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aautenticacao_8hpp_html"><div class="ttname"><a href="autenticacao_8hpp.html">autenticacao.hpp</a></div></div>
+<div class="ttc" id="aclass_autenticador_html"><div class="ttname"><a href="class_autenticador.html">Autenticador</a></div><div class="ttdef"><b>Definição</b> autenticacao.hpp:7</div></div>
+<div class="ttc" id="aclass_gerenciador_dados_html"><div class="ttname"><a href="class_gerenciador_dados.html">GerenciadorDados</a></div><div class="ttdef"><b>Definição</b> gerenciadorDeDados.hpp:8</div></div>
+<div class="ttc" id="aclass_sistema_html_a1fbddea49dc7d9635538e63dd74defa8"><div class="ttname"><a href="class_sistema.html#a1fbddea49dc7d9635538e63dd74defa8">Sistema::logout</a></div><div class="ttdeci">void logout()</div></div>
+<div class="ttc" id="aclass_sistema_html_a29309df195032fe300d6c285a4c1f5c1"><div class="ttname"><a href="class_sistema.html#a29309df195032fe300d6c285a4c1f5c1">Sistema::criarPost</a></div><div class="ttdeci">void criarPost(const std::string &amp;conteudo)</div></div>
+<div class="ttc" id="aclass_sistema_html_a2d9cf6bdbf51d578bc8b9f1edd46e33d"><div class="ttname"><a href="class_sistema.html#a2d9cf6bdbf51d578bc8b9f1edd46e33d">Sistema::mostrarTimelineSeguindo</a></div><div class="ttdeci">void mostrarTimelineSeguindo()</div></div>
+<div class="ttc" id="aclass_sistema_html_a415796d30edfaffffa1748e04f7db7ec"><div class="ttname"><a href="class_sistema.html#a415796d30edfaffffa1748e04f7db7ec">Sistema::removerComentario</a></div><div class="ttdeci">void removerComentario(int postId, int comentarioId)</div></div>
+<div class="ttc" id="aclass_sistema_html_a515a83edd2e4316db384ffc5b1daff19"><div class="ttname"><a href="class_sistema.html#a515a83edd2e4316db384ffc5b1daff19">Sistema::carregarDados</a></div><div class="ttdeci">void carregarDados()</div></div>
+<div class="ttc" id="aclass_sistema_html_a5339fcb70db0fed14a46e0eeee31618b"><div class="ttname"><a href="class_sistema.html#a5339fcb70db0fed14a46e0eeee31618b">Sistema::salvarDados</a></div><div class="ttdeci">void salvarDados()</div></div>
+<div class="ttc" id="aclass_sistema_html_a7e3d7ae188f04fa71399c25b3c00754d"><div class="ttname"><a href="class_sistema.html#a7e3d7ae188f04fa71399c25b3c00754d">Sistema::mostrarTimelineGlobal</a></div><div class="ttdeci">void mostrarTimelineGlobal()</div></div>
+<div class="ttc" id="aclass_sistema_html_a815b07845ef6b03247b239333fe75e28"><div class="ttname"><a href="class_sistema.html#a815b07845ef6b03247b239333fe75e28">Sistema::Sistema</a></div><div class="ttdeci">Sistema()</div></div>
+<div class="ttc" id="aclass_sistema_html_aa262a4a770b2a2cea4b2c5937f87de82"><div class="ttname"><a href="class_sistema.html#aa262a4a770b2a2cea4b2c5937f87de82">Sistema::login</a></div><div class="ttdeci">void login(const std::string &amp;email, const std::string &amp;senha)</div></div>
+<div class="ttc" id="aclass_sistema_html_aa6017b8fde8827379ffdd271c344511d"><div class="ttname"><a href="class_sistema.html#aa6017b8fde8827379ffdd271c344511d">Sistema::registrarUsuario</a></div><div class="ttdeci">void registrarUsuario(const std::string &amp;nome, const std::string &amp;email, const std::string &amp;senha)</div></div>
+<div class="ttc" id="aclass_sistema_html_aa89dcaa3cd8b5070762ed2f8dd0d1c0f"><div class="ttname"><a href="class_sistema.html#aa89dcaa3cd8b5070762ed2f8dd0d1c0f">Sistema::carregarPosts</a></div><div class="ttdeci">void carregarPosts()</div></div>
+<div class="ttc" id="aclass_sistema_html_ae89cd4fdce7e440148d17306dd6c5724"><div class="ttname"><a href="class_sistema.html#ae89cd4fdce7e440148d17306dd6c5724">Sistema::curtirPost</a></div><div class="ttdeci">void curtirPost(int postId)</div></div>
+<div class="ttc" id="aclass_sistema_html_af1e936d9ce9c5a4f2f26f512084ce98b"><div class="ttname"><a href="class_sistema.html#af1e936d9ce9c5a4f2f26f512084ce98b">Sistema::deletarPost</a></div><div class="ttdeci">void deletarPost(int postId)</div></div>
+<div class="ttc" id="aclass_sistema_html_af9fad791d477db8eda40c48871b655ba"><div class="ttname"><a href="class_sistema.html#af9fad791d477db8eda40c48871b655ba">Sistema::comentarPost</a></div><div class="ttdeci">void comentarPost(int postId, const std::string &amp;texto)</div></div>
+<div class="ttc" id="agerenciador_de_dados_8hpp_html"><div class="ttname"><a href="gerenciador_de_dados_8hpp.html">gerenciadorDeDados.hpp</a></div></div>
+<div class="ttc" id="apost_8hpp_html"><div class="ttname"><a href="post_8hpp.html">post.hpp</a></div></div>
+<div class="ttc" id="atimeline_8hpp_html"><div class="ttname"><a href="timeline_8hpp.html">timeline.hpp</a></div></div>
+<div class="ttc" id="ausuario_8hpp_html"><div class="ttname"><a href="usuario_8hpp.html">usuario.hpp</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Gerado por&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>
