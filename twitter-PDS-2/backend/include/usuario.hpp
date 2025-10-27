@@ -22,6 +22,8 @@ public:
     std::string getNome() const;
     std::string getNickname() const;
 
+    int get_num_seguindo() const;
+
     void criarPost(const std::string& conteudo);
     void removerPost(int postId);
     void editarPerfil(const std::string& novoNome);

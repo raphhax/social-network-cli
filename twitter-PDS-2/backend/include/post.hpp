@@ -21,6 +21,8 @@ public:
     int getAutorId() const;
     std::string getConteudo() const;
 
+    int getContagemComentarios() const;
+
     void adicionarCurtida(int idUsuario);
     void removerCurtida(int idUsuario);
     void adicionarComentario(const Comentario& comentario);
