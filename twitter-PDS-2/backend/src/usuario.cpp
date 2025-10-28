@@ -1,14 +1,13 @@
 #include "usuario.hpp"
 
 
-Usuario::Usuario(int id, std::string nome, std::string email, std::string senha) {
+Usuario::Usuario(int id, std::string nome, std::string email, std::string senha)
+    : id(id), nome(nome), email(email), senha(senha) {}
 
-}
 
-
-int Usuario::getId() const { return 0; }
-std::string Usuario::getNome() const { return ""; } 
-std::string Usuario::getNickname() const { return ""; }
+int Usuario::getId() const { return id; }
+std::string Usuario::getNome() const { return nome; } 
+std::string Usuario::getNickname() const { return nickname; }
 
 
 void Usuario::criarPost(const std::string& conteudo) {}
