@@ -1,7 +1,13 @@
 #include "timeline.hpp"
 
-Timeline::Timeline(int idUsuario) {}
-void Timeline::atualizarTimeline() {}
-void Timeline::mostrarPostsGerais() const {}
-void Timeline::mostrarPostsSeguindo(const std::vector<int>& idsSeguindo) const {}
-void Timeline::mostrarPerfilUsuario(int idUsuario) const {}
+Timeline::Timeline(int idUsuario) {
+    this->idUsuario = idUsuario;
+}
+
+void Timeline::adicionarPost(const Post& post) {
+    this->postsVisiveis.insert(this->postsVisiveis.begin(), post);
+}
+
+const std::vector<Post>& Timeline::getPostsVisiveis() const {
+    return this->postsVisiveis;
+}

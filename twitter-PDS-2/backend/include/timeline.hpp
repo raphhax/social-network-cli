@@ -11,11 +11,8 @@ private:
 
 public:
     Timeline(int idUsuario);
-
-    void atualizarTimeline();
-    void mostrarPostsGerais() const;
-    void mostrarPostsSeguindo(const std::vector<int>& idsSeguindo) const;
-    void mostrarPerfilUsuario(int idUsuario) const;
+    void adicionarPost(const Post& post);
+    const std::vector<Post>& getPostsVisiveis() const;
 };
 
 #endif
