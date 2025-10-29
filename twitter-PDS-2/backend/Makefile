@@ -1,9 +1,6 @@
 CC = g++
 CFLAGS = -std=c++17 -Wall -Wextra -g -Iinclude -D__USE_MINGW_ANSI_STDIO=1
-
 TEST_EXEC = build/testador
-
-
 
 build/usuario.o: src/usuario.cpp include/usuario.hpp
 	$(CC) $(CFLAGS) -c src/usuario.cpp -o build/usuario.o
@@ -33,9 +30,10 @@ build/twitter.o: src/twitter.cpp include/twitter.hpp
 	$(CC) $(CFLAGS) -c src/twitter.cpp -o build/twitter.o
 
 
-
-
 # testes
+# OBSERVACAO DOS NOSSSOS TESTES:
+# Os demais testes, alem desses abaixo, estao aptos a funcionar quando criarmos usuarios nos proximos posts,
+# portanto, por enquanto, sao obsoletos. Apenas os testes abaixo funcionam, sendo expandidos em 19 testes ao todo
 build/teste_main.o: test/teste_main.cpp
 	$(CC) $(CFLAGS) -c test/teste_main.cpp -o build/teste_main.o
 
@@ -57,7 +55,6 @@ $(TEST_EXEC): build/usuario.o build/post.o build/comentario.o build/curtida.o \
               build/timeline.o build/twitter.o \
               build/teste_main.o build/teste_usuario.o build/teste_timeline.o build/teste_post.o build/teste_comentario.o
 	$(CC) $(CFLAGS) -o $(TEST_EXEC) $^
-
 
 
 
