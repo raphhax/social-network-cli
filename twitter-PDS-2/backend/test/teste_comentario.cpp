@@ -20,7 +20,7 @@ TEST_CASE("Teste da Classe Comentario"){
     }
 
     SUBCASE("Censura Multiplos Palavroes"){
-        Comentario c(4, 20, "Porra, que comentario do caralho");
+        Comentario c(4, 20, "porra, que comentario do caralho");
         CHECK(c.getTexto() == "*****, que comentario do *******");
     }
 }

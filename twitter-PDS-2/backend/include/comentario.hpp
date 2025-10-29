@@ -9,10 +9,10 @@ private:
     int id;
     int idAutor;
     std::string texto;
+    std::string censurar(const std::string& textoOriginal);
 
 public:
-    Comentario(int id, int idAutor, const std::string& textoInicial);
-
+    Comentario(int id, int idAutor, const std::string& texto);
     int getId() const;
     int getAutorId() const;
     std::string getTexto() const;

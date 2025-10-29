@@ -1,68 +1,70 @@
-# Adiciona esta linha para evitar o erro 'Nothing to be done'
-.PHONY: all test coverage clean
+CC = g++
+CFLAGS = -std=c++17 -Wall -Wextra -g -Iinclude -D__USE_MINGW_ANSI_STDIO=1
 
-# Define o compilador
-CXX = g++
+TEST_EXEC = build/testador
 
-# Define as flags de compilação
-# -pthread foi removido, pois desativamos as threads no doctest
-CXXFLAGS = -std=c++17 -Wall -Wextra -g -Iinclude -D__USE_MINGW_ANSI_STDIO=1
 
-# Flags de cobertura (para o gcovr)
-COV_FLAGS = -fprofile-arcs -ftest-coverage
 
-# Nome do executável de testes
-TEST_RUNNER = testador
+build/usuario.o: src/usuario.cpp include/usuario.hpp
+	$(CC) $(CFLAGS) -c src/usuario.cpp -o build/usuario.o
 
-# Lista de arquivos fonte (.cpp) do seu programa
-SRCS = src/usuario.cpp \
-       src/post.cpp \
-       src/comentario.cpp \
-       src/curtida.cpp \
-       src/autenticacao.cpp \
-       src/gerenciadorDeDados.cpp \
-       src/sistema.cpp \
-       src/timeline.cpp \
-       src/twitter.cpp
+build/post.o: src/post.cpp include/post.hpp include/comentario.hpp
+	$(CC) $(CFLAGS) -c src/post.cpp -o build/post.o
 
-# Lista de arquivos fonte (.cpp) dos seus testes
-TEST_SRCS = test/teste_main.cpp \
-            test/teste_usuario.cpp \
-            test/teste_post.cpp
+build/comentario.o: src/comentario.cpp include/comentario.hpp
+	$(CC) $(CFLAGS) -c src/comentario.cpp -o build/comentario.o
 
-# Converte listas de .cpp para .o (arquivos objeto), mantendo os caminhos
-OBJS = $(SRCS:.cpp=.o)
-TEST_OBJS = $(TEST_SRCS:.cpp=.o)
+build/curtida.o: src/curtida.cpp include/curtida.hpp
+	$(CC) $(CFLAGS) -c src/curtida.cpp -o build/curtida.o
 
-# Target principal: compila o testador
-all: $(TEST_RUNNER)
+build/autenticacao.o: src/autenticacao.cpp include/autenticacao.hpp include/usuario.hpp
+	$(CC) $(CFLAGS) -c src/autenticacao.cpp -o build/autenticacao.o
 
-# Regra para linkar o executável de testes
-# A LINHA ABAIXO DEVE COMEÇAR COM UM TAB
-$(TEST_RUNNER): $(OBJS) $(TEST_OBJS)
-	$(CXX) $(CXXFLAGS) -o $(TEST_RUNNER) $(OBJS) $(TEST_OBJS)
+build/gerenciadorDeDados.o: src/gerenciadorDeDados.cpp include/gerenciadorDeDados.hpp
+	$(CC) $(CFLAGS) -c src/gerenciadorDeDados.cpp -o build/gerenciadorDeDados.o
 
-# Regra genérica para compilar qualquer arquivo .cpp para .o
-# A LINHA ABAIXO DEVE COMEÇAR COM UM TAB
-%.o: %.cpp
-	$(CXX) $(CXXFLAGS) -c $< -o $@
+build/sistema.o: src/sistema.cpp include/sistema.hpp
+	$(CC) $(CFLAGS) -c src/sistema.cpp -o build/sistema.o
 
-# Target para rodar os testes
-# A LINHA ABAIXO DEVE COMEÇAR COM UM TAB
+build/timeline.o: src/timeline.cpp include/timeline.hpp
+	$(CC) $(CFLAGS) -c src/timeline.cpp -o build/timeline.o
+
+build/twitter.o: src/twitter.cpp include/twitter.hpp
+	$(CC) $(CFLAGS) -c src/twitter.cpp -o build/twitter.o
+
+
+
+
+# testes
+build/teste_main.o: test/teste_main.cpp
+	$(CC) $(CFLAGS) -c test/teste_main.cpp -o build/teste_main.o
+
+build/teste_usuario.o: test/teste_usuario.cpp include/usuario.hpp
+	$(CC) $(CFLAGS) -c test/teste_usuario.cpp -o build/teste_usuario.o
+
+build/teste_post.o: test/teste_post.cpp include/post.hpp
+	$(CC) $(CFLAGS) -c test/teste_post.cpp -o build/teste_post.o
+
+build/teste_comentario.o: test/teste_comentario.cpp include/comentario.hpp
+	$(CC) $(CFLAGS) -c test/teste_comentario.cpp -o build/teste_comentario.o
+
+build/teste_timeline.o: test/teste_timeline.cpp include/timeline.hpp include/post.hpp
+	$(CC) $(CFLAGS) -c test/teste_timeline.cpp -o build/teste_timeline.o
+
+
+$(TEST_EXEC): build/usuario.o build/post.o build/comentario.o build/curtida.o \
+              build/autenticacao.o build/gerenciadorDeDados.o build/sistema.o \
+              build/timeline.o build/twitter.o \
+              build/teste_main.o build/teste_usuario.o build/teste_timeline.o build/teste_post.o build/teste_comentario.o
+	$(CC) $(CFLAGS) -o $(TEST_EXEC) $^
+
+
+
+
+all: $(TEST_EXEC)
+
 test: all
-	./$(TEST_RUNNER)
+	./$(TEST_EXEC)
 
-# Target para gerar o relatório de cobertura
-# AS 4 LINHAS ABAIXO DEVEM COMEÇAR COM UM TAB
-coverage:
-	$(MAKE) clean
-	$(MAKE) all CXXFLAGS="$(CXXFLAGS) $(COV_FLAGS)"
-	./$(TEST_RUNNER)
-	gcovr -r . --print-summary --txt
-	gcovr -r . --html --html-details -o coverage.html
-	@echo "Relatório de cobertura gerado em coverage.html"
-
-# Target para limpar os arquivos compilados e de cobertura
-# A LINHA ABAIXO DEVE COMEÇAR COM UM TAB
 clean:
-	rm -f $(TEST_RUNNER) src/*.o test/*.o *.gcno *.gcda *.html
+	rm -f build/*.o $(TEST_EXEC)
