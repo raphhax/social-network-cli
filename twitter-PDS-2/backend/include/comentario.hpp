@@ -2,6 +2,7 @@
 #define COMENTARIO_HPP
 
 #include <string>
+#include <stdexcept>
 
 class Comentario {
 private:
@@ -10,7 +11,7 @@ private:
     std::string texto;
 
 public:
-    Comentario(int id, int idAutor, const std::string& texto);
+    Comentario(int id, int idAutor, const std::string& textoInicial);
 
     int getId() const;
     int getAutorId() const;
