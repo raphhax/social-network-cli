@@ -2,6 +2,8 @@ CC = g++
 CFLAGS = -std=c++17 -Wall -Wextra -g -Iinclude -D__USE_MINGW_ANSI_STDIO=1
 TEST_EXEC = build/testador
 
+#Excluir curtidas
+
 build/usuario.o: src/usuario.cpp include/usuario.hpp
 	$(CC) $(CFLAGS) -c src/usuario.cpp -o build/usuario.o
 
