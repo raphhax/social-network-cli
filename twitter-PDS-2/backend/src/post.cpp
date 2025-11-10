@@ -1,7 +1,10 @@
 #include "post.hpp"
-#include <algorithm> // Adicionado para a função de censura
+#include <algorithm> 
+#include <stdexcept>
 
 static const std::string palavroes[] = {"caralho", "porra"};
+static const int MAX_CHAR_POST = 280;
+static const int MIN_CHAR_POST = 1;
 
 std::string Post::censurar(const std::string& textoOriginal) {
     std::string resultado = textoOriginal;
@@ -15,8 +18,17 @@ std::string Post::censurar(const std::string& textoOriginal) {
     return resultado;
 }
 
-Post::Post(int id, int idAutor, const std::string& conteudo): id(id), idAutor(idAutor), conteudo(conteudo)
-{}
+Post::Post(int id, int idAutor, const std::string& conteudo): id(id), idAutor(idAutor) {
+    if (conteudo.empty() || conteudo.length() < MIN_CHAR_POST) {
+        throw std::invalid_argument("O conteudo do post nao pode ser vazio.");
+    }
+    if (conteudo.length() > MAX_CHAR_POST) {
+        throw std::invalid_argument("O post excedeu o limite de caracteres.");
+    }
+    this->conteudo = censurar(conteudo);
+}
+
+
 
 //int Post::getId() const { return 0; }
 //int Post::getAutorId() const { return 0; }
