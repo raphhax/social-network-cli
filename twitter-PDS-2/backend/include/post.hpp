@@ -3,6 +3,8 @@
 
 #include <string>
 #include <vector>
+#include <stdexcept> // Adicionado
+#include <algorithm> // Adicionado
 #include "comentario.hpp"
 
 class Post {
@@ -13,6 +15,7 @@ private:
     std::vector<int> curtidas;
     std::vector<Comentario> comentarios;
     std::string dataHora;
+    std::string censurar(const std::string& textoOriginal); 
 
 public:
     Post(int id, int idAutor, const std::string& conteudo);
