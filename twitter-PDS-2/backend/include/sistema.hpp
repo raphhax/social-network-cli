@@ -18,22 +18,22 @@ private:
 public:
     Sistema();
 
-    void registrarUsuario(const std::string& nome, const std::string& email, const std::string& senha);
-    void login(const std::string& email, const std::string& senha);
-    void logout();
+    //void registrarUsuario(const std::string& nome, const std::string& email, const std::string& senha); // nao usada ainda
+    //void login(const std::string& email, const std::string& senha); // nao usada ainda
+    //void logout(); // nao usada ainda
 
     void criarPost(const std::string& conteudo);
-    void deletarPost(int postId);
-    void carregarPosts();
+    //void deletarPost(int postId); // nao usada ainda
+    //void carregarPosts();// nao usada ainda
     void curtirPost(int postId);
-    void comentarPost(int postId, const std::string& texto);
-    void removerComentario(int postId, int comentarioId);
+    void comentarPost(int postId, const std::string& texto); 
+    // void removerComentario(int postId, int comentarioId); // nao usada ainda
 
     void carregarDados();
     void salvarDados();
 
     void mostrarTimelineGlobal();
-    void mostrarTimelineSeguindo();
+    // void mostrarTimelineSeguindo(); // nao usada ainda
 };
 
 #endif
