@@ -2,7 +2,7 @@
 #include <algorithm> 
 #include <stdexcept>
 
-static const std::string palavroes[] = {"caralho", "porra"};
+static const std::string palavroes[] = {"caralho", "porra", "pika", "merda", "bosta", "desgraça", "inferno", "buceta", "puta", "arrombado", "foda", "fodase"};
 static const int MAX_CHAR_POST = 280;
 static const int MIN_CHAR_POST = 1;
 
