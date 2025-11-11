@@ -18,7 +18,17 @@ int main()
 
     std::string comando;
     bool ativo = 1;
-
+    int id_usuario;
+    std::string nome_usuario;
+    std::string email_usuario;
+    std::cout << "Bem vindo ao Twitter PDS2!" << std::endl;
+    std::cout << "Digite seu ID: " << std::endl;
+    std::cin >> id_usuario;
+    std::cout << "Digite seu nome: " << std::endl;
+    std::cin >> nome_usuario;
+    std::cout << "Digite seu email: " << std::endl;
+    std::cin >> email_usuario;
+    Usuario usuario(id_usuario, nome_usuario, email_usuario);
     while (ativo)
     {
         std::cout << "\nComandos disponiveis: \n"
