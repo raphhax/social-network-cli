@@ -11,7 +11,7 @@
 #include "autenticacao.hpp"
 
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
-//#include "doctest.h"
+// #include "doctest.h"
 
 int main()
 {
@@ -21,8 +21,9 @@ int main()
 
     while (ativo)
     {
-        std::cout << "\nComandos disponiveis: \n" << std::endl;
-        std::cout << "criar_post \nvisualizar_timeline \nalterar_perfil \nadd_curtida \nadd_comentario \nvisualizar_post" << std::endl;
+        std::cout << "\nComandos disponiveis: \n"
+                  << std::endl;
+        std::cout << "criar_post \nvisualizar_timeline \nalterar_perfil \nadd_curtida \nadd_comentario \nvisualizar_post \nfechar_programa" << std::endl;
         std::cout << "\nDigite o comando: ";
         std::cin >> comando;
         if (comando == "criar_post")
@@ -48,6 +49,11 @@ int main()
         else if (comando == "visualizar_post")
         {
             std::cout << "Visualizando post..." << std::endl;
+        }
+        else if (comando == "fechar_programa")
+        {
+            std::cout << "Fechando programa..." << std::endl;
+            ativo = false;
         }
         else
         {
