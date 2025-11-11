@@ -47,9 +47,8 @@ int main()
         }
         else
         {
-            std::cout << "Comando Inválido" << std::endl;
+            std::cout << "Comando Invalido" << std::endl;
         }
     }
-
     return 0;
 }
