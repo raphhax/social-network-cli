@@ -1,6 +1,6 @@
-#include <cstdio> 
-#include <ctime>   
-#include <mutex>   
+#include <cstdio>
+#include <ctime>
+#include <mutex>
 
 #include <vector>
 #include "usuario.hpp"
@@ -12,29 +12,42 @@
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include "doctest.h"
 
-
-int main(){
+int main()
+{
 
     std::string comando;
     bool ativo = 1;
 
-    while(ativo){
+    while (ativo)
+    {
         std::cin >> comando;
-        if(comando == "criar_post"){
-            std::cout << "" << std::endl;
-
-        }else if(comando == ""){
-
-        }else if(comando == ""){            
-
-        }else if(comando == ""){
-
-        }else if(comando == ""){
-
-        }else if(comando == ""){
-
-        }else{
-
+        if (comando == "criar_post")
+        {
+            std::cout << "Digite o seu Tweet: " << std::endl;
+        }
+        else if (comando == "visualizar_timeline")
+        {
+            std::cout << "Visualizando timeline..." << std::endl;
+        }
+        else if (comando == "alterar_perfil")
+        {
+            std::cout << "Digite o novo nome de usuario: " << std::endl;
+        }
+        else if (comando == "add_curtida")
+        {
+            std::cout << "Adicionando curtida..." << std::endl;
+        }
+        else if (comando == "add_comentario")
+        {
+            std::cout << "Adicionando comentario..." << std::endl;
+        }
+        else if (comando == "visualizar_post")
+        {
+            std::cout << "Visualizando post..." << std::endl;
+        }
+        else
+        {
+            std::cout << "Comando Inválido" << std::endl;
         }
     }
 
