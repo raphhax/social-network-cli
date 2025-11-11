@@ -3,8 +3,8 @@
 
 #include <string>
 #include <vector>
-#include <stdexcept> // Adicionado
-#include <algorithm> // Adicionado
+#include <stdexcept> 
+#include <algorithm> 
 #include "comentario.hpp"
 
 class Post {
