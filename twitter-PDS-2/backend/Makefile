@@ -3,7 +3,7 @@ CFLAGS = -std=c++17 -Wall -Wextra -g -Iinclude -D__USE_MINGW_ANSI_STDIO=1
 TEST_EXEC = build/testador
 
 #Excluir curtidas
-#nao existe mais twitter.hpp, o twiiter passará a se chamar main
+#nao existe mais twitter.hpp, o twitter passará a se chamar main
 
 
 build/usuario.o: src/usuario.cpp include/usuario.hpp
@@ -15,8 +15,8 @@ build/post.o: src/post.cpp include/post.hpp include/comentario.hpp
 build/comentario.o: src/comentario.cpp include/comentario.hpp
 	$(CC) $(CFLAGS) -c src/comentario.cpp -o build/comentario.o
 
-build/curtida.o: src/curtida.cpp include/curtida.hpp
-	$(CC) $(CFLAGS) -c src/curtida.cpp -o build/curtida.o
+#build/curtida.o: src/curtida.cpp include/curtida.hpp
+#	$(CC) $(CFLAGS) -c src/curtida.cpp -o build/curtida.o
 
 build/autenticacao.o: src/autenticacao.cpp include/autenticacao.hpp include/usuario.hpp
 	$(CC) $(CFLAGS) -c src/autenticacao.cpp -o build/autenticacao.o
@@ -30,8 +30,8 @@ build/sistema.o: src/sistema.cpp include/sistema.hpp
 build/timeline.o: src/timeline.cpp include/timeline.hpp
 	$(CC) $(CFLAGS) -c src/timeline.cpp -o build/timeline.o
 
-build/twitter.o: src/twitter.cpp include/twitter.hpp
-	$(CC) $(CFLAGS) -c src/twitter.cpp -o build/twitter.o
+build/main.o: src/main.cpp
+	$(CC) $(CFLAGS) -c src/main.cpp -o build/main.o
 
 
 # testes
@@ -54,12 +54,21 @@ build/teste_timeline.o: test/teste_timeline.cpp include/timeline.hpp include/pos
 	$(CC) $(CFLAGS) -c test/teste_timeline.cpp -o build/teste_timeline.o
 
 
-$(TEST_EXEC): build/usuario.o build/post.o build/comentario.o build/curtida.o \
+# build/curtida.o
+# build/main.o 
+$(TEST_EXEC): build/usuario.o build/post.o build/comentario.o \
               build/autenticacao.o build/gerenciadorDeDados.o build/sistema.o \
-              build/timeline.o build/twitter.o \
+              build/timeline.o \
               build/teste_main.o build/teste_usuario.o build/teste_timeline.o build/teste_post.o build/teste_comentario.o
 	$(CC) $(CFLAGS) -o $(TEST_EXEC) $^
 
+MAIN_EXEC = build/main
+
+# build/curtida.o
+$(MAIN_EXEC): build/usuario.o build/post.o build/comentario.o \
+              build/autenticacao.o build/gerenciadorDeDados.o build/sistema.o \
+              build/timeline.o build/main.o
+	$(CC) $(CFLAGS) -o $(MAIN_EXEC) $^
 
 
 all: $(TEST_EXEC)
@@ -67,5 +76,8 @@ all: $(TEST_EXEC)
 test: all
 	./$(TEST_EXEC)
 
+run: $(MAIN_EXEC)
+	./$(MAIN_EXEC)
+
 clean:
-	rm -f build/*.o $(TEST_EXEC)
+	rm -f build/*.o $(TEST_EXEC) $(MAIN_EXEC)
