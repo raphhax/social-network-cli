@@ -3,7 +3,7 @@ CFLAGS = -std=c++17 -Wall -Wextra -g -Iinclude -D__USE_MINGW_ANSI_STDIO=1
 TEST_EXEC = build/testador
 
 #Excluir curtidas
-#nao existe mais twitter.hpp, o twiiter passará a se chamar main
+#nao existe mais twitter.hpp, o twitter passará a se chamar main
 
 
 build/usuario.o: src/usuario.cpp include/usuario.hpp
@@ -30,8 +30,8 @@ build/sistema.o: src/sistema.cpp include/sistema.hpp
 build/timeline.o: src/timeline.cpp include/timeline.hpp
 	$(CC) $(CFLAGS) -c src/timeline.cpp -o build/timeline.o
 
-build/twitter.o: src/twitter.cpp include/twitter.hpp
-	$(CC) $(CFLAGS) -c src/twitter.cpp -o build/twitter.o
+build/main.o: src/main.cpp include/main.hpp
+	$(CC) $(CFLAGS) -c src/main.cpp -o build/main.o
 
 
 # testes
@@ -56,7 +56,7 @@ build/teste_timeline.o: test/teste_timeline.cpp include/timeline.hpp include/pos
 
 $(TEST_EXEC): build/usuario.o build/post.o build/comentario.o build/curtida.o \
               build/autenticacao.o build/gerenciadorDeDados.o build/sistema.o \
-              build/timeline.o build/twitter.o \
+              build/timeline.o build/main.o \
               build/teste_main.o build/teste_usuario.o build/teste_timeline.o build/teste_post.o build/teste_comentario.o
 	$(CC) $(CFLAGS) -o $(TEST_EXEC) $^
 
