@@ -28,7 +28,10 @@ int main()
         std::cin >> comando;
         if (comando == "criar_post")
         {
+            std::string tweet;
             std::cout << "Digite o seu Tweet: " << std::endl;
+            std::cin.ignore();
+            std::getline(std::cin, tweet);
         }
         else if (comando == "visualizar_timeline")
         {
@@ -36,19 +39,31 @@ int main()
         }
         else if (comando == "alterar_perfil")
         {
+            std::string novo_nome;
             std::cout << "Digite o novo nome de usuario: " << std::endl;
+            std::cin >> novo_nome;
+            std::cout << "Alterando perfil para " << novo_nome << "..." << std::endl;
         }
         else if (comando == "add_curtida")
         {
+            std::string id_post;
             std::cout << "Adicionando curtida..." << std::endl;
+            std::cout << "Digite o ID do post: ";
+            std::cin >> id_post;
         }
         else if (comando == "add_comentario")
         {
+            std::string id_post;
             std::cout << "Adicionando comentario..." << std::endl;
+            std::cout << "Digite o ID do post: ";
+            std::cin >> id_post;
         }
         else if (comando == "visualizar_post")
         {
+            std::string id_post;
             std::cout << "Visualizando post..." << std::endl;
+            std::cout << "Digite o ID do post: ";
+            std::cin >> id_post;
         }
         else if (comando == "fechar_programa")
         {
