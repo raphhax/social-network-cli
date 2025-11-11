@@ -60,6 +60,12 @@ $(TEST_EXEC): build/usuario.o build/post.o build/comentario.o build/curtida.o \
               build/teste_main.o build/teste_usuario.o build/teste_timeline.o build/teste_post.o build/teste_comentario.o
 	$(CC) $(CFLAGS) -o $(TEST_EXEC) $^
 
+MAIN_EXEC = build/main
+
+$(MAIN_EXEC): build/usuario.o build/post.o build/comentario.o build/curtida.o \
+              build/autenticacao.o build/gerenciadorDeDados.o build/sistema.o \
+              build/timeline.o build/main.o
+	$(CC) $(CFLAGS) -o $(MAIN_EXEC) $^
 
 
 all: $(TEST_EXEC)
@@ -67,5 +73,8 @@ all: $(TEST_EXEC)
 test: all
 	./$(TEST_EXEC)
 
+run: $(MAIN_EXEC)
+	./$(MAIN_EXEC)
+
 clean:
-	rm -f build/*.o $(TEST_EXEC)
+	rm -f build/*.o $(TEST_EXEC) $(MAIN_EXEC)
