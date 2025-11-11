@@ -10,13 +10,14 @@ private:
     int id;
     std::string nome;
     std::string email;
-    std::string senha;
+    //std::string senha;
     std::string nickname;
     std::vector<int> seguidores;
     std::vector<int> seguindo;
 
 public:
-    Usuario(int id, std::string nome, std::string email, std::string senha);
+    //Usuario(int id, std::string nome, std::string email, std::string senha);
+    Usuario(int id, std::string nome, std::string email);
 
     int getId() const;
     std::string getNome() const;

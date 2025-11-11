@@ -1,9 +1,11 @@
 #include "usuario.hpp"
 
 
-Usuario::Usuario(int id, std::string nome, std::string email, std::string senha)
-    : id(id), nome(nome), email(email), senha(senha) {}
+//Usuario::Usuario(int id, std::string nome, std::string email, std::string senha)
+//   : id(id), nome(nome), email(email), senha(senha) {}
 
+Usuario::Usuario(int id, std::string nome, std::string email)
+   : id(id), nome(nome), email(email) {}
 
 int Usuario::getId() const { return id; }
 std::string Usuario::getNome() const { return nome; } 
