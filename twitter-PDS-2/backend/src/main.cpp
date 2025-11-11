@@ -29,8 +29,16 @@ int main()
     std::cout << "Digite seu email: " << std::endl;
     std::cin >> email_usuario;
 
-    Usuario usuario(id_usuario, nome_usuario, email_usuario);
+    
     Timeline timeline(id_usuario);
+
+    std::vector<Usuario> usuarios;
+    Usuario usuarioTeste(id_usuario, nome_usuario, email_usuario);
+    usuarios.push_back(usuarioTeste);
+    std::vector<Post> posts;
+
+    //Autenticador autenticador;
+    //GerenciadorDeDados gerenciador;
 
     int idProxPost = 1;
 
@@ -57,18 +65,39 @@ int main()
                 std::cout << "Erro ao criar post: " << e.what() << "\n";
             }
 
-
         }
         else if (comando == "visualizar_timeline")
         {
-            std::cout << "Visualizando timeline..." << std::endl;
+            std::cout << "TIMELINE - @" << nome_usuario << std::endl;
+            timeline.getPostsVisiveis();
+
         }
         else if (comando == "alterar_perfil")
         {
-            std::string novo_nome;
-            std::cout << "Digite o novo nome de usuario: " << std::endl;
-            std::cin >> novo_nome;
-            std::cout << "Alterando perfil para " << novo_nome << "..." << std::endl;
+            std::string alteracao;
+            int opcao_alteracao;
+            bool continuarAlteracao = true;
+            while(continuarAlteracao){
+                std::cout << "Digite a alteracao desejada: \n" << std::endl;
+                std::cout << "1) Nome" << std::endl;
+                std::cout << "2) Email" << std::endl;
+                std::cout << "3) Voltar" << std::endl;
+                std::cout << "/nSELECIONAR(1,2,3):  " << std::endl;
+
+                if(opcao_alteracao == 1){
+                    std::cout << "Novo nome: " << std::endl;
+                    std::cin >> alteracao;
+                    //usuarioTeste.setNome(alteracao); add seters no arquivo do usuario p alterar nome e email
+                }else if(opcao_alteracao == 2){
+                    std::cout << "Novo email: " << std::endl;
+                    std::cin >> alteracao;
+                }else if(opcao_alteracao == 3){
+                    std::cout << "Voltando pagina..." << std::endl;
+                    continuarAlteracao = false;
+                }else{
+                    std::cout << "OPCAO INVALIDA!" << std::endl;
+                }
+            }
         }
         else if (comando == "add_curtida")
         {

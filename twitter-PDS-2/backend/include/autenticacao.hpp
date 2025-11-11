@@ -12,7 +12,7 @@ public:
     Autenticador();
 
     bool verificarLogin() const;
-    bool realizarLogin(const std::string& email, const std::string& senha, std::vector<Usuario>& usuarios);
+    //bool realizarLogin(const std::string& email, const std::string& senha, std::vector<Usuario>& usuarios);
     void logout();
     Usuario* getUsuarioLogado();
 };
