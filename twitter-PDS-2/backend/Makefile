@@ -15,8 +15,8 @@ build/post.o: src/post.cpp include/post.hpp include/comentario.hpp
 build/comentario.o: src/comentario.cpp include/comentario.hpp
 	$(CC) $(CFLAGS) -c src/comentario.cpp -o build/comentario.o
 
-build/curtida.o: src/curtida.cpp include/curtida.hpp
-	$(CC) $(CFLAGS) -c src/curtida.cpp -o build/curtida.o
+#build/curtida.o: src/curtida.cpp include/curtida.hpp
+#	$(CC) $(CFLAGS) -c src/curtida.cpp -o build/curtida.o
 
 build/autenticacao.o: src/autenticacao.cpp include/autenticacao.hpp include/usuario.hpp
 	$(CC) $(CFLAGS) -c src/autenticacao.cpp -o build/autenticacao.o
@@ -30,7 +30,7 @@ build/sistema.o: src/sistema.cpp include/sistema.hpp
 build/timeline.o: src/timeline.cpp include/timeline.hpp
 	$(CC) $(CFLAGS) -c src/timeline.cpp -o build/timeline.o
 
-build/main.o: src/main.cpp include/main.hpp
+build/main.o: src/main.cpp
 	$(CC) $(CFLAGS) -c src/main.cpp -o build/main.o
 
 
@@ -54,15 +54,18 @@ build/teste_timeline.o: test/teste_timeline.cpp include/timeline.hpp include/pos
 	$(CC) $(CFLAGS) -c test/teste_timeline.cpp -o build/teste_timeline.o
 
 
-$(TEST_EXEC): build/usuario.o build/post.o build/comentario.o build/curtida.o \
+# build/curtida.o
+# build/main.o 
+$(TEST_EXEC): build/usuario.o build/post.o build/comentario.o \
               build/autenticacao.o build/gerenciadorDeDados.o build/sistema.o \
-              build/timeline.o build/main.o \
+              build/timeline.o \
               build/teste_main.o build/teste_usuario.o build/teste_timeline.o build/teste_post.o build/teste_comentario.o
 	$(CC) $(CFLAGS) -o $(TEST_EXEC) $^
 
 MAIN_EXEC = build/main
 
-$(MAIN_EXEC): build/usuario.o build/post.o build/comentario.o build/curtida.o \
+# build/curtida.o
+$(MAIN_EXEC): build/usuario.o build/post.o build/comentario.o \
               build/autenticacao.o build/gerenciadorDeDados.o build/sistema.o \
               build/timeline.o build/main.o
 	$(CC) $(CFLAGS) -o $(MAIN_EXEC) $^

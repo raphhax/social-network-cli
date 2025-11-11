@@ -2,6 +2,7 @@
 #include <ctime>
 #include <mutex>
 
+#include <iostream>
 #include <vector>
 #include "usuario.hpp"
 #include "post.hpp"
@@ -10,7 +11,7 @@
 #include "autenticacao.hpp"
 
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
-#include "doctest.h"
+//#include "doctest.h"
 
 int main()
 {
@@ -20,9 +21,9 @@ int main()
 
     while (ativo)
     {
-        std::cout << "Comandos disponiveis: " << std::endl;
-        std::cout << "criar_post \n visualizar_timeline \n alterar_perfil \n add_curtida \n add_comentario \n visualizar_post" << std::endl;
-        std::cout << "Digite o comando: ";
+        std::cout << "\nComandos disponiveis: \n" << std::endl;
+        std::cout << "criar_post \nvisualizar_timeline \nalterar_perfil \nadd_curtida \nadd_comentario \nvisualizar_post" << std::endl;
+        std::cout << "\nDigite o comando: ";
         std::cin >> comando;
         if (comando == "criar_post")
         {
