@@ -1,18 +1,20 @@
 #ifndef TIMELINE_HPP
 #define TIMELINE_HPP
 
-#include <deque>
+#include <vector>  
 #include "post.hpp"
 
 class Timeline {
 private:
     int idUsuario;
-    std::deque<Post> postsVisiveis;
+    std::vector<Post> postsVisiveis; 
 
 public:
     Timeline(int idUsuario);
     void adicionarPost(const Post& post);
-    const std::deque<Post>& getPostsVisiveis() const;
+    
+    // O tipo de retorno aqui também muda para refletir a variável
+    const std::vector<Post>& getPostsVisiveis() const;
 };
 
 #endif

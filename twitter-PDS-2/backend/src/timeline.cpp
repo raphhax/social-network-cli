@@ -4,9 +4,9 @@ Timeline::Timeline(int idUsuario) : idUsuario(idUsuario) {
 }
 
 void Timeline::adicionarPost(const Post& post) {
-    this->postsVisiveis.push_front(post);
+    this->postsVisiveis.insert(this->postsVisiveis.begin(), post);
 }
 
-const std::deque<Post>& Timeline::getPostsVisiveis() const {
+const std::vector<Post>& Timeline::getPostsVisiveis() const {
     return this->postsVisiveis;
 }
