@@ -28,20 +28,36 @@ int main()
     std::cin >> nome_usuario;
     std::cout << "Digite seu email: " << std::endl;
     std::cin >> email_usuario;
+
     Usuario usuario(id_usuario, nome_usuario, email_usuario);
+    Timeline timeline(id_usuario);
+
+    int idProxPost = 1;
+
     while (ativo)
     {
-        std::cout << "\nComandos disponiveis: \n"
-                  << std::endl;
+        std::cout << "\nComandos disponiveis: \n" << std::endl;
         std::cout << "criar_post \nvisualizar_timeline \nalterar_perfil \nadd_curtida \nadd_comentario \nvisualizar_post \nfechar_programa" << std::endl;
         std::cout << "\nDigite o comando: ";
         std::cin >> comando;
         if (comando == "criar_post")
         {
+            int id_post = 0;
             std::string tweet;
             std::cout << "Digite o seu Tweet: " << std::endl;
             std::cin.ignore();
             std::getline(std::cin, tweet);
+
+            try {
+                // Cria post com ID único
+                Post novoPost(idProxPost++, id_usuario, tweet);
+                timeline.adicionarPost(novoPost);
+                std::cout << "Post criado com sucesso! (ID: " << novoPost.getId() << ")\n";
+            } catch (const std::exception& e) {
+                std::cout << "Erro ao criar post: " << e.what() << "\n";
+            }
+
+
         }
         else if (comando == "visualizar_timeline")
         {

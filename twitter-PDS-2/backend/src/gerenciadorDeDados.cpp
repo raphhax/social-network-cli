@@ -1,4 +1,7 @@
 #include "gerenciadorDeDados.hpp"
+#include <iostream>
+#include <fstream>
+
 using namespace std;
 
 GerenciadorDados::GerenciadorDados(const string& usuarios,const string& posts)
@@ -90,7 +93,7 @@ vector<Usuario> GerenciadorDados::carregarUsuarios() {
     if (!in) return usuarios; 
     string linha;
     int proxId = 1; 
-    while (getline(in, linha)) { a
+    while (getline(in, linha)) { 
         if (linha.rfind("nome:", 0) == 0) { 
             string nome = unescape(linha.substr(5));
             usuarios.emplace_back(proxId++, nome, string{}, string{});
