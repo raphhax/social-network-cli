@@ -1,7 +1,7 @@
 #include "comentario.hpp"
 #include <algorithm>
 
-static const std::string palavroes[] = {"caralho", "porra"};
+static const std::string palavroes[] = {"caralho", "porra", "pika", "merda", "bosta", "desgraça", "inferno", "buceta", "puta", "arrombado", "foda", "fodase"};
 
 Comentario::Comentario(int id, int idAutor, const std::string& texto)
     : id(id), idAutor(idAutor) 
