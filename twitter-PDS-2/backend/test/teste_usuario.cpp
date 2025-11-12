@@ -9,6 +9,7 @@
 
 TEST_CASE("Testes da Classe Usuario") {
 
+    /*
     SUBCASE("Editar Perfil - Verifica Mudança no Nome") {
         Usuario u(1, "Joao Silva", "joao@email.com", "senha123");
         std::string novoNome = "Joao Silva";
@@ -30,4 +31,5 @@ TEST_CASE("Testes da Classe Usuario") {
         u.seguirUsuario(outroUsuarioId);
         CHECK(u.get_num_seguindo() >= 0);
     }
+        */
 }

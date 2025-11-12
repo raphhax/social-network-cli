@@ -45,7 +45,7 @@ int main()
     while (ativo)
     {
         std::cout << "\nComandos disponiveis: \n" << std::endl;
-        std::cout << "criar_post \nvisualizar_timeline \nalterar_perfil \nadd_curtida \nadd_comentario \nvisualizar_post \nfechar_programa" << std::endl;
+        std::cout << "- criar_post \n- visualizar_timeline \n- alterar_perfil \n- add_curtida \n- add_comentario \n- visualizar_post \n- fechar_programa" << std::endl;
         std::cout << "\nDigite o comando: ";
         std::cin >> comando;
         if (comando == "criar_post")
@@ -75,24 +75,27 @@ int main()
         else if (comando == "alterar_perfil")
         {
             std::string alteracao;
-            int opcao_alteracao;
+            int opcao_alteracao = 0;
             bool continuarAlteracao = true;
             while(continuarAlteracao){
-                std::cout << "Digite a alteracao desejada: \n" << std::endl;
+                std::cout << "\nDigite a alteracao desejada: \n" << std::endl;
                 std::cout << "1) Nome" << std::endl;
                 std::cout << "2) Email" << std::endl;
                 std::cout << "3) Voltar" << std::endl;
-                std::cout << "/nSELECIONAR(1,2,3):  " << std::endl;
+                std::cout << "\nSELECIONAR(1,2,3):  ";
+                std::cin >> opcao_alteracao;
 
                 if(opcao_alteracao == 1){
-                    std::cout << "Novo nome: " << std::endl;
+                    std::cout << "Novo nome: ";
                     std::cin >> alteracao;
+                    nome_usuario = alteracao;
                     //usuarioTeste.setNome(alteracao); add seters no arquivo do usuario p alterar nome e email
                 }else if(opcao_alteracao == 2){
-                    std::cout << "Novo email: " << std::endl;
+                    std::cout << "Novo email: ";
                     std::cin >> alteracao;
+                    email_usuario = alteracao;
                 }else if(opcao_alteracao == 3){
-                    std::cout << "Voltando pagina..." << std::endl;
+                    std::cout << "Voltando pagina...";
                     continuarAlteracao = false;
                 }else{
                     std::cout << "OPCAO INVALIDA!" << std::endl;
@@ -105,7 +108,24 @@ int main()
             std::cout << "Adicionando curtida..." << std::endl;
             std::cout << "Digite o ID do post: ";
             std::cin >> id_post;
+
+            bool encontrado = false;
+            /*
+            for (auto &post : posts) {
+                if (post.getId() == id_post) {
+                    post.adicionarCurtida(id_usuario); 
+                    std::cout << "Curtida adicionada com sucesso - post " << id_post << std::endl;
+                    encontrado = true;
+                    break; 
+                }
+            }
+            */
+            if (!encontrado){
+                std::cout << "Post com ID " << id_post << " não encontrado.\n";
+            }
+
         }
+
         else if (comando == "add_comentario")
         {
             std::string id_post;

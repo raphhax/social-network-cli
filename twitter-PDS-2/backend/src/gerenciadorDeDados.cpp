@@ -96,7 +96,8 @@ vector<Usuario> GerenciadorDados::carregarUsuarios() {
     while (getline(in, linha)) { 
         if (linha.rfind("nome:", 0) == 0) { 
             string nome = unescape(linha.substr(5));
-            usuarios.emplace_back(proxId++, nome, string{}, string{});
+            //usuarios.emplace_back(proxId++, nome, string{}, string{});
+            usuarios.emplace_back(proxId++, nome, string{});
             
         }
     }
