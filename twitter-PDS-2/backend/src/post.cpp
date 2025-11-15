@@ -1,6 +1,7 @@
 #include "post.hpp"
 #include <algorithm> 
 #include <stdexcept>
+#include <string>
 
 static const std::string palavroes[] = {
     "caralho", "porra", "pika", "merda", "bosta", "desgraça",
@@ -68,6 +69,18 @@ void Post::removerCurtida(int idUsuario) {
 
 void Post::adicionarComentario(const Comentario& comentario) {
     comentarios.push_back(comentario);
+}
+
+void Post::removerComentario(int idComentario) {
+    auto it = std::find_if(comentarios.begin(), comentarios.end(),
+                           [idComentario](const Comentario& c) {
+                               return c.getId() == idComentario;
+                           });
+    if (it != comentarios.end()) {
+        comentarios.erase(it);
+    } else {
+        throw std::invalid_argument("Comentario com ID " + std::to_string(idComentario) + " nao encontrado.");
+    }
 }
 
 int Post::getContagemComentarios() const {
