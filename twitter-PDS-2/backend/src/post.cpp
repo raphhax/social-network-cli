@@ -2,7 +2,11 @@
 #include <algorithm> 
 #include <stdexcept>
 
-static const std::string palavroes[] = {"caralho", "porra", "pika", "merda", "bosta", "desgraça", "inferno", "buceta", "puta", "arrombado", "foda", "fodase"};
+static const std::string palavroes[] = {
+    "caralho", "porra", "pika", "merda", "bosta", "desgraça",
+    "inferno", "buceta", "puta", "arrombado", "foda", "fodase"
+};
+
 static const int MAX_CHAR_POST = 280;
 static const int MIN_CHAR_POST = 1;
 
@@ -18,32 +22,66 @@ std::string Post::censurar(const std::string& textoOriginal) {
     return resultado;
 }
 
-Post::Post(int id, int idAutor, const std::string& conteudo): id(id), idAutor(idAutor) {
+Post::Post(int id, int idAutor, const std::string& conteudo): id(id), idAutor(idAutor) 
+{
     if (conteudo.empty() || conteudo.length() < MIN_CHAR_POST) {
         throw std::invalid_argument("O conteudo do post nao pode ser vazio.");
     }
     if (conteudo.length() > MAX_CHAR_POST) {
-        throw std::invalid_argument("O post excedeu o limite de caracteres.");
+        throw std::invalid_argument("O post ultrapassou o limite de caracteres.");
     }
     this->conteudo = censurar(conteudo);
 }
 
-
-
-//int Post::getId() const { return 0; }
-//int Post::getAutorId() const { return 0; }
-//std::string Post::getConteudo() const { return ""; }
-int Post::contarCurtidas() const { return 0; }
-
-void Post::adicionarCurtida(int idUsuario) {}
-void Post::removerCurtida(int idUsuario) {}
-void Post::adicionarComentario(const Comentario& comentario) {}
-void Post::removerComentario(int idComentario) {}
-
-int Post::getContagemComentarios() const {
-    return 0;
+int Post::getId() const {
+    return id;
 }
 
-int Post::getId() const { return id; }
-int Post::getAutorId() const { return idAutor; }
-std::string Post::getConteudo() const { return conteudo; }
+int Post::getAutorId() const {
+    return idAutor;
+}
+
+std::string Post::getConteudo() const {
+    return conteudo;
+}
+
+int Post::contarCurtidas() const {
+    return curtidas.size();
+}
+
+void Post::adicionarCurtida(int idUsuario) {
+    // não pode adicionar curtida duplicada
+    auto it = std::find(curtidas.begin(), curtidas.end(), idUsuario);
+    if (it != curtidas.end()) {
+        throw std::invalid_argument("O usuario ja curtiu este post.");
+    }
+    curtidas.push_back(idUsuario);
+}
+
+void Post::removerCurtida(int idUsuario) {
+    auto it = std::find(curtidas.begin(), curtidas.end(), idUsuario);
+    if (it == curtidas.end()) {
+        throw std::invalid_argument("O usuario nao curtiu este post.");
+    }
+    curtidas.erase(it);
+}
+
+void Post::adicionarComentario(const Comentario& comentario) {
+    comentarios.push_back(comentario);
+}
+
+int Post::getContagemComentarios() const {
+    return comentarios.size();
+}
+
+std::vector<int> Post::getCurtidas() const {
+    return curtidas;
+}
+
+std::vector<Comentario> Post::getComentarios() const {
+    return comentarios;
+}
+
+std::string Post::getData() const {
+    return dataHora;
+}

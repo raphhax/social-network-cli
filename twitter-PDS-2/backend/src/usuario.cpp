@@ -1,26 +1,48 @@
-#include "usuario.hpp"
+#include "../include/usuario.hpp"
 
-
-//Usuario::Usuario(int id, std::string nome, std::string email, std::string senha)
-//   : id(id), nome(nome), email(email), senha(senha) {}
-
-Usuario::Usuario(int id, std::string nome, std::string email)
-   : id(id), nome(nome), email(email) {}
+Usuario::Usuario(int id, std::string nome, std::string email): id(id), nome(nome), email(email){}
 
 int Usuario::getId() const { return id; }
-std::string Usuario::getNome() const { return nome; } 
-std::string Usuario::getNickname() const { return nickname; }
+
+std::string Usuario::getNome() const { return nome; }
+
+std::string Usuario::getEmail() const { return email; }
 
 
-void Usuario::criarPost(const std::string& conteudo) {}
-void Usuario::removerPost(int postId) {}
-void Usuario::editarPerfil(const std::string& novoNome) {}
-void Usuario::seguirUsuario(int idUsuario) {} 
-void Usuario::deixarDeSeguir(int idUsuario) {}
-void Usuario::adicionarSeguidor(int idSeguidor) {}
-void Usuario::removerSeguidor(int idSeguidor) {}
+const std::vector<int>& Usuario::getSeguidores() const {
+    return seguidores;
+}
 
+const std::vector<int>& Usuario::getSeguindo() const {
+    return seguindo;
+}
 
-int Usuario::get_num_seguindo() const {
-    return 0; 
+int Usuario::getNumSeguindo() const {
+    return seguindo.size();
+}
+
+void Usuario::editarPerfil(const std::string& novoNome, const std::string& novoEmail) {
+    nome = novoNome;
+    email = novoEmail;
+
+}
+
+void Usuario::seguirUsuario(int idUsuario) {
+    if (std::find(seguindo.begin(), seguindo.end(), idUsuario) == seguindo.end()) {
+        seguindo.push_back(idUsuario);
+    }
+}
+
+void Usuario::deixarDeSeguir(int idUsuario) {
+    seguindo.erase(std::remove(seguindo.begin(), seguindo.end(), idUsuario), seguindo.end());
+}
+
+void Usuario::adicionarSeguidor(int idSeguidor) {
+    if (std::find(seguidores.begin(), seguidores.end(), idSeguidor) == seguidores.end()) {
+        seguidores.push_back(idSeguidor);
+    }
+}
+
+void Usuario::removerSeguidor(int idSeguidor) {
+    seguidores.erase(std::remove(seguidores.begin(), seguidores.end(), idSeguidor), seguidores.end());
 }

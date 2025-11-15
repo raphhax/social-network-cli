@@ -23,7 +23,9 @@ public:
     int getId() const;
     int getAutorId() const;
     std::string getConteudo() const;
-
+    std::vector<int> getCurtidas() const;
+    std::vector<Comentario> getComentarios() const;
+    std::string getData() const;
     int getContagemComentarios() const;
 
     void adicionarCurtida(int idUsuario);
