@@ -24,7 +24,7 @@ public:
     const std::vector<int>& getSeguindo() const;
     int getNumSeguindo() const;
 
-    void Usuario::editarPerfil(const std::string& novoNome, const std::string& novoEmail) {}
+    void editarPerfil(const std::string& novoNome, const std::string& novoEmail);
 
     void seguirUsuario(int idUsuario);
     void deixarDeSeguir(int idUsuario);
