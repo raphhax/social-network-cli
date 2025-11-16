@@ -1,0 +1,26 @@
+[
+    {
+        "email": "raphael@gmail.com",
+        "id": 1,
+        "nome": "Raphael",
+        "seguidores": [],
+        "seguindo": [],
+        "type": "Comum"
+    },
+    {
+        "email": "adm1@email.com",
+        "id": 2,
+        "nome": "adm1",
+        "seguidores": [],
+        "seguindo": [],
+        "type": "Admin"
+    },
+    {
+        "email": "rapha@outlook.com",
+        "id": 3,
+        "nome": "rapha",
+        "seguidores": [],
+        "seguindo": [],
+        "type": "Comum"
+    }
+]
