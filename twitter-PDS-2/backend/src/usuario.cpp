@@ -46,3 +46,13 @@ void Usuario::adicionarSeguidor(int idSeguidor) {
 void Usuario::removerSeguidor(int idSeguidor) {
     seguidores.erase(std::remove(seguidores.begin(), seguidores.end(), idSeguidor), seguidores.end());
 }
+
+void Usuario::to_json(nlohmann::json& j) const {
+    j = nlohmann::json{
+        {"id", this->id},
+        {"nome", this->nome},
+        {"email", this->email},
+        {"seguidores", this->seguidores},
+        {"seguindo", this->seguindo}
+    };
+}
