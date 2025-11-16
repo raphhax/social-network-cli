@@ -1,6 +1,7 @@
 #include "gerenciadorDeDados.hpp"
 #include "usuarioComum.hpp" 
 #include "usuarioAdm.hpp"  
+#include "usuarioSeguranca.hpp"
 #include "post.hpp"         
 #include "comentario.hpp" 
 #include <fstream>
@@ -15,6 +16,10 @@ void from_json(const json& j, std::shared_ptr<Usuario>& u) {
         u = std::make_shared<UsuarioComum>("", ""); 
     } else if (type == "Admin") {
         u = std::make_shared<UsuarioAdm>("", "");
+    
+    } else if (type == "Seguranca") {
+        u = std::make_shared<UsuarioSeguranca>("", "");
+
     } else {
         throw std::runtime_error("Tipo de usuario desconhecido no JSON: " + type);
     }
