@@ -11,11 +11,11 @@ protected:
     int id;
     std::string nome;
     std::string email;
-
-private:
-
+    
     std::vector<int> seguidores;
     std::vector<int> seguindo;
+
+private:
 
 public:
     Usuario(std::string nome, std::string email);
