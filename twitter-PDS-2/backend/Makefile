@@ -3,31 +3,32 @@ CFLAGS = -std=c++17 -Wall -Wextra -g -Iinclude -D__USE_MINGW_ANSI_STDIO=1
 
 BUILD_DIR = build
 
-OBJ = \
-    build/usuario.o \
-    build/usuarioComum.o \
-    build/usuarioAdm.o \
-    build/usuarioSeguranca.o \
-    build/post.o \
-    build/comentario.o \
-    build/autenticacao.o \
-    build/gerenciadorDeDados.o \
-    build/sistema.o \
-    build/timeline.o \
-    build/main.o
-
-TEST_OBJ = \
-    build/teste_usuario.o \
-    build/teste_post.o \
-    build/teste_comentario.o \
-    build/teste_timeline.o \
-    build/teste_main.o
-
-all: $(BUILD_DIR) test
-
-
 $(BUILD_DIR):
 	mkdir -p build
+
+OBJ = \
+	build/usuario.o \
+	build/usuarioComum.o \
+	build/usuarioAdm.o \
+	build/usuarioSeguranca.o \
+	build/post.o \
+	build/comentario.o \
+	build/autenticacao.o \
+	build/gerenciadorDeDados.o \
+	build/sistema.o \
+	build/timeline.o \
+	build/main.o
+
+TEST_OBJ = \
+	build/teste_usuario.o \
+	build/teste_post.o \
+	build/teste_comentario.o \
+	build/teste_timeline.o \
+	build/teste_main.o
+
+
+
+all: build/main
 
 
 # programa normal
@@ -85,12 +86,14 @@ build/teste_main.o: test/teste_main.cpp
 
 #links de comandos pro makefile
 
+build/main: $(OBJ)
+	$(CC) $(CFLAGS) -o build/main $(OBJ)
+
 test: $(OBJ) $(TEST_OBJ)
 	$(CC) $(CFLAGS) -o build/testador $(OBJ) $(TEST_OBJ)
 	./build/testador
 
-run: $(OBJ)
-	$(CC) $(CFLAGS) -o build/main $(OBJ)
+run: build/main
 	./build/main
 
 clean:
