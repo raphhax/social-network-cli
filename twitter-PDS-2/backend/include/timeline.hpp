@@ -8,10 +8,10 @@
 class Timeline {
 private:
     std::vector<std::shared_ptr<Post>> posts;
-
+    int id_Usuario;
+    
 public:
-    Timeline() = default;
-
+    Timeline::Timeline(int idUsuario);
     void addPost(std::shared_ptr<Post> post);
     bool removePost(int id);
     std::shared_ptr<Post> getPost(int id) const;
