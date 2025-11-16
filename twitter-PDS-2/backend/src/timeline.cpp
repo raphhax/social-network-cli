@@ -13,3 +13,11 @@ return true;
 }
 return false;
 }
+
+std::shared_ptr<Post> Timeline::getPost(int id) const {
+for (auto& p : posts) {
+if (p->getId() == id) return p;
+}
+return nullptr;
+}
+
