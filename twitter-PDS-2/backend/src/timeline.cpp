@@ -17,7 +17,7 @@ bool Timeline::removePost(int id) {
     return false;
 }
 
-/*
+
 std::shared_ptr<Post> Timeline::getPost(int id) const {
     for (auto& p : posts) {
         if (p->getId() == id) {
@@ -26,7 +26,7 @@ std::shared_ptr<Post> Timeline::getPost(int id) const {
     }
     return nullptr;
 }
-*/
+
 const std::vector<std::shared_ptr<Post>>& Timeline::getAllPosts() const {
     return posts;
 }
