@@ -1,5 +1,7 @@
 #include "../include/usuario.hpp"
 
+int Usuario::proximoId = 1;
+
 Usuario::Usuario(std::string nome, std::string email): id(proximoId++), nome(nome), email(email){}
 
 int Usuario::getId() const { return id; }
