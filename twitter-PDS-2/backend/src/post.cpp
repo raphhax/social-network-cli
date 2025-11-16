@@ -2,6 +2,7 @@
 #include <algorithm> 
 #include <stdexcept>
 #include <string>
+#include <ctime>
 
 static const std::string palavroes[] = {
     "caralho", "porra", "pika", "merda", "bosta", "desgraça",
