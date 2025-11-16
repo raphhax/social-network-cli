@@ -13,3 +13,8 @@ bool UsuarioAdm::acessarSegurancaDigital() const {
 std::string UsuarioAdm::nivelAcesso() const {
     return "Administrador";
 }
+
+void UsuarioAdm::to_json(nlohmann::json& j) const {
+    Usuario::to_json(j);
+    j["type"] = "Admin";
+}
