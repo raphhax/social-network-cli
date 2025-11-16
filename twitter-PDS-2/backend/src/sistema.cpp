@@ -234,6 +234,12 @@ void Sistema::diagnosticoSeguranca()
             postsCensurados++;
         }
     }
+    if (postsCensurados == 0)
+    {
+        std::cout << "Nenhum post contendo palavras inapropriadas foi encontrado." << std::endl;
+    }
+
+    std::cout << "\n";
 }
 
 void Sistema::executar()
