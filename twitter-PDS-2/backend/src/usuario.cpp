@@ -56,3 +56,11 @@ void Usuario::to_json(nlohmann::json& j) const {
         {"seguindo", this->seguindo}
     };
 }
+
+void Usuario::from_json(const nlohmann::json& j) {
+    j.at("id").get_to(this->id);
+    j.at("nome").get_to(this->nome);
+    j.at("email").get_to(this->email);
+    j.at("seguidores").get_to(this->seguidores);
+    j.at("seguindo").get_to(this->seguindo);
+}
