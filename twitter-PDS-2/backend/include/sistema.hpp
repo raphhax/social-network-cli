@@ -2,38 +2,53 @@
 #define SISTEMA_HPP
 
 #include <vector>
+#include <memory>
+#include <string>
 #include "usuario.hpp"
 #include "post.hpp"
 #include "timeline.hpp"
 #include "gerenciadorDeDados.hpp"
-#include "autenticacao.hpp"
+#include "usuarioComum.hpp"
+#include "usuarioAdm.hpp"
+#include "usuarioSeguranca.hpp"
 
 class Sistema {
 private:
-    std::vector<Usuario> usuarios;
-    std::vector<Post> posts;
-    Autenticador autenticador;
-    GerenciadorDados gerenciador;
+    //GerenciadorDados gerenciador;
+
+    std::vector<std::unique_ptr<Usuario>> usuarios;
+
+    Timeline timeline; 
+    int idUsuarioAtivo = 0;
+    int idProxPost = 1;
+
+    int menuInicial();
+    std::string menuComandos();
+
+    void registrarUsuario(int tipo, const std::string& nome, const std::string& email);
+    void criarPost();
+    void visualizarTimeline();
+    void alterarPerfil();
+    void addCurtida();
+    void addComentario();
+    void visualizarPost();
+    void visualizarUsuarios();
+    void diagnosticoSeguranca();
 
 public:
-    Sistema();
+    
+    Sistema()
+    {
+        //usuarios = gerenciador.carregarUsuarios();
+        //gerenciador.carregarTimeline(timeline);
+    }
 
-    //void registrarUsuario(const std::string& nome, const std::string& email, const std::string& senha); // nao usada ainda
-    //void login(const std::string& email, const std::string& senha); // nao usada ainda
-    //void logout(); // nao usada ainda
-
-    void criarPost(const std::string& conteudo);
-    //void deletarPost(int postId); // nao usada ainda
-    //void carregarPosts();// nao usada ainda
-    void curtirPost(int postId);
-    void comentarPost(int postId, const std::string& texto); 
-    // void removerComentario(int postId, int comentarioId); // nao usada ainda
-
-    void carregarDados();
-    void salvarDados();
-
-    void mostrarTimelineGlobal();
-    // void mostrarTimelineSeguindo(); // nao usada ainda
+    ~Sistema() {
+        //gerenciador.salvarUsuarios(usuarios);
+        //gerenciador.salvarTimeline(timeline);
+    }
+    
+    void executar();
 };
 
 #endif
