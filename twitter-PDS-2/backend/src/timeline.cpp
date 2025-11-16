@@ -21,3 +21,6 @@ if (p->getId() == id) return p;
 return nullptr;
 }
 
+const std::vector<std::shared_ptr<Post>>& Timeline::getAllPosts() const {
+return posts;
+}
