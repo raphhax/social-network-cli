@@ -1,12 +1,5 @@
 #include "timeline.hpp"
 
-Timeline::Timeline(int idUsuario) : idUsuario(idUsuario) {
-}
-
-void Timeline::adicionarPost(const Post& post) {
-    this->postsVisiveis.insert(this->postsVisiveis.begin(), post);
-}
-
-const std::vector<Post>& Timeline::getPostsVisiveis() const {
-    return this->postsVisiveis;
+void Timeline::addPost(std::shared_ptr<Post> post) {
+posts.push_back(std::move(post));
 }
