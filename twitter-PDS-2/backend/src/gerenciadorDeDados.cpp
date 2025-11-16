@@ -1,6 +1,8 @@
 #include "gerenciadorDeDados.hpp"
 #include "usuarioComum.hpp" 
-#include "usuarioAdm.hpp"   
+#include "usuarioAdm.hpp"  
+#include "post.hpp"         
+#include "comentario.hpp" 
 #include <fstream>
 #include "nlohmann/json.hpp"
 
