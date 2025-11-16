@@ -1,7 +1,10 @@
 #include "comentario.hpp"
 #include <algorithm>
+#include "nlohmann/json.hpp"
 
 static const std::string palavroes[] = {"caralho", "porra", "pika", "merda", "bosta", "desgraça", "inferno", "buceta", "puta", "arrombado", "foda", "fodase"};
+
+Comentario::Comentario() : id(0), idAutor(0) {}
 
 Comentario::Comentario(int id, int idAutor, const std::string& texto)
     : id(id), idAutor(idAutor) 
@@ -25,4 +28,18 @@ std::string Comentario::censurar(const std::string& textoOriginal) {
         }
     }
     return resultado;
+}
+
+void to_json(nlohmann::json& j, const Comentario& c) {
+    j = nlohmann::json{
+        {"id", c.id},
+        {"idAutor", c.idAutor},
+        {"texto", c.texto}
+    };
+}
+
+void from_json(const nlohmann::json& j, Comentario& c) {
+    j.at("id").get_to(c.id);
+    j.at("idAutor").get_to(c.idAutor);
+    j.at("texto").get_to(c.texto);
 }
