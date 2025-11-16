@@ -21,14 +21,14 @@ O projeto representa um desafio técnico interessante em termos de lógica de pr
 
 ## Funionamento do Twitter:
 
-Compilação e Execução dos testes:
-```bash
-make test
-```
-
 Compilação do Programa:
 ```bash
 make
+```
+
+Compilação e Execução dos testes:
+```bash
+make test
 ```
 
 Execução do programa:
