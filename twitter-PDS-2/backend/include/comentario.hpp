@@ -18,7 +18,6 @@ private:
 public:
     Comentario();
     Comentario(int id, int idAutor, const std::string& texto);
-    Comentario(int id, int idAutor, const std::string& texto);
     int getId() const;
     int getAutorId() const;
     std::string getTexto() const;
