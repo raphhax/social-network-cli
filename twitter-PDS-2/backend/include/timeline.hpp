@@ -7,8 +7,7 @@
 
 class Timeline {
 private:
-    int idUsuario;
-    std::vector<Post> postsVisiveis; 
+    std::vector<std::shared_ptr<Post>> posts;
 
 public:
     Timeline(int idUsuario);
