@@ -5,3 +5,8 @@ UsuarioComum::UsuarioComum(std::string nome, std::string email): Usuario(nome, e
 std::string UsuarioComum::nivelAcesso() const {
     return "Usuario Comum";
 }
+
+void UsuarioComum::to_json(nlohmann::json& j) const {
+    Usuario::to_json(j);
+    j["type"] = "Comum";
+}
