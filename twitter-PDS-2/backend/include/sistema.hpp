@@ -38,7 +38,7 @@ private:
 public:
     Sistema(GerenciadorDados gd);
     
-    Sistema::Sistema(): gerenciador("usuarios.json", "posts.json", "comentarios.json")
+    Sistema(): gerenciador("usuarios.json", "posts.json", "comentarios.json")
     {
         usuarios = gerenciador.carregarUsuarios();
         auto posts = gerenciador.carregarPosts();
