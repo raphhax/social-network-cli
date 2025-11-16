@@ -1,6 +1,7 @@
 #ifndef TIMELINE_HPP
 #define TIMELINE_HPP
 
+#include <memory>
 #include <vector>  
 #include "post.hpp"
 
