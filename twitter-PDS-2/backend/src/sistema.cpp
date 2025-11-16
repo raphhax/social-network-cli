@@ -12,11 +12,13 @@ Sistema::Sistema(GerenciadorDados gd): gerenciador(std::move(gd))
 }
 
 
-int Sistema::menuInicial() {
+
+int Sistema::menuInicial(){
     int opcaoAcesso;
 
     std::cout << "Bem vindo ao Twitter PDS2!\n";
-    do {
+    do
+    {
         std::cout << "Selecione o seu tipo de acesso:\n";
         std::cout << "1 - Usuario Comum\n";
         std::cout << "2 - Usuario Administrador\n";
@@ -28,8 +30,8 @@ int Sistema::menuInicial() {
     return opcaoAcesso;
 }
 
-
-std::string Sistema::menuComandos() {
+std::string Sistema::menuComandos()
+{
     std::string comando;
     std::cout << "\nComandos disponiveis:\n";
     std::cout << "- criar_post\n";
@@ -47,15 +49,19 @@ std::string Sistema::menuComandos() {
     return comando;
 }
 
-void Sistema::registrarUsuario(int tipo, const std::string& nome, const std::string& email) {
+void Sistema::registrarUsuario(int tipo, const std::string &nome, const std::string &email)
+{
 
-    if (tipo == 1) {
+    if (tipo == 1)
+    {
         usuarios.push_back(std::make_shared<UsuarioComum>(nome, email));
     }
-    else if (tipo == 2) {
+    else if (tipo == 2)
+    {
         usuarios.push_back(std::make_shared<UsuarioAdm>(nome, email));
     }
-    else if (tipo == 3) {
+    else if (tipo == 3)
+    {
         usuarios.push_back(std::make_shared<UsuarioSeguranca>(nome, email));
     }
 
@@ -65,7 +71,8 @@ void Sistema::registrarUsuario(int tipo, const std::string& nome, const std::str
     gerenciador.salvarUsuarios(usuarios);
 }
 
-void Sistema::criarPost() {
+void Sistema::criarPost()
+{
     std::cin.ignore();
     std::string texto;
     std::cout << "Digite o texto do Tweet:" << std::endl;
@@ -78,71 +85,83 @@ void Sistema::criarPost() {
     
     std::cout << "Post criado com sucesso! (ID: " << novoPost->getId() << " ) "<< std::endl;
 
-    //gerenciador.salvarPost(novoPost);
+    // gerenciador.salvarPost(novoPost);
 }
 
-void Sistema::visualizarTimeline() {
+void Sistema::visualizarTimeline()
+{
     std::cout << "\ntwittertwitter -- TIMELINE -- twittertwitter" << std::endl;
 
-    const auto& posts = timeline.getAllPosts();
+    const auto &posts = timeline.getAllPosts();
 
-    if (posts.empty()) {
+    if (posts.empty())
+    {
         std::cout << "Ainda nao existem posts.\n";
         return;
     }
 
-    for (const auto& p : posts) {
+    for (const auto &p : posts)
+    {
         std::cout << "Id post: " << p->getId() << "\nId Autor: " << p->getAutorId() << std::endl;
-        std::cout << p->getConteudo() << "\n" <<std::endl;
+        std::cout << p->getConteudo() << "\n"
+                  << std::endl;
     }
 }
 
+void Sistema::alterarPerfil()
+{
 
-void Sistema::alterarPerfil() {
-
-    if (usuarios.empty()) {
+    if (usuarios.empty())
+    {
         std::cout << "Nao existem usuarios.\n";
         return;
     }
 
-    Usuario* usuario = usuarios.back().get();
+    Usuario *usuario = usuarios.back().get();
 
     int opcao = 0;
     std::string alteracao;
 
-    while (true) {
+    while (true)
+    {
 
         std::cout << "\nAlterar Perfil:\n1) Nome\n2) Email\n3) Voltar\nOpcao: ";
         std::cin >> opcao;
 
-        if (opcao == 1) {
+        if (opcao == 1)
+        {
             std::cout << "Novo nome: ";
             std::cin >> alteracao;
-            //usuario->setNome(alteracao);
-            //criar sets para alteracoes
+            // usuario->setNome(alteracao);
+            // criar sets para alteracoes
         }
-        else if (opcao == 2) {
+        else if (opcao == 2)
+        {
             std::cout << "Novo email: ";
             std::cin >> alteracao;
-            //usuario->setEmail(alteracao);
+            // usuario->setEmail(alteracao);
         }
-        else if (opcao == 3) {
+        else if (opcao == 3)
+        {
             return;
         }
-        else {
+        else
+        {
             std::cout << "Opcao invalida!\n";
         }
     }
 }
 
-
-void Sistema::addCurtida() {
+void Sistema::addCurtida()
+{
     int idPost;
     std::cout << "Digite o ID do post para curtir: ";
     std::cin >> idPost;
 
-    for (auto& p : timeline.getAllPosts()) {
-        if (p->getId() == idPost) {
+    for (auto &p : timeline.getAllPosts())
+    {
+        if (p->getId() == idPost)
+        {
             p->adicionarCurtida(idUsuarioAtivo);
             std::cout << "Curtida add!" << std::endl;
             gerenciador.salvarPosts(timeline.getAllPosts());
@@ -153,22 +172,25 @@ void Sistema::addCurtida() {
     std::cout << "Post com ID " << idPost << " NAO existe." << std::endl;
 }
 
-void Sistema::addComentario() {
-
+void Sistema::addComentario()
+{
 }
 
-void Sistema::visualizarPost() {
+void Sistema::visualizarPost()
+{
     int idPost;
     std::cout << "Digite o ID do post para visualizar: ";
     std::cin >> idPost;
 
-    for (const auto& p : timeline.getAllPosts()) {
-        if (p->getId() == idPost) {
+    for (const auto &p : timeline.getAllPosts())
+    {
+        if (p->getId() == idPost)
+        {
             std::cout << "\n POST " << std::endl;
             std::cout << "Autor: " << p->getAutorId() << std::endl;
             std::cout << "Texto: " << p->getConteudo() << std::endl;
-            //std::cout << "Curtidas: " << p->getCurtidas().size() << "\n";
-            //peagr todos os comentarios do post
+            std::cout << "Curtidas: " << p->contarCurtidas() << "\n";
+            // peagr todos os comentarios do post
             return;
         }
     }
@@ -176,25 +198,32 @@ void Sistema::visualizarPost() {
     std::cout << "Post com ID " << idPost << " NAO existe." << std::endl;
 }
 
-void Sistema::visualizarUsuarios() {
-    std::cout << "\nDADOS DE TODOS OS USERS DA PLATAFORMA (Acesso restrito - ADM)\n" << std::endl;
+void Sistema::visualizarUsuarios()
+{
+    std::cout << "\nDADOS DE TODOS OS USERS DA PLATAFORMA (Acesso restrito - ADM)\n"
+              << std::endl;
     int quantUser;
-    for (const auto& u : usuarios) {
+    for (const auto &u : usuarios)
+    {
         std::cout << "ID: " << u->getId() << " - Nome: " << u->getNome() << " - Email: " << u->getEmail() << " - Numero de Seguidores: " << u->getNumSeguindo() << std::endl;
         quantUser++;
     }
-    if(quantUser == 0) std::cout << "Sem usuarios cadastrados." << std::endl;
+    if (quantUser == 0)
+        std::cout << "Sem usuarios cadastrados." << std::endl;
 }
 
-void Sistema::diagnosticoSeguranca() {
-    if (usuarios.empty()) {
+void Sistema::diagnosticoSeguranca()
+{
+    if (usuarios.empty())
+    {
         std::cout << "Sem usuarios cadastrados." << std::endl;
         return;
     }
-    //verificar as palavras perigosas e o acesso a elas   
+    // verificar as palavras perigosas e o acesso a elas
 }
 
-void Sistema::executar() {
+void Sistema::executar()
+{
 
     int tipo = menuInicial();
 
@@ -208,19 +237,29 @@ void Sistema::executar() {
 
     bool ativo = true;
 
-    while (ativo) {
+    while (ativo)
+    {
 
         std::string comando = menuComandos();
 
-        if (comando == "criar_post") criarPost();
-        else if (comando == "visualizar_timeline") visualizarTimeline();
-        else if (comando == "alterar_perfil") alterarPerfil();
-        else if (comando == "add_curtida") addCurtida();
-        else if (comando == "add_comentario") addComentario();
-        else if (comando == "visualizar_post") visualizarPost();
-        else if (comando == "visualizar_usuarios") visualizarUsuarios();
-        else if (comando == "diagnostico_seguranca") diagnosticoSeguranca();
-        else if (comando == "fechar_programa") {
+        if (comando == "criar_post")
+            criarPost();
+        else if (comando == "visualizar_timeline")
+            visualizarTimeline();
+        else if (comando == "alterar_perfil")
+            alterarPerfil();
+        else if (comando == "add_curtida")
+            addCurtida();
+        else if (comando == "add_comentario")
+            addComentario();
+        else if (comando == "visualizar_post")
+            visualizarPost();
+        else if (comando == "visualizar_usuarios")
+            visualizarUsuarios();
+        else if (comando == "diagnostico_seguranca")
+            diagnosticoSeguranca();
+        else if (comando == "fechar_programa")
+        {
             std::cout << "Fechando o Twitter..." << std::endl;
             ativo = false;
         } else {
