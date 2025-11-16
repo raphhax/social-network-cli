@@ -7,6 +7,10 @@ class UsuarioComum : public Usuario {
 public:
     UsuarioComum(std::string nome, std::string email);
 
+    bool acessarDadosUsers() const override {
+        return false;
+    }
+
     std::string nivelAcesso() const override;
 };
 
