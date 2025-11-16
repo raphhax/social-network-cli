@@ -12,7 +12,5 @@ void UsuarioComum::to_json(nlohmann::json& j) const {
 }
 
 void UsuarioComum::from_json(const nlohmann::json& j) {
-    // 1. Chama a função "mãe" (Usuario::from_json)
     Usuario::from_json(j);
-    // (Não precisa fazer mais nada, o tipo já foi usado para criar)
 }
