@@ -6,8 +6,11 @@
 #include "post.hpp"
 
 class Usuario {
-private:
+protected:
+    static int proximoId; 
     int id;
+
+private:
     std::string nome;
     std::string email;
 
@@ -15,7 +18,8 @@ private:
     std::vector<int> seguindo;
 
 public:
-    Usuario(int id, std::string nome, std::string email);
+    Usuario(std::string nome, std::string email);
+    virtual ~Usuario() = default;
 
     int getId() const;
     std::string getNome() const;
@@ -30,6 +34,10 @@ public:
     void deixarDeSeguir(int idUsuario);
     void adicionarSeguidor(int idSeguidor);
     void removerSeguidor(int idSeguidor);
+
+    virtual bool acessarDadosUsers() const = 0;
+    virtual bool acessarSegurancaDigital() const = 0;
+    virtual std::string nivelAcesso() const = 0;
 };
 
 #endif
