@@ -9,10 +9,10 @@ class Usuario {
 protected:
     static int proximoId; 
     int id;
-
-private:
     std::string nome;
     std::string email;
+
+private:
 
     std::vector<int> seguidores;
     std::vector<int> seguindo;
