@@ -11,8 +11,8 @@ private:
     int id_Usuario;
     
 public:
-    Timeline::Timeline();
-    Timeline::Timeline(int idUsuario);
+    Timeline();
+    Timeline(int idUsuario);
     void addPost(std::shared_ptr<Post> post);
     bool removePost(int id);
     std::shared_ptr<Post> getPost(int id) const;
