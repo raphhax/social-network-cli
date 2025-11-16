@@ -26,14 +26,14 @@ public:
     GerenciadorDados(const string& caminhoUsuarios, const string& caminhoPosts,
                      const string& caminhoComentarios);
 
-    void salvarUsuarios(const vector<Usuario>& usuarios);
-    vector<Usuario> carregarUsuarios();
+    void salvarUsuarios(const std::vector<std::shared_ptr<Usuario>>& usuarios);
+    std::vector<std::shared_ptr<Usuario>> carregarUsuarios();
 
-    void salvarPosts(const vector<Post>& posts);
-    vector<Post> carregarPosts();
+    void salvarPosts(const std::vector<std::shared_ptr<Post>>& posts);
+    std::vector<std::shared_ptr<Post>> carregarPosts();
 
-    void salvarComentarios(const vector<pair<int, Comentario>>& lista);
-    vector<pair<int, Comentario>> carregarComentarios();
+    void salvarComentarios(const std::vector<std::pair<int, Comentario>>& lista);
+    std::vector<std::pair<int, Comentario>> carregarComentarios();
 };
 
 #endif 
