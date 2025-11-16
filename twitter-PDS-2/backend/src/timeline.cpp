@@ -1,5 +1,8 @@
 #include "timeline.hpp"
 
+Timeline::Timeline() : id_Usuario(0) {
+}
+
 Timeline::Timeline(int idUsuario):id_Usuario(idUsuario) {
 }
 
@@ -16,7 +19,6 @@ bool Timeline::removePost(int id) {
     }
     return false;
 }
-
 
 std::shared_ptr<Post> Timeline::getPost(int id) const {
     for (auto& p : posts) {
