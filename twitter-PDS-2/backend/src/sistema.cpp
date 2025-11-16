@@ -1,32 +1,220 @@
 #include "sistema.hpp"
+#include <iostream>
 
-// Sistema::Sistema() : gerenciador("data/usuarios.csv", "data/posts.csv") {
-//}
+Sistema::Sistema(){
+    
+}
 
-//void Sistema::registrarUsuario(const std::string& nome, const std::string& email, const std::string& senha) {}
-//void Sistema::login(const std::string& email, const std::string& senha) {}
-//void Sistema::logout() {}
+int Sistema::menuInicial() {
+    int opcaoAcesso;
 
-//void Sistema::deletarPost(int postId) {}
-//void Sistema::carregarPosts() {}
+    std::cout << "Bem vindo ao Twitter PDS2!\n";
+    do {
+        std::cout << "Selecione o seu tipo de acesso:\n";
+        std::cout << "1 - Usuario Comum\n";
+        std::cout << "2 - Usuario Administrador\n";
+        std::cout << "3 - Usuario de Segurança\n";
+        std::cout << "Opcao: ";
+        std::cin >> opcaoAcesso;
 
-//void Sistema::removerComentario(int postId, int comentarioId) {}
+    } while (opcaoAcesso < 1 || opcaoAcesso > 3);
+    return opcaoAcesso;
+}
 
-// void Sistema::mostrarTimelineSeguindo() {}
 
-Sistema::Sistema() : gerenciador("data/usuarios.csv", "data/posts.csv") {
+std::string Sistema::menuComandos() {
+    std::string comando;
+    std::cout << "\nComandos disponiveis:\n";
+    std::cout << "- criar_post\n";
+    std::cout << "- visualizar_timeline\n";
+    std::cout << "- alterar_perfil\n";
+    std::cout << "- add_curtida\n";
+    std::cout << "- add_comentario\n";
+    std::cout << "- visualizar_post\n";
+    std::cout << "- visualizar_usuarios\n";
+    std::cout << "- diagnostico_seguranca\n";
+    std::cout << "- fechar_programa\n\n";
+    std::cout << "Digite o comando: ";
+    std::cin >> comando;
+
+    return comando;
+}
+
+void Sistema::registrarUsuario(int tipo, const std::string& nome, const std::string& email) {
+
+    if (tipo == 1) {
+        usuarios.push_back(std::make_unique<UsuarioComum>(nome, email));
+    }
+    else if (tipo == 2) {
+        usuarios.push_back(std::make_unique<UsuarioAdm>(nome, email));
+    }
+    else if (tipo == 3) {
+        usuarios.push_back(std::make_unique<UsuarioSeguranca>(nome, email));
+    }
+
+    idUsuarioAtivo = usuarios.back()->getId();
+    timeline = Timeline(idUsuarioAtivo);
+}
+
+void Sistema::criarPost() {
+    std::cin.ignore();
+    std::string texto;
+    std::cout << "Digite o texto do Tweet:\n";
+    std::getline(std::cin, texto);
+
+    auto novoPost = std::make_shared<Post>(idProxPost++, idUsuarioAtivo, texto);
+
+    timeline.addPost(novoPost);
+
+    std::cout << "Post criado com sucesso! (ID: " << novoPost->getId() << ")\n";
+
+    //gerenciador.salvarPost(novoPost);
+}
+
+void Sistema::visualizarTimeline() {
+    std::cout << "\ntwittertwitter -- TIMELINE -- twittertwitter" << std::endl;
+
+    const auto& posts = timeline.getAllPosts();
+
+    if (posts.empty()) {
+        std::cout << "Ainda nao existem posts.\n";
+        return;
+    }
+
+    for (const auto& p : posts) {
+        std::cout << "Id post: " << p->getId() << "\nId Autor: " << p->getAutorId() << std::endl;
+        std::cout << p->getConteudo() << "\n" <<std::endl;
+    }
+}
+
+
+void Sistema::alterarPerfil() {
+
+    if (usuarios.empty()) {
+        std::cout << "Nao existem usuarios.\n";
+        return;
+    }
+
+    Usuario* usuario = usuarios.back().get();
+
+    int opcao = 0;
+    std::string alteracao;
+
+    while (true) {
+
+        std::cout << "\nAlterar Perfil:\n1) Nome\n2) Email\n3) Voltar\nOpcao: ";
+        std::cin >> opcao;
+
+        if (opcao == 1) {
+            std::cout << "Novo nome: ";
+            std::cin >> alteracao;
+            //usuario->setNome(alteracao);
+            //criar sets para alteracoes
+        }
+        else if (opcao == 2) {
+            std::cout << "Novo email: ";
+            std::cin >> alteracao;
+            //usuario->setEmail(alteracao);
+        }
+        else if (opcao == 3) {
+            return;
+        }
+        else {
+            std::cout << "Opcao invalida!\n";
+        }
+    }
+}
+
+
+void Sistema::addCurtida() {
+    int idPost;
+    std::cout << "Digite o ID do post para curtir: ";
+    std::cin >> idPost;
+
+    for (auto& p : timeline.getAllPosts()) {
+        if (p->getId() == idPost) {
+            p->adicionarCurtida(idUsuarioAtivo);
+            std::cout << "Curtida add!" << std::endl;
+            return;
+        }
+    }
+
+    std::cout << "Post com ID " << idPost << " NAO existe." << std::endl;
+}
+
+void Sistema::addComentario() {
 
 }
 
-// void Sistema::criarPost(const std::string& conteudo) {}
+void Sistema::visualizarPost() {
+    int idPost;
+    std::cout << "Digite o ID do post para visualizar: ";
+    std::cin >> idPost;
 
-// void Sistema::curtirPost(int postId) {}
+    for (const auto& p : timeline.getAllPosts()) {
+        if (p->getId() == idPost) {
+            std::cout << "\n POST " << std::endl;
+            std::cout << "Autor: " << p->getAutorId() << std::endl;
+            std::cout << "Texto: " << p->getConteudo() << std::endl;
+            //std::cout << "Curtidas: " << p->getCurtidas().size() << "\n";
+            //peagr todos os comentarios do post
+            return;
+        }
+    }
 
-// void Sistema::comentarPost(int postId, const std::string& texto) {}
+    std::cout << "Post com ID " << idPost << " NAO existe." << std::endl;
+}
 
-// void Sistema::carregarDados() {}
+void Sistema::visualizarUsuarios() {
+    std::cout << "\nDADOS DE TODOS OS USERS DA PLATAFORMA (Acesso restrito - ADM)\n" << std::endl;
+    int quantUser;
+    for (const auto& u : usuarios) {
+        std::cout << "ID: " << u->getId() << " - Nome: " << u->getNome() << " - Email: " << u->getEmail() << " - Numero de Seguidores: " << u->getNumSeguindo() << std::endl;
+        quantUser++;
+    }
+    if(quantUser == 0) std::cout << "Sem usuarios cadastrados." << std::endl;
+}
 
-// void Sistema::salvarDados() {}
+void Sistema::diagnosticoSeguranca() {
+    if (usuarios.empty()) {
+        std::cout << "Sem usuarios cadastrados." << std::endl;
+        return;
+    }
+    //verificar as palavras perigosas e o acesso a elas   
+}
 
-// void Sistema::mostrarTimelineGlobal() {
-// }
+void Sistema::executar() {
+
+    int tipo = menuInicial();
+
+    std::string nome, email;
+    std::cout << "Digite seu nome: ";
+    std::cin >> nome;
+    std::cout << "Digite seu email: ";
+    std::cin >> email;
+
+    registrarUsuario(tipo, nome, email);
+
+    bool ativo = true;
+
+    while (ativo) {
+
+        std::string comando = menuComandos();
+
+        if (comando == "criar_post") criarPost();
+        else if (comando == "visualizar_timeline") visualizarTimeline();
+        else if (comando == "alterar_perfil") alterarPerfil();
+        else if (comando == "add_curtida") addCurtida();
+        else if (comando == "add_comentario") addComentario();
+        else if (comando == "visualizar_post") visualizarPost();
+        else if (comando == "visualizar_usuarios") visualizarUsuarios();
+        else if (comando == "diagnostico_seguranca") diagnosticoSeguranca();
+        else if (comando == "fechar_programa") {
+            std::cout << "Fechando o Twitter..." << std::endl;
+            ativo = false;
+        }
+        else {
+            std::cout << "Comando invalido." <<std::endl;
+        }
+    }
+}
