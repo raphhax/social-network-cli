@@ -18,6 +18,9 @@ protected:
 private:
 
 public:
+
+    Usuario() : id(proximoId++) {}
+
     Usuario(std::string nome, std::string email);
     virtual ~Usuario() = default;
 
