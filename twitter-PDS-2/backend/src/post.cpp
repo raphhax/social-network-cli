@@ -24,6 +24,8 @@ std::string Post::censurar(const std::string& textoOriginal) {
     return resultado;
 }
 
+Post::Post() : id(0), idAutor(0) {}
+
 Post::Post(int id, int idAutor, const std::string& conteudo): id(id), idAutor(idAutor) 
 {
     if (conteudo.empty() || conteudo.length() < MIN_CHAR_POST) {
@@ -33,6 +35,11 @@ Post::Post(int id, int idAutor, const std::string& conteudo): id(id), idAutor(id
         throw std::invalid_argument("O post ultrapassou o limite de caracteres.");
     }
     this->conteudo = censurar(conteudo);
+
+    std::time_t agora = std::time(nullptr);
+    char buf[20];
+    std::strftime(buf, sizeof(buf), "%Y-%m-%d %H:%M:%S", std::localtime(&agora));
+    this->dataHora = buf;
 }
 
 int Post::getId() const {
@@ -98,4 +105,24 @@ std::vector<Comentario> Post::getComentarios() const {
 
 std::string Post::getData() const {
     return dataHora;
+}
+
+void to_json(nlohmann::json& j, const Post& p) {
+    j = nlohmann::json{
+        {"id", p.id},
+        {"idAutor", p.idAutor},
+        {"conteudo", p.conteudo},
+        {"dataHora", p.dataHora},
+        {"curtidas", p.curtidas},
+        {"comentarios", p.comentarios} // Isso funciona porque 'Comentario' agora fala JSON
+    };
+}
+
+void from_json(const nlohmann::json& j, Post& p) {
+    j.at("id").get_to(p.id);
+    j.at("idAutor").get_to(p.idAutor);
+    j.at("conteudo").get_to(p.conteudo);
+    j.at("dataHora").get_to(p.dataHora);
+    j.at("curtidas").get_to(p.curtidas);
+    j.at("comentarios").get_to(p.comentarios); // Isso também funciona
 }
