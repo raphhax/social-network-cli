@@ -10,14 +10,8 @@ public:
     void to_json(nlohmann::json& j) const override;
     void from_json(const nlohmann::json& j) override;
 
-    bool acessarDadosUsers() const override {
-        return false;
-    }
-
-    bool acessarSegurancaDigital() const override {
-        return false;
-    }
-
+    bool acessarDadosUsers() const override;
+    bool acessarSegurancaDigital() const override;
     std::string nivelAcesso() const override;
 };
 

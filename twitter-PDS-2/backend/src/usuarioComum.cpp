@@ -2,6 +2,14 @@
 
 UsuarioComum::UsuarioComum(std::string nome, std::string email): Usuario(nome, email) {}
 
+bool UsuarioComum::acessarSegurancaDigital() const {
+    return false;
+}
+
+bool UsuarioComum::acessarDadosUsers() const {
+        return false;
+}
+
 std::string UsuarioComum::nivelAcesso() const {
     return "Usuario Comum";
 }

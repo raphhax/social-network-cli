@@ -6,6 +6,10 @@ bool UsuarioSeguranca::acessarSegurancaDigital() const {
     return true;
 }
 
+bool UsuarioSeguranca::acessarDadosUsers() const {
+    return false; 
+}
+
 std::string UsuarioSeguranca::nivelAcesso() const {
     return "Usuario Seguranca";
 }

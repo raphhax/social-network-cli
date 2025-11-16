@@ -7,7 +7,7 @@ bool UsuarioAdm::acessarDadosUsers() const {
 }
 
 bool UsuarioAdm::acessarSegurancaDigital() const {
-    return true;
+    return false;
 }
 
 std::string UsuarioAdm::nivelAcesso() const {
