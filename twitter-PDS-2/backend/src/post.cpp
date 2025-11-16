@@ -59,7 +59,6 @@ int Post::contarCurtidas() const {
 }
 
 void Post::adicionarCurtida(int idUsuario) {
-    // não pode adicionar curtida duplicada
     auto it = std::find(curtidas.begin(), curtidas.end(), idUsuario);
     if (it != curtidas.end()) {
         throw std::invalid_argument("O usuario ja curtiu este post.");
@@ -114,7 +113,7 @@ void to_json(nlohmann::json& j, const Post& p) {
         {"conteudo", p.conteudo},
         {"dataHora", p.dataHora},
         {"curtidas", p.curtidas},
-        {"comentarios", p.comentarios} // Isso funciona porque 'Comentario' agora fala JSON
+        {"comentarios", p.comentarios} 
     };
 }
 
@@ -124,5 +123,5 @@ void from_json(const nlohmann::json& j, Post& p) {
     j.at("conteudo").get_to(p.conteudo);
     j.at("dataHora").get_to(p.dataHora);
     j.at("curtidas").get_to(p.curtidas);
-    j.at("comentarios").get_to(p.comentarios); // Isso também funciona
+    j.at("comentarios").get_to(p.comentarios); 
 }
