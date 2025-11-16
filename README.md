@@ -1,4 +1,4 @@
-Projeto de PDS-2: Rede Social
+## Projeto de PDS-2: Rede Social
 
 ## Integrantes do grupo:
 - Arthur Pacheco
@@ -26,12 +26,22 @@ Compilação e Execução dos testes:
 make test
 ```
 
+Compilação do Programa:
+```bash
+make
+```
+
 Execução do programa:
 ```bash
 make run
 ```
 
-Opções de comandos dos usuários:
+Remover aquivos auxiliares:
+```bash
+make clean
+```
+
+Opções de comandos para os usuários:
 ```bash
 -criar_post
 -visualizar_timeline
@@ -47,10 +57,10 @@ Opções de comandos dos usuários:
 ## Ferramentas:
 Utilizamos as seguintes linguagem e ferramentas no desenvolvimeto do projeto:
 
-Linguagem: C++11
-Compilação: Make
-Documentação: Doxygen
-Testes Unitários: Doctest
+* Linguagem: C++
+* Compilação: Make
+* Documentação: Doxygen
+* Testes unitários: Doctest
 
 
 
