@@ -11,6 +11,10 @@ public:
         return false;
     }
 
+    bool acessarSegurancaDigital() const override {
+        return false;
+    }
+
     std::string nivelAcesso() const override;
 };
 
