@@ -69,7 +69,10 @@ void GerenciadorDados::salvarPosts(const std::vector<std::shared_ptr<Post>>& pos
         throw std::runtime_error("Nao foi possivel abrir arquivo de posts para escrita");
     }
 
-    json j_array = posts; 
+    json j_array = json::array();
+    for (const auto& post_ptr : posts) {
+        j_array.push_back(*post_ptr);
+    } 
     out << j_array.dump(4);
 }
 
@@ -85,7 +88,12 @@ std::vector<std::shared_ptr<Post>> GerenciadorDados::carregarPosts() {
         if (!j_array.is_array() || j_array.empty()) {
             return {};
         }
-        return j_array.get<std::vector<std::shared_ptr<Post>>>();
+        std::vector<std::shared_ptr<Post>> posts_carregados;
+        for (const auto& j_post : j_array) {
+            Post temp_post = j_post.get<Post>();
+            posts_carregados.push_back(std::make_shared<Post>(temp_post));
+        }
+        return posts_carregados;
     } catch (...) {
         return {};
     }
