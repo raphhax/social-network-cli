@@ -8,7 +8,7 @@
 - Raphael Henrique
 
 ## Descrição inicial do problema:
-O projeto consiste em desenvolver as funcionalidades de backend para uma rede social em C++. O sistema deve ser capaz de gerenciar múltiplos usuários, suas autenticações, perfis, e as interações sociais entre eles, como a criação de posts.
+O projeto consiste em desenvolver as funcionalidades de backend para um protótipo de Twitter em C++. O sistema deve ser capaz de gerenciar múltiplos usuários, suas autenticações, perfis, e as interações sociais entre eles, como a criação de posts, curtidas e comentários.
 
 ## Objetivos principais:
 - Implementar as classes essenciais do sistema, como suario, post, timeline etc. utilizando os conceitos de Programação Orientada a Objetos.
