@@ -18,3 +18,7 @@ void UsuarioAdm::to_json(nlohmann::json& j) const {
     Usuario::to_json(j);
     j["type"] = "Admin";
 }
+
+void UsuarioAdm::from_json(const nlohmann::json& j) {
+    Usuario::from_json(j);
+}
