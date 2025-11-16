@@ -111,13 +111,18 @@ void Sistema::visualizarTimeline()
 void Sistema::alterarPerfil()
 {
 
-    if (usuarios.empty())
-    {
-        std::cout << "Nao existem usuarios.\n";
-        return;
+    std::shared_ptr<Usuario> usuarioAtivo = nullptr;
+    for (auto& u : usuarios) {
+        if (u->getId() == idUsuarioAtivo) {
+            usuarioAtivo = u;
+            break;
+        }
     }
 
-    Usuario *usuario = usuarios.back().get();
+    if (!usuarioAtivo) {
+        std::cout << "Erro: Usuário atual não encontrado.\n";
+        return;
+    }
 
     int opcao = 0;
     std::string alteracao;
@@ -134,12 +139,20 @@ void Sistema::alterarPerfil()
             std::cin >> alteracao;
             // usuario->setNome(alteracao);
             // criar sets para alteracoes
+            // alterando direto no parametro
+            usuarioAtivo->editarPerfil(alteracao, usuarioAtivo->getEmail());
+            std::cout << "Nome alterado!\n";
+            gerenciador.salvarUsuarios(usuarios);
+            
         }
         else if (opcao == 2)
         {
             std::cout << "Novo email: ";
             std::cin >> alteracao;
             // usuario->setEmail(alteracao);
+            usuarioAtivo->editarPerfil(usuarioAtivo->getNome(), alteracao);
+            std::cout << "Email alterado!\n";
+            gerenciador.salvarUsuarios(usuarios);
         }
         else if (opcao == 3)
         {
@@ -202,7 +215,7 @@ void Sistema::visualizarUsuarios()
 {
     std::cout << "\nDADOS DE TODOS OS USERS DA PLATAFORMA (Acesso restrito - ADM)\n"
               << std::endl;
-    int quantUser;
+    int quantUser = 0;
     for (const auto &u : usuarios)
     {
         std::cout << "ID: " << u->getId() << " - Nome: " << u->getNome() << " - Email: " << u->getEmail() << " - Numero de Seguidores: " << u->getNumSeguindo() << std::endl;
