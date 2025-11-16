@@ -1,19 +1,19 @@
 #include "sistema.hpp"
 #include <iostream>
 
-Sistema::Sistema(GerenciadorDados gd): gerenciador(std::move(gd))
+Sistema::Sistema(GerenciadorDados gd) : gerenciador(std::move(gd))
 {
     usuarios = gerenciador.carregarUsuarios();
 
     auto posts = gerenciador.carregarPosts();
-    for (auto& p : posts) {
+    for (auto &p : posts)
+    {
         timeline.addPost(p);
     }
 }
 
-
-
-int Sistema::menuInicial(){
+int Sistema::menuInicial()
+{
     int opcaoAcesso;
 
     std::cout << "Bem vindo ao Twitter PDS2!\n";
@@ -66,8 +66,8 @@ void Sistema::registrarUsuario(int tipo, const std::string &nome, const std::str
     }
 
     idUsuarioAtivo = usuarios.back()->getId();
-    timeline = Timeline(idUsuarioAtivo);   
-    
+    timeline = Timeline(idUsuarioAtivo);
+
     gerenciador.salvarUsuarios(usuarios);
 }
 
@@ -82,8 +82,8 @@ void Sistema::criarPost()
 
     timeline.addPost(novoPost);
     gerenciador.salvarPosts(timeline.getAllPosts());
-    
-    std::cout << "Post criado com sucesso! (ID: " << novoPost->getId() << " ) "<< std::endl;
+
+    std::cout << "Post criado com sucesso! (ID: " << novoPost->getId() << " ) " << std::endl;
 
     // gerenciador.salvarPost(novoPost);
 }
@@ -219,7 +219,27 @@ void Sistema::diagnosticoSeguranca()
         std::cout << "Sem usuarios cadastrados." << std::endl;
         return;
     }
-    // verificar as palavras perigosas e o acesso a elas
+    std::cout << "\nDIAGNOSTICO DE SEGURANCA: POSTS CENSURADOS\n";
+
+    int postsCensurados = 0;
+
+    for (const auto &p : timeline.getAllPosts())
+    {
+        if (p->getConteudo().find('*') != std::string::npos)
+        {
+            std::cout << "Post ID: " << p->getId()
+                      << " (Autor: " << p->getAutorId()
+                      << ") contem linguagem inapropriada e será censurado." << std::endl;
+            std::cout << "   Conteudo: " << p->getConteudo() << std::endl;
+            postsCensurados++;
+        }
+    }
+    if (postsCensurados == 0)
+    {
+        std::cout << "Nenhum post contendo palavras inapropriadas foi encontrado." << std::endl;
+    }
+
+    std::cout << "\n";
 }
 
 void Sistema::executar()
@@ -262,8 +282,10 @@ void Sistema::executar()
         {
             std::cout << "Fechando o Twitter..." << std::endl;
             ativo = false;
-        } else {
-            std::cout << "Comando invalido." <<std::endl;
+        }
+        else
+        {
+            std::cout << "Comando invalido." << std::endl;
         }
     }
 }
