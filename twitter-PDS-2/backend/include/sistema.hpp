@@ -16,7 +16,7 @@ class Sistema {
 private:
     //GerenciadorDados gerenciador;
 
-    std::vector<std::unique_ptr<Usuario>> usuarios;
+    std::vector<std::shared_ptr<Usuario>> usuarios;
 
     Timeline timeline; 
     int idUsuarioAtivo = 0;

@@ -43,13 +43,13 @@ std::string Sistema::menuComandos() {
 void Sistema::registrarUsuario(int tipo, const std::string& nome, const std::string& email) {
 
     if (tipo == 1) {
-        usuarios.push_back(std::make_unique<UsuarioComum>(nome, email));
+        usuarios.push_back(std::make_shared<UsuarioComum>(nome, email));
     }
     else if (tipo == 2) {
-        usuarios.push_back(std::make_unique<UsuarioAdm>(nome, email));
+        usuarios.push_back(std::make_shared<UsuarioAdm>(nome, email));
     }
     else if (tipo == 3) {
-        usuarios.push_back(std::make_unique<UsuarioSeguranca>(nome, email));
+        usuarios.push_back(std::make_shared<UsuarioSeguranca>(nome, email));
     }
 
     idUsuarioAtivo = usuarios.back()->getId();
