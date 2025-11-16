@@ -18,6 +18,9 @@ private:
     std::vector<int> seguidores;
     std::vector<int> seguindo;
 
+    friend void to_json(nlohmann::json& j, const Usuario& u);
+    friend void from_json(const nlohmann::json& j, Usuario& u);
+
 public:
     Usuario(std::string nome, std::string email);
     virtual ~Usuario() = default;
