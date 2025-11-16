@@ -2,6 +2,7 @@
 #define GERENCIADOR_DADOS_HPP
 
 #include <string>
+#include <memory>
 #include <vector>
 #include <utility>
 #include "usuario.hpp"
