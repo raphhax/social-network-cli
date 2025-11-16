@@ -10,10 +10,12 @@ private:
     std::vector<std::shared_ptr<Post>> posts;
 
 public:
-    Timeline(int idUsuario);
-    void adicionarPost(const Post& post);
-    
-    const std::vector<Post>& getPostsVisiveis() const;
+    Timeline() = default;
+
+    void addPost(std::shared_ptr<Post> post);
+    bool removePost(int id);
+    std::shared_ptr<Post> getPost(int id) const;
+    const std::vector<std::shared_ptr<Post>>& getAllPosts() const;
 };
 
 #endif
