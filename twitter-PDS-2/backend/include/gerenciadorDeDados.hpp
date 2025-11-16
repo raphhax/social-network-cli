@@ -8,17 +8,17 @@
 #include "usuario.hpp"
 #include "post.hpp"
 #include "comentario.hpp"
+#include "nlohmann/json.hpp"
 
 using namespace std;
+
+void from_json(const nlohmann::json& j, std::shared_ptr<Usuario>& u);
 
 class GerenciadorDados {
 private:
     string caminhoUsuarios;
     string caminhoPosts;
     string caminhoComentarios; 
-
-    static string escape(const string& s);
-    static string unescape(const string& s);
 
 public:
     
