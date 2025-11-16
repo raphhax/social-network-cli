@@ -2,8 +2,10 @@
 #include "sistema.hpp"
 
 int main() {
+
     try {
-        Sistema sistema;
+        GerenciadorDados gd("usuarios.json", "posts.json", "comentarios.json");
+        Sistema sistema(gd);
         sistema.executar();
     }
     catch (const std::exception& e) {

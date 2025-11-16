@@ -1,9 +1,16 @@
 #include "sistema.hpp"
 #include <iostream>
 
-Sistema::Sistema(){
-    
+Sistema::Sistema(GerenciadorDados gd): gerenciador(std::move(gd))
+{
+    usuarios = gerenciador.carregarUsuarios();
+
+    auto posts = gerenciador.carregarPosts();
+    for (auto& p : posts) {
+        timeline.addPost(p);
+    }
 }
+
 
 int Sistema::menuInicial() {
     int opcaoAcesso;
@@ -53,20 +60,23 @@ void Sistema::registrarUsuario(int tipo, const std::string& nome, const std::str
     }
 
     idUsuarioAtivo = usuarios.back()->getId();
-    timeline = Timeline(idUsuarioAtivo);
+    timeline = Timeline(idUsuarioAtivo);   
+    
+    gerenciador.salvarUsuarios(usuarios);
 }
 
 void Sistema::criarPost() {
     std::cin.ignore();
     std::string texto;
-    std::cout << "Digite o texto do Tweet:\n";
+    std::cout << "Digite o texto do Tweet:" << std::endl;
     std::getline(std::cin, texto);
 
     auto novoPost = std::make_shared<Post>(idProxPost++, idUsuarioAtivo, texto);
 
     timeline.addPost(novoPost);
-
-    std::cout << "Post criado com sucesso! (ID: " << novoPost->getId() << ")\n";
+    gerenciador.salvarPosts(timeline.getAllPosts());
+    
+    std::cout << "Post criado com sucesso! (ID: " << novoPost->getId() << " ) "<< std::endl;
 
     //gerenciador.salvarPost(novoPost);
 }
@@ -135,6 +145,7 @@ void Sistema::addCurtida() {
         if (p->getId() == idPost) {
             p->adicionarCurtida(idUsuarioAtivo);
             std::cout << "Curtida add!" << std::endl;
+            gerenciador.salvarPosts(timeline.getAllPosts());
             return;
         }
     }
@@ -212,8 +223,7 @@ void Sistema::executar() {
         else if (comando == "fechar_programa") {
             std::cout << "Fechando o Twitter..." << std::endl;
             ativo = false;
-        }
-        else {
+        } else {
             std::cout << "Comando invalido." <<std::endl;
         }
     }
