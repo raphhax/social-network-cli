@@ -6,6 +6,7 @@
 #include <stdexcept> 
 #include <algorithm> 
 #include "comentario.hpp"
+#include "nlohmann/json.hpp"
 
 class Post {
 private:
@@ -17,7 +18,11 @@ private:
     std::string dataHora;
     std::string censurar(const std::string& textoOriginal); 
 
+    friend void to_json(nlohmann::json& j, const Post& p);
+    friend void from_json(const nlohmann::json& j, Post& p);
+
 public:
+    Post();
     Post(int id, int idAutor, const std::string& conteudo);
 
     int getId() const;
