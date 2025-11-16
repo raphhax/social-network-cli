@@ -4,6 +4,7 @@
 #include <string>
 #include <vector>
 #include "post.hpp"
+#include "nlohmann/json.hpp"
 
 class Usuario {
 protected:
