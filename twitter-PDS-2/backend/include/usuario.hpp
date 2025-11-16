@@ -1,6 +1,7 @@
 #ifndef USUARIO_HPP
 #define USUARIO_HPP
 
+#include "nlohmann/json.hpp"
 #include <string>
 #include <vector>
 #include "post.hpp"
@@ -23,6 +24,9 @@ public:
 
     Usuario(std::string nome, std::string email);
     virtual ~Usuario() = default;
+
+    virtual void to_json(nlohmann::json& j) const;
+    virtual void from_json(const nlohmann::json& j);
 
     int getId() const;
     std::string getNome() const;
