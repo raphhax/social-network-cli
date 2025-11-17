@@ -22,5 +22,21 @@
         "seguidores": [],
         "seguindo": [],
         "type": "Comum"
+    },
+    {
+        "email": "bahiagabriel334@gmail.com",
+        "id": 4,
+        "nome": "gabriel",
+        "seguidores": [],
+        "seguindo": [],
+        "type": "Admin"
+    },
+    {
+        "email": "bahia@ufmg",
+        "id": 5,
+        "nome": "bahia",
+        "seguidores": [],
+        "seguindo": [],
+        "type": "Comum"
     }
 ]
