@@ -38,5 +38,13 @@
         "seguidores": [],
         "seguindo": [],
         "type": "Comum"
+    },
+    {
+        "email": "gb@dados",
+        "id": 6,
+        "nome": "gb",
+        "seguidores": [],
+        "seguindo": [],
+        "type": "Comum"
     }
 ]
