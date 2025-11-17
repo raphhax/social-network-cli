@@ -187,6 +187,32 @@ void Sistema::addCurtida()
 
 void Sistema::addComentario()
 {
+    int idPost;
+    std::cout << "Digite o ID do post para comentar: ";
+    std::cin >> idPost;
+
+    std::shared_ptr<Post> post = timeline.getPost(idPost);
+
+    if (post != nullptr) {
+        std::cin.ignore(); 
+        std::string texto;
+        std::cout << "Digite seu comentario: ";
+        std::getline(std::cin, texto);
+        
+        try {
+            int idComentario = post->getContagemComentarios() + 1; 
+            
+            Comentario novoComentario(idComentario, idUsuarioAtivo, texto);
+            post->adicionarComentario(novoComentario);
+            
+            std::cout << "Comentario adicionado!\n";
+            gerenciador.salvarPosts(timeline.getAllPosts());
+        } catch (const std::exception& e) {
+            std::cout << "Erro ao comentar: " << e.what() << std::endl;
+        }
+    } else {
+        std::cout << "Post com ID " << idPost << " NAO existe." << std::endl;
+    }
 }
 
 void Sistema::visualizarPost()
