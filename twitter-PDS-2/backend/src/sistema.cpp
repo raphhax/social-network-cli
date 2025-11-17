@@ -258,15 +258,7 @@ void Sistema::diagnosticoSeguranca()
 void Sistema::executar()
 {
 
-    int tipo = menuInicial();
-
-    std::string nome, email;
-    std::cout << "Digite seu nome: ";
-    std::cin >> nome;
-    std::cout << "Digite seu email: ";
-    std::cin >> email;
-
-    registrarUsuario(tipo, nome, email);
+    iniciarSessao();
 
     bool ativo = true;
 
@@ -300,5 +292,40 @@ void Sistema::executar()
         {
             std::cout << "Comando invalido." << std::endl;
         }
+    }
+}
+
+std::shared_ptr<Usuario> Sistema::verificarUsuario(const std::string& nome) {
+    for (const auto& u_ptr : usuarios) {
+        if (u_ptr->getNome() == nome) {
+            return u_ptr; 
+        }
+    }
+    return nullptr; 
+}
+
+void Sistema::iniciarSessao() {
+    std::cout << "\n--- BEM VINDO AO TWITTER PDS2 ---\n";
+    std::cout << "Digite seu nome de usuario (username): @";
+    std::string nome;
+    std::cin >> nome;
+    std::shared_ptr<Usuario> usuarioEncontrado = verificarUsuario(nome);
+    if (usuarioEncontrado != nullptr) {
+        std::cout << "Bem vindo de volta, @" << nome << "!\n";
+        idUsuarioAtivo = usuarioEncontrado->getId();
+        timeline = Timeline(idUsuarioAtivo); 
+        auto posts = gerenciador.carregarPosts();
+        for (auto& p : posts) {
+            timeline.addPost(p);
+        }
+    } else {
+        std::cout << "Usuario @" << nome << " nao encontrado. Vamos criar sua conta.\n";
+        std::cout << "Digite seu email: ";
+        std::string email;
+        std::cin >> email;
+
+        int tipo = menuInicial(); 
+        registrarUsuario(tipo, nome, email); 
+        std::cout << "Conta criada com sucesso!\n";
     }
 }

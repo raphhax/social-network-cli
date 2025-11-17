@@ -35,6 +35,9 @@ private:
     void visualizarUsuarios();
     void diagnosticoSeguranca();
 
+    void iniciarSessao(); 
+    std::shared_ptr<Usuario> verificarUsuario(const std::string& nome);
+
 public:
     Sistema(GerenciadorDados gd);
     
