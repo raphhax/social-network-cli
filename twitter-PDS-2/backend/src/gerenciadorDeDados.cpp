@@ -144,5 +144,23 @@ std::vector<std::pair<int, Comentario>> GerenciadorDados::carregarComentarios() 
     } catch (...) {
         return {};
     }
+
+
+    
 }
 
+std::vector<std::shared_ptr<Post>> GerenciadorDados::buscarPostsPorPalavrasChave(const std::vector<std::string>& palavrasChave) {
+    std::vector<std::shared_ptr<Post>> todosPosts = carregarPosts();
+    std::vector<std::shared_ptr<Post>> postsSuspeitos;
+
+    for (const auto& post : todosPosts) {
+        std::string conteudo = post->getConteudo();
+        
+        for (const auto& palavra : palavrasChave) {
+            if (conteudo.find(palavra) != std::string::npos) {
+                postsSuspeitos.push_back(post);
+                break; 
+        }
+    }
+    return postsSuspeitos;
+}
