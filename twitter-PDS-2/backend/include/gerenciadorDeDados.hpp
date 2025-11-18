@@ -34,6 +34,8 @@ public:
 
     void salvarComentarios(const std::vector<std::pair<int, Comentario>>& lista);
     std::vector<std::pair<int, Comentario>> carregarComentarios();
+
+    std::vector<std::shared_ptr<Post>> buscarPostsPorPalavrasChave(const std::vector<std::string>& palavrasChave);
 };
 
 #endif 
