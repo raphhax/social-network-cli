@@ -113,14 +113,17 @@ void Sistema::alterarPerfil()
 {
 
     std::shared_ptr<Usuario> usuarioAtivo = nullptr;
-    for (auto& u : usuarios) {
-        if (u->getId() == idUsuarioAtivo) {
+    for (auto &u : usuarios)
+    {
+        if (u->getId() == idUsuarioAtivo)
+        {
             usuarioAtivo = u;
             break;
         }
     }
 
-    if (!usuarioAtivo) {
+    if (!usuarioAtivo)
+    {
         std::cout << "Erro: Usuário atual não encontrado.\n";
         return;
     }
@@ -144,7 +147,6 @@ void Sistema::alterarPerfil()
             usuarioAtivo->editarPerfil(alteracao, usuarioAtivo->getEmail());
             std::cout << "Nome alterado!\n";
             gerenciador.salvarUsuarios(usuarios);
-            
         }
         else if (opcao == 2)
         {
@@ -194,24 +196,30 @@ void Sistema::addComentario()
 
     std::shared_ptr<Post> post = timeline.getPost(idPost);
 
-    if (post != nullptr) {
-        std::cin.ignore(); 
+    if (post != nullptr)
+    {
+        std::cin.ignore();
         std::string texto;
         std::cout << "Digite seu comentario: ";
         std::getline(std::cin, texto);
-        
-        try {
-            int idComentario = post->getContagemComentarios() + 1; 
-            
+
+        try
+        {
+            int idComentario = post->getContagemComentarios() + 1;
+
             Comentario novoComentario(idComentario, idUsuarioAtivo, texto);
             post->adicionarComentario(novoComentario);
-            
+
             std::cout << "Comentario adicionado!\n";
             gerenciador.salvarPosts(timeline.getAllPosts());
-        } catch (const std::exception& e) {
+        }
+        catch (const std::exception &e)
+        {
             std::cout << "Erro ao comentar: " << e.what() << std::endl;
         }
-    } else {
+    }
+    else
+    {
         std::cout << "Post com ID " << idPost << " NAO existe." << std::endl;
     }
 }
@@ -231,6 +239,14 @@ void Sistema::visualizarPost()
             std::cout << "Texto: " << p->getConteudo() << std::endl;
             std::cout << "Curtidas: " << p->contarCurtidas() << "\n";
             // peagr todos os comentarios do post
+            std::cout << "Comentarios (" << p->getContagemComentarios() << "):" << std::endl;
+            for (const auto &c : p->getComentarios())
+            {
+                std::cout << "ID Comentario: " << c.getId()
+                          << " / Autor ID: " << c.getAutorId()
+                          << " / Texto: " << c.getTexto() << std::endl;
+            }
+            std::cout << "\n";
             return;
         }
     }
@@ -324,37 +340,45 @@ void Sistema::executar()
     }
 }
 
-std::shared_ptr<Usuario> Sistema::verificarUsuario(const std::string& nome) {
-    for (const auto& u_ptr : usuarios) {
-        if (u_ptr->getNome() == nome) {
-            return u_ptr; 
+std::shared_ptr<Usuario> Sistema::verificarUsuario(const std::string &nome)
+{
+    for (const auto &u_ptr : usuarios)
+    {
+        if (u_ptr->getNome() == nome)
+        {
+            return u_ptr;
         }
     }
-    return nullptr; 
+    return nullptr;
 }
 
-void Sistema::iniciarSessao() {
+void Sistema::iniciarSessao()
+{
     std::cout << "\n--- BEM VINDO AO TWITTER PDS2 ---\n";
     std::cout << "Digite seu nome de usuario (username): @";
     std::string nome;
     std::cin >> nome;
     std::shared_ptr<Usuario> usuarioEncontrado = verificarUsuario(nome);
-    if (usuarioEncontrado != nullptr) {
+    if (usuarioEncontrado != nullptr)
+    {
         std::cout << "Bem vindo de volta, @" << nome << "!\n";
         idUsuarioAtivo = usuarioEncontrado->getId();
-        timeline = Timeline(idUsuarioAtivo); 
+        timeline = Timeline(idUsuarioAtivo);
         auto posts = gerenciador.carregarPosts();
-        for (auto& p : posts) {
+        for (auto &p : posts)
+        {
             timeline.addPost(p);
         }
-    } else {
+    }
+    else
+    {
         std::cout << "Usuario @" << nome << " nao encontrado. Vamos criar sua conta.\n";
         std::cout << "Digite seu email: ";
         std::string email;
         std::cin >> email;
 
-        int tipo = menuInicial(); 
-        registrarUsuario(tipo, nome, email); 
+        int tipo = menuInicial();
+        registrarUsuario(tipo, nome, email);
         std::cout << "Conta criada com sucesso!\n";
     }
 }
@@ -362,27 +386,32 @@ void Sistema::iniciarSessao() {
 void Sistema::buscarPalavrasChave()
 {
     std::shared_ptr<Usuario> usuarioAtivo = nullptr;
-    for (auto& u : usuarios) {
-        if (u->getId() == idUsuarioAtivo) {
+    for (auto &u : usuarios)
+    {
+        if (u->getId() == idUsuarioAtivo)
+        {
             usuarioAtivo = u;
             break;
         }
     }
-    if (!usuarioAtivo || !usuarioAtivo->acessarSegurancaDigital()) {
+    if (!usuarioAtivo || !usuarioAtivo->acessarSegurancaDigital())
+    {
         std::cout << "Apenas usuarios de seguranca podem usar esta funcao.\n";
         return;
     }
     std::cout << "\n--- BUSCA POR PALAVRAS-CHAVE ---\n";
     std::cout << "Digite as palavras suspeitas  e para parar, digite 'fim':\n";
-    
+
     std::vector<std::string> palavras;
     std::string palavra;
 
-    while (std::cin >> palavra && palavra != "fim") {
+    while (std::cin >> palavra && palavra != "fim")
+    {
         palavras.push_back(palavra);
     }
 
-    if (palavras.empty()) {
+    if (palavras.empty())
+    {
         std::cout << "Nenhuma palavra informada.\n";
         return;
     }
@@ -390,11 +419,15 @@ void Sistema::buscarPalavrasChave()
     std::cout << "Buscando posts...\n";
     auto postsEncontrados = gerenciador.buscarPostsPorPalavrasChave(palavras);
 
-    if (postsEncontrados.empty()) {
+    if (postsEncontrados.empty())
+    {
         std::cout << "Nenhum post encontrado com essas palavras.\n";
-    } else {
+    }
+    else
+    {
         std::cout << "\nForam encontrados " << postsEncontrados.size() << " posts suspeitos:\n";
-        for (const auto& p : postsEncontrados) {
+        for (const auto &p : postsEncontrados)
+        {
             std::cout << "\n";
             std::cout << "Post ID: " << p->getId() << " | Autor ID: " << p->getAutorId() << "\n";
             std::cout << "Conteudo: " << p->getConteudo() << "\n";
