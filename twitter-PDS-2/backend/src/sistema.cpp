@@ -310,6 +310,8 @@ void Sistema::executar()
             visualizarUsuarios();
         else if (comando == "diagnostico_seguranca")
             diagnosticoSeguranca();
+        else if (comando == "buscar_palavras_chave")
+            buscarPalavrasChave();
         else if (comando == "fechar_programa")
         {
             std::cout << "Fechando o Twitter..." << std::endl;
