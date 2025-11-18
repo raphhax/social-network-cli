@@ -240,11 +240,18 @@ void Sistema::visualizarPost()
             std::cout << "Curtidas: " << p->contarCurtidas() << "\n";
             // peagr todos os comentarios do post
             std::cout << "Comentarios (" << p->getContagemComentarios() << "):" << std::endl;
-            for (const auto &c : p->getComentarios())
+            if (p->getContagemComentarios() == 0)
             {
-                std::cout << "ID Comentario: " << c.getId()
-                          << " / Autor ID: " << c.getAutorId()
-                          << " / Texto: " << c.getTexto() << std::endl;
+                std::cout << "  Nenhum comentario neste post." << std::endl;
+            }
+            else
+            {
+                for (const auto &c : p->getComentarios())
+                {
+                    std::cout << "ID Comentario: " << c.getId()
+                              << " / Autor ID: " << c.getAutorId()
+                              << " / Texto: " << c.getTexto() << std::endl;
+                }
             }
             std::cout << "\n";
             return;
