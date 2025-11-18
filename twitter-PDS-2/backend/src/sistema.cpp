@@ -1,6 +1,5 @@
 #include "sistema.hpp"
 #include <iostream>
-#include <limits>
 
 Sistema::Sistema(GerenciadorDados gd) : gerenciador(std::move(gd))
 {
@@ -447,7 +446,7 @@ int Sistema::lerInteiroSeguro(const std::string& mensagem) {
         } else {
             std::cout << "Entrada invalida! Por favor, digite um numero inteiro.\n";
             std::cin.clear(); 
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); 
+            std::cin.ignore(10000, '\n'); 
         }
     }
 }
