@@ -162,5 +162,6 @@ std::vector<std::shared_ptr<Post>> GerenciadorDados::buscarPostsPorPalavrasChave
                 break; 
         }
     }
+} 
     return postsSuspeitos;
 }
