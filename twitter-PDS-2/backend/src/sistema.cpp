@@ -1,5 +1,6 @@
 #include "sistema.hpp"
 #include <iostream>
+#include <limits>
 
 Sistema::Sistema(GerenciadorDados gd) : gerenciador(std::move(gd))
 {
@@ -24,7 +25,7 @@ int Sistema::menuInicial()
         std::cout << "2 - Usuario Administrador\n";
         std::cout << "3 - Usuario de Segurança\n";
         std::cout << "Opcao: ";
-        std::cin >> opcaoAcesso;
+        opcaoAcesso = lerInteiroSeguro("Opcao: ");
 
     } while (opcaoAcesso < 1 || opcaoAcesso > 3);
     return opcaoAcesso;
@@ -135,7 +136,7 @@ void Sistema::alterarPerfil()
     {
 
         std::cout << "\nAlterar Perfil:\n1) Nome\n2) Email\n3) Voltar\nOpcao: ";
-        std::cin >> opcao;
+        opcao = lerInteiroSeguro("Opcao: ");
 
         if (opcao == 1)
         {
@@ -170,9 +171,7 @@ void Sistema::alterarPerfil()
 
 void Sistema::addCurtida()
 {
-    int idPost;
-    std::cout << "Digite o ID do post para curtir: ";
-    std::cin >> idPost;
+    int idPost = lerInteiroSeguro("Digite o ID do post para curtir: ");
 
     for (auto &p : timeline.getAllPosts())
     {
@@ -190,9 +189,7 @@ void Sistema::addCurtida()
 
 void Sistema::addComentario()
 {
-    int idPost;
-    std::cout << "Digite o ID do post para comentar: ";
-    std::cin >> idPost;
+    int idPost = lerInteiroSeguro("Digite o ID do post para comentar: ");
 
     std::shared_ptr<Post> post = timeline.getPost(idPost);
 
@@ -226,9 +223,7 @@ void Sistema::addComentario()
 
 void Sistema::visualizarPost()
 {
-    int idPost;
-    std::cout << "Digite o ID do post para visualizar: ";
-    std::cin >> idPost;
+   int idPost = lerInteiroSeguro("Digite o ID do post para visualizar: ");
 
     for (const auto &p : timeline.getAllPosts())
     {
@@ -440,5 +435,19 @@ void Sistema::buscarPalavrasChave()
             std::cout << "Conteudo: " << p->getConteudo() << "\n";
         }
         std::cout << "\n";
+    }
+}
+
+int Sistema::lerInteiroSeguro(const std::string& mensagem) {
+    int valor;
+    while (true) {
+        std::cout << mensagem;
+        if (std::cin >> valor) {
+            return valor;
+        } else {
+            std::cout << "Entrada invalida! Por favor, digite um numero inteiro.\n";
+            std::cin.clear(); 
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); 
+        }
     }
 }
