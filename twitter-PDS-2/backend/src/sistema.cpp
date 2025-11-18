@@ -42,6 +42,7 @@ std::string Sistema::menuComandos()
     std::cout << "- visualizar_post\n";
     std::cout << "- visualizar_usuarios\n";
     std::cout << "- diagnostico_seguranca\n";
+    std::cout << "- buscar_palavras_chave\n";
     std::cout << "- fechar_programa\n\n";
     std::cout << "Digite o comando: ";
     std::cin >> comando;
@@ -353,5 +354,49 @@ void Sistema::iniciarSessao() {
         int tipo = menuInicial(); 
         registrarUsuario(tipo, nome, email); 
         std::cout << "Conta criada com sucesso!\n";
+    }
+}
+
+void Sistema::buscarPalavrasChave()
+{
+    std::shared_ptr<Usuario> usuarioAtivo = nullptr;
+    for (auto& u : usuarios) {
+        if (u->getId() == idUsuarioAtivo) {
+            usuarioAtivo = u;
+            break;
+        }
+    }
+    if (!usuarioAtivo || !usuarioAtivo->acessarSegurancaDigital()) {
+        std::cout << "Apenas usuarios de seguranca podem usar esta funcao.\n";
+        return;
+    }
+    std::cout << "\n--- BUSCA POR PALAVRAS-CHAVE ---\n";
+    std::cout << "Digite as palavras suspeitas  e para parar, digite 'fim':\n";
+    
+    std::vector<std::string> palavras;
+    std::string palavra;
+
+    while (std::cin >> palavra && palavra != "fim") {
+        palavras.push_back(palavra);
+    }
+
+    if (palavras.empty()) {
+        std::cout << "Nenhuma palavra informada.\n";
+        return;
+    }
+
+    std::cout << "Buscando posts...\n";
+    auto postsEncontrados = gerenciador.buscarPostsPorPalavrasChave(palavras);
+
+    if (postsEncontrados.empty()) {
+        std::cout << "Nenhum post encontrado com essas palavras.\n";
+    } else {
+        std::cout << "\nForam encontrados " << postsEncontrados.size() << " posts suspeitos:\n";
+        for (const auto& p : postsEncontrados) {
+            std::cout << "\n";
+            std::cout << "Post ID: " << p->getId() << " | Autor ID: " << p->getAutorId() << "\n";
+            std::cout << "Conteudo: " << p->getConteudo() << "\n";
+        }
+        std::cout << "\n";
     }
 }
