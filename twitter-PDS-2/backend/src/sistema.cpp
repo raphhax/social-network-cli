@@ -92,7 +92,7 @@ void Sistema::criarPost()
 
 void Sistema::visualizarTimeline()
 {
-    std::cout << "\ntwittertwitter -- TIMELINE -- twittertwitter" << std::endl;
+    std::cout << "\n---------- TIMELINE ----------" << std::endl;
 
     const auto &posts = timeline.getAllPosts();
 
