@@ -1,24 +1,10 @@
 [
     {
         "comentarios": [],
-        "conteudo": "crime",
+        "conteudo": "testando",
         "curtidas": [],
-        "dataHora": "2025-11-18 10:25:03",
+        "dataHora": "2025-11-18 13:51:10",
         "id": 1,
-        "idAutor": 1
-    },
-    {
-        "comentarios": [
-            {
-                "id": 1,
-                "idAutor": 1,
-                "texto": "meu Deus, quem foi?"
-            }
-        ],
-        "conteudo": "foi cometido um crime",
-        "curtidas": [],
-        "dataHora": "2025-11-18 10:25:56",
-        "id": 2,
-        "idAutor": 1
+        "idAutor": 3
     }
 ]
