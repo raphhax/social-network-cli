@@ -8,7 +8,13 @@
         "idAutor": 1
     },
     {
-        "comentarios": [],
+        "comentarios": [
+            {
+                "id": 1,
+                "idAutor": 1,
+                "texto": "meu Deus, quem foi?"
+            }
+        ],
         "conteudo": "foi cometido um crime",
         "curtidas": [],
         "dataHora": "2025-11-18 10:25:56",
