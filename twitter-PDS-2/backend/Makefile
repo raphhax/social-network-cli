@@ -97,5 +97,5 @@ run: build/main
 	./build/main
 
 clean:
-    -rm -rf build
-    -rmdir /S /Q build
+	-rm -rf build
+	-rmdir /S /Q build
