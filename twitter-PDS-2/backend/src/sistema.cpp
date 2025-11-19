@@ -298,18 +298,31 @@ void Sistema::addCurtida()
 {
     int idPost = lerInteiroSeguro("Digite o ID do post para curtir: ");
 
-    for (auto &p : timeline.getAllPosts())
-    {
-        if (p->getId() == idPost)
-        {
-            p->adicionarCurtida(idUsuarioAtivo);
-            std::cout << "Curtida add!" << std::endl;
-            gerenciador.salvarPosts(timeline.getAllPosts());
-            return;
+    if (timeline.getAllPosts().empty()) {
+        std::cout << "Nao existem posts para curtir.\n";
+        return;
+    }
+    try {
+        for (auto &p : timeline.getAllPosts())
+        {   
+
+            if (p->getId() == idPost)
+            {
+                p->adicionarCurtida(idUsuarioAtivo);
+                std::cout << "Curtida add!" << std::endl;
+                gerenciador.salvarPosts(timeline.getAllPosts());
+                return;
+            }
         }
+        
+    }
+
+    catch (const std::exception& e) {
+        std::cout << "Erro ao adicionar curtida: " << e.what() << "\n";
     }
 
     std::cout << "Post com ID " << idPost << " NAO existe." << std::endl;
+    
 }
 
 void Sistema::addComentario()
@@ -350,32 +363,42 @@ void Sistema::visualizarPost()
 {
    int idPost = lerInteiroSeguro("Digite o ID do post para visualizar: ");
 
-    for (const auto &p : timeline.getAllPosts())
-    {
-        if (p->getId() == idPost)
+    
+    if (timeline.getAllPosts().empty()) {
+        std::cout << "Nao existem posts para visualizar.\n";
+        return;
+    }
+    try{
+        for (const auto &p : timeline.getAllPosts())
         {
-            std::cout << "\n POST " << std::endl;
-            std::cout << "Autor: " << p->getAutorId() << std::endl;
-            std::cout << "Texto: " << p->getConteudo() << std::endl;
-            std::cout << "Curtidas: " << p->contarCurtidas() << "\n";
-            // peagr todos os comentarios do post
-            std::cout << "Comentarios (" << p->getContagemComentarios() << "):" << std::endl;
-            if (p->getContagemComentarios() == 0)
+            if (p && p->getId() == idPost)
             {
-                std::cout << "  Nenhum comentario neste post." << std::endl;
-            }
-            else
-            {
-                for (const auto &c : p->getComentarios())
+                std::cout << "\n POST " << std::endl;
+                std::cout << "Autor: " << p->getAutorId() << std::endl;
+                std::cout << "Texto: " << p->getConteudo() << std::endl;
+                std::cout << "Curtidas: " << p->contarCurtidas() << "\n";
+                // peagr todos os comentarios do post
+                std::cout << "Comentarios (" << p->getContagemComentarios() << "):" << std::endl;
+                if (p->getContagemComentarios() == 0)
                 {
-                    std::cout << "ID Comentario: " << c.getId()
-                              << " / Autor ID: " << c.getAutorId()
-                              << " / Texto: " << c.getTexto() << std::endl;
+                    std::cout << "  Nenhum comentario neste post." << std::endl;
                 }
+                else
+                {
+                    for (const auto &c : p->getComentarios())
+                    {
+                        std::cout << "ID Comentario: " << c.getId()
+                                << " / Autor ID: " << c.getAutorId()
+                                << " / Texto: " << c.getTexto() << std::endl;
+                    }
+                }
+                std::cout << "\n";
+                return;
             }
-            std::cout << "\n";
-            return;
         }
+    }
+    catch (const std::exception &e) {
+        std::cout << "Erro ao visualizar o post: " << e.what() << "\n";
     }
 
     std::cout << "Post com ID " << idPost << " NAO existe." << std::endl;
