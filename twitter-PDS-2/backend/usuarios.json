@@ -22,5 +22,21 @@
         "seguidores": [],
         "seguindo": [],
         "type": "Comum"
+    },
+    {
+        "email": "raphael@gmail.com",
+        "id": 4,
+        "nome": "raphhax",
+        "seguidores": [],
+        "seguindo": [],
+        "type": "Comum"
+    },
+    {
+        "email": "gabrielBaea@email.com",
+        "id": 5,
+        "nome": "gaybriel",
+        "seguidores": [],
+        "seguindo": [],
+        "type": "Seguranca"
     }
 ]
