@@ -1,14 +1,50 @@
 #include "sistema.hpp"
 #include <iostream>
+#include <limits>      
+#include <stdexcept>   
 
 Sistema::Sistema(GerenciadorDados gd) : gerenciador(std::move(gd))
 {
-    usuarios = gerenciador.carregarUsuarios();
+    
+    try {
+        usuarios = gerenciador.carregarUsuarios();
 
-    auto posts = gerenciador.carregarPosts();
-    for (auto &p : posts)
-    {
-        timeline.addPost(p);
+        if (usuarios.empty()) {
+            std::cout << "Aviso: Nenhum usuario encontrado no arquivo. "
+                      << "O sistema iniciara sem usuarios carregados.\n";
+        }
+    }
+    catch (const std::exception &e) {
+        std::cout << "Erro ao carregar usuarios: " << e.what() << "\n"
+                  << "Iniciando o sistema com lista de usuarios vazia.\n";
+        usuarios.clear();
+    }
+
+    
+    try {
+        auto posts = gerenciador.carregarPosts();
+
+        if (posts.empty()) {
+            std::cout << "Aviso: Nenhum post encontrado. Timeline iniciada vazia.\n";
+        }
+
+        for (auto &p : posts) {
+            if (p == nullptr) {
+                std::cout << "Aviso: Post nulo encontrado e ignorado durante o carregamento.\n";
+                continue;
+            }
+
+            try {
+                timeline.addPost(p);
+            }
+            catch (const std::exception &e) {
+                std::cout << "Erro ao adicionar post na timeline: " << e.what() << "\n";
+            }
+        }
+    }
+    catch (const std::exception &e) {
+        std::cout << "Erro ao carregar posts: " << e.what() << "\n"
+                  << "Timeline iniciada vazia.\n";
     }
 }
 
@@ -17,59 +53,126 @@ int Sistema::menuInicial()
     int opcaoAcesso;
 
     std::cout << "Bem vindo ao Twitter PDS2!\n";
-    do
+
+    while (true)
     {
         std::cout << "Selecione o seu tipo de acesso:\n";
         std::cout << "1 - Usuario Comum\n";
         std::cout << "2 - Usuario Administrador\n";
-        std::cout << "3 - Usuario de Segurança\n";
+        std::cout << "3 - Usuario de Seguranca\n";
         std::cout << "Opcao: ";
-        opcaoAcesso = lerInteiroSeguro("Opcao: ");
 
-    } while (opcaoAcesso < 1 || opcaoAcesso > 3);
-    return opcaoAcesso;
+        std::cin >> opcaoAcesso;
+
+        if (std::cin.fail())
+        {
+            std::cin.clear();                   
+            std::cin.ignore(10000, '\n');       
+            std::cout << "Entrada invalida! Digite um numero entre 1 e 3.\n\n";
+            continue;                            
+        }
+
+        
+        if (opcaoAcesso < 1 || opcaoAcesso > 3)
+        {
+            std::cout << "Opcao invalida! Escolha 1, 2 ou 3.\n\n";
+            continue;
+        }
+
+
+        return opcaoAcesso;
+    }
 }
 
 std::string Sistema::menuComandos()
 {
     std::string comando;
-    std::cout << "\nComandos disponiveis:\n";
-    std::cout << "- criar_post\n";
-    std::cout << "- visualizar_timeline\n";
-    std::cout << "- alterar_perfil\n";
-    std::cout << "- add_curtida\n";
-    std::cout << "- add_comentario\n";
-    std::cout << "- visualizar_post\n";
-    std::cout << "- visualizar_usuarios\n";
-    std::cout << "- diagnostico_seguranca\n";
-    std::cout << "- buscar_palavras_chave\n";
-    std::cout << "- fechar_programa\n\n";
-    std::cout << "Digite o comando: ";
-    std::cin >> comando;
 
-    return comando;
+    while (true)
+    {
+        std::cout << "\nComandos disponiveis:\n";
+        std::cout << "- criar_post\n";
+        std::cout << "- visualizar_timeline\n";
+        std::cout << "- alterar_perfil\n";
+        std::cout << "- add_curtida\n";
+        std::cout << "- add_comentario\n";
+        std::cout << "- visualizar_post\n";
+        std::cout << "- visualizar_usuarios\n";
+        std::cout << "- diagnostico_seguranca\n";
+        std::cout << "- buscar_palavras_chave\n";
+        std::cout << "- fechar_programa\n\n";
+        std::cout << "Digite o comando: ";
+
+        std::cin >> comando;
+
+        if (std::cin.fail())
+        {
+            std::cin.clear();
+            std::cin.ignore(10000, '\n');
+            std::cout << "Entrada invalida! Tente novamente.\n\n";
+            continue;
+        }
+
+        
+        if (comando.empty())
+        {
+            std::cout << "Comando nao pode ser vazio! Tente novamente.\n\n";
+            continue;
+        }
+
+        return comando;
+    }
 }
 
 void Sistema::registrarUsuario(int tipo, const std::string &nome, const std::string &email)
 {
 
-    if (tipo == 1)
-    {
-        usuarios.push_back(std::make_shared<UsuarioComum>(nome, email));
+    if (nome.empty()) {
+        throw std::invalid_argument("O nome do usuario nao pode ser vazio.");
     }
-    else if (tipo == 2)
-    {
-        usuarios.push_back(std::make_shared<UsuarioAdm>(nome, email));
+
+    if (email.empty() || email.find('@') == std::string::npos) {
+        throw std::invalid_argument("Email invalido. Insira um email contendo '@'.");
     }
-    else if (tipo == 3)
-    {
-        usuarios.push_back(std::make_shared<UsuarioSeguranca>(nome, email));
+
+    if (tipo < 1 || tipo > 3) {
+        throw std::invalid_argument("Tipo de usuario invalido. Escolha 1, 2 ou 3.");
     }
+
+    try{
+        if (tipo == 1)
+        {
+            usuarios.push_back(std::make_shared<UsuarioComum>(nome, email));
+        }
+        else if (tipo == 2)
+        {
+            usuarios.push_back(std::make_shared<UsuarioAdm>(nome, email));
+        }
+        else if (tipo == 3)
+        {
+            usuarios.push_back(std::make_shared<UsuarioSeguranca>(nome, email));
+        }
+    }
+    catch(const std::exception& e)
+    {
+        throw std::runtime_error(std::string("Falha ao criar usuario: ") + e.what());
+    }
+
+    if (usuarios.empty()) {
+        throw std::runtime_error("Erro interno: nenhum usuario foi criado.");
+    }
+
+
 
     idUsuarioAtivo = usuarios.back()->getId();
     timeline = Timeline(idUsuarioAtivo);
 
-    gerenciador.salvarUsuarios(usuarios);
+    try {
+        gerenciador.salvarUsuarios(usuarios);
+    } catch(const std::exception& e) {
+        throw std::runtime_error("Erro ao salvar usuarios no arquivo.");
+    }
+
 }
 
 void Sistema::criarPost()
@@ -79,18 +182,32 @@ void Sistema::criarPost()
     std::cout << "Digite o texto do Tweet:" << std::endl;
     std::getline(std::cin, texto);
 
-    auto novoPost = std::make_shared<Post>(idProxPost++, idUsuarioAtivo, texto);
+    if (texto.empty()) {
+        std::cout << "Erro: o texto do post nao pode ser vazio.\n";
+        return;
+    }
 
-    timeline.addPost(novoPost);
-    gerenciador.salvarPosts(timeline.getAllPosts());
 
-    std::cout << "Post criado com sucesso! (ID: " << novoPost->getId() << " ) " << std::endl;
+    try{
+        auto novoPost = std::make_shared<Post>(idProxPost++, idUsuarioAtivo, texto);
+
+        timeline.addPost(novoPost);
+        gerenciador.salvarPosts(timeline.getAllPosts());
+
+        std::cout << "Post criado com sucesso! (ID: " << novoPost->getId() << " ) " << std::endl;
+    }
+        catch(const std::exception& e)
+    {
+        std::cout << "Erro ao criar o post: " << e.what() << std::endl;
+        idProxPost--;
+    }
 
     // gerenciador.salvarPost(novoPost);
 }
 
 void Sistema::visualizarTimeline()
 {
+    try {
     std::cout << "\n---------- TIMELINE ----------" << std::endl;
 
     const auto &posts = timeline.getAllPosts();
@@ -103,9 +220,17 @@ void Sistema::visualizarTimeline()
 
     for (const auto &p : posts)
     {
+        if (!p) {
+            std::cout << "Aviso: Post invalido encontrado e ignorado.\n";
+            continue;
+        }
         std::cout << "Id post: " << p->getId() << "\nId Autor: " << p->getAutorId() << std::endl;
         std::cout << p->getConteudo() << "\n"
                   << std::endl;
+    }
+
+    } catch(const std::exception& e) {
+        std::cout << "Erro ao exibir a timeline: " << e.what() << "\n";
     }
 }
 
@@ -138,7 +263,8 @@ void Sistema::alterarPerfil()
         opcao = lerInteiroSeguro("Opcao: ");
 
         if (opcao == 1)
-        {
+        {   
+            
             std::cout << "Novo nome: ";
             std::cin >> alteracao;
             // usuario->setNome(alteracao);
@@ -152,7 +278,7 @@ void Sistema::alterarPerfil()
         {
             std::cout << "Novo email: ";
             std::cin >> alteracao;
-            // usuario->setEmail(alteracao);
+            // usuario->setEmail(alteracao); 
             usuarioAtivo->editarPerfil(usuarioAtivo->getNome(), alteracao);
             std::cout << "Email alterado!\n";
             gerenciador.salvarUsuarios(usuarios);
