@@ -225,7 +225,7 @@ void Sistema::visualizarTimeline() {
 
     for (const auto &p : posts) {
         std::cout << "---------------------\n";
-        std::cout << "(ID: " << p->getId() << ") @" << getNomePeloId(p->getAutorId()) << ":\n";
+        std::cout << "(ID: " << p->getId() << ") @" << getNomePeloId(p->getAutorId()) << " [" << p->getData() << ":\n";
         std::cout << p->getConteudo() << "\n";
         std::cout << "Likes: " << p->contarCurtidas() << " | Coments: " << p->getContagemComentarios() << "\n";
     }
