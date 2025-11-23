@@ -481,7 +481,7 @@ void Sistema::verPerfil() {
     }
     if (eu == nullptr) return;
 
-    std::cout << "\n================ MEU PERFIL ================\n";
+    std::cout << MAGENTA << "\n================ MEU PERFIL ================\n" << RESET;
     std::cout << "Nome: " << CYAN << "@" << eu->getNome() << "\n" << RESET;
     std::cout << "Email: " << eu->getEmail() << "\n";
     std::cout << "Meu ID: " << eu->getId() << "\n";
