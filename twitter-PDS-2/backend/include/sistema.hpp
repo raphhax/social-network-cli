@@ -34,8 +34,9 @@ private:
     void visualizarPost();
     void visualizarUsuarios();
     void diagnosticoSeguranca();
-
+    void buscarPalavrasChave();
     void iniciarSessao(); 
+    int lerInteiroSeguro(const std::string& mensagem);
     std::shared_ptr<Usuario> verificarUsuario(const std::string& nome);
 
 public:

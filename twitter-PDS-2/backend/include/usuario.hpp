@@ -20,7 +20,11 @@ private:
 
 public:
 
-    static void atualizarProximoId(int idLido);
+    static void atualizarProximoId(int novoId) {
+        if (novoId >= proximoId) {
+            proximoId = novoId + 1;
+        }
+    }
 
     Usuario() : id(proximoId++) {}
 
