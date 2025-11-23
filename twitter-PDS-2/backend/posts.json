@@ -1,28 +1,10 @@
 [
     {
         "comentarios": [],
-        "conteudo": "ola mundao",
-        "curtidas": [
-            4
-        ],
-        "dataHora": "2025-11-19 14:34:31",
-        "id": 1,
-        "idAutor": 4
-    },
-    {
-        "comentarios": [
-            {
-                "id": 1,
-                "idAutor": 4,
-                "texto": "add primeiro comentario"
-            }
-        ],
-        "conteudo": "ola denovo mundo",
-        "curtidas": [
-            4
-        ],
-        "dataHora": "2025-11-19 14:36:18",
-        "id": 2,
-        "idAutor": 4
+        "conteudo": "Post teste ID 1",
+        "curtidas": [],
+        "dataHora": "2025-11-23 12:45:19",
+        "id": 3,
+        "idAutor": 6
     }
 ]

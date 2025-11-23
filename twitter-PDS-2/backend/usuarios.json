@@ -38,5 +38,13 @@
         "seguidores": [],
         "seguindo": [],
         "type": "Seguranca"
+    },
+    {
+        "email": "mat.a.novaes@gmail.com",
+        "id": 6,
+        "nome": "mateus.arantesn",
+        "seguidores": [],
+        "seguindo": [],
+        "type": "Comum"
     }
 ]
