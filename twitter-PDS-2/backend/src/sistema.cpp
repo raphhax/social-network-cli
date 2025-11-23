@@ -340,7 +340,7 @@ void Sistema::visualizarPost() {
             std::cout << "  (Nenhum comentario)\n";
         } else {
             for (const auto& c : post->getComentarios()) {
-                std::cout << "  > @" << c.getAutorId() << ": " << c.getTexto() << "\n";
+                std::cout << "  > @" << getNomePeloId(c.getAutorId()) << ": " << c.getTexto() << "\n";
             }
         }
         std::cout << "---------------------\n";

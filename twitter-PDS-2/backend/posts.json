@@ -10,7 +10,13 @@
         "idAutor": 6
     },
     {
-        "comentarios": [],
+        "comentarios": [
+            {
+                "id": 1,
+                "idAutor": 6,
+                "texto": "Cuidado com as faccoes criminosas!"
+            }
+        ],
         "conteudo": "Eu moro em Belo Horizonte :)",
         "curtidas": [
             6
