@@ -20,6 +20,12 @@ private:
 
 public:
 
+    static void atualizarProximoId(int novoId) {
+        if (novoId >= proximoId) {
+            proximoId = novoId + 1;
+        }
+    }
+
     Usuario() : id(proximoId++) {}
 
     Usuario(std::string nome, std::string email);
