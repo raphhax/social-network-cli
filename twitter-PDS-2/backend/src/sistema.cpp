@@ -83,7 +83,7 @@ int Sistema::menuInicial() {
         std::cout << CYAN << "2 - Usuario Administrador\n" << RESET;
         std::cout << CYAN << "3 - Usuario de Seguranca\n" << RESET;
         std::cout << "Opcao: ";
-        std::cin >> opcaoAcesso;
+        opcaoAcesso = lerInteiroSeguro("Opcao: ");
     } while (opcaoAcesso < 1 || opcaoAcesso > 3);
     return opcaoAcesso;
 }
@@ -289,7 +289,7 @@ void Sistema::alterarPerfil() {
 
     while (true) {
         std::cout << BOLD << "\nAlterar Perfil:\n" << RESET << BLUE << "1) Nome\n2) Email\n3) Voltar\n" << RESET << "Opcao: ";
-        std::cin >> opcao;
+        int opcao = lerInteiroSeguro("Opcao: ");
 
         if (opcao == 1) {
             std::cout << BOLD << "Novo nome: " << RESET;
@@ -315,9 +315,7 @@ void Sistema::alterarPerfil() {
 }
 
 void Sistema::addCurtida() {
-    int idPost;
-    std::cout << BOLD << "Digite o ID do post para curtir: " << RESET;
-    std::cin >> idPost;
+    int idPost = lerInteiroSeguro("Digite o ID do post para curtir: ");
 
     for (auto &p : timeline.getAllPosts()) {
         if (p->getId() == idPost) {
@@ -335,9 +333,7 @@ void Sistema::addCurtida() {
 }
 
 void Sistema::addComentario() {
-    int idPost;
-    std::cout << BOLD << "Digite o ID do post para comentar: " << RESET;
-    std::cin >> idPost;
+    int idPost = lerInteiroSeguro("Digite o ID do post para comentar: ");
 
     std::shared_ptr<Post> post = timeline.getPost(idPost);
 
@@ -364,9 +360,7 @@ void Sistema::addComentario() {
 }
 
 void Sistema::visualizarPost() {
-    int idPost;
-    std::cout << BOLD << "Digite o ID do post para visualizar: " << RESET;
-    std::cin >> idPost;
+    int idPost = lerInteiroSeguro("Digite o ID do post para visualizar: ");
     std::shared_ptr<Post> post = timeline.getPost(idPost);
     if (post != nullptr) {
         std::cout << "\n--- POST (ID: " << post->getId() << ") ---\n";
@@ -536,8 +530,7 @@ std::string Sistema::getNomePeloId(int idUsuario) {
 
 void Sistema::deletarPost() {
     std::cout << "\n--- DELETAR POST ---\n";
-    std::cout << "Digite o ID do post que deseja deletar: ";
-    int idPost;
+    int idPost = lerInteiroSeguro("Digite o ID do post que deseja deletar: ");
     
     if (!(std::cin >> idPost)) {
         std::cout << RED << "Entrada invalida.\n" << RESET;
