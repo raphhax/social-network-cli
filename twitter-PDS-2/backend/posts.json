@@ -8,5 +8,15 @@
         "dataHora": "2025-11-23 12:45:19",
         "id": 3,
         "idAutor": 6
+    },
+    {
+        "comentarios": [],
+        "conteudo": "Eu moro em Belo Horizonte :)",
+        "curtidas": [
+            6
+        ],
+        "dataHora": "2025-11-23 13:51:43",
+        "id": 4,
+        "idAutor": 6
     }
 ]
