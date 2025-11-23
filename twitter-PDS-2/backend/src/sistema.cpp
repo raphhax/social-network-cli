@@ -224,7 +224,7 @@ void Sistema::visualizarTimeline() {
 
     for (const auto &p : posts) {
         std::cout << "---------------------\n";
-        std::cout << "(ID: " << p->getId() << ") @" << p->getAutorId() << ":\n";
+        std::cout << "(ID: " << p->getId() << ") @" << getNomePeloId(p->getAutorId()) << ":\n";
         std::cout << p->getConteudo() << "\n";
         std::cout << "Likes: " << p->contarCurtidas() << " | Coments: " << p->getContagemComentarios() << "\n";
     }
@@ -331,7 +331,7 @@ void Sistema::visualizarPost() {
     std::shared_ptr<Post> post = timeline.getPost(idPost);
     if (post != nullptr) {
         std::cout << "\n--- POST (ID: " << post->getId() << ") ---\n";
-        std::cout << "Autor: @" << post->getAutorId() << std::endl;
+        std::cout << "Autor: @" << getNomePeloId(post->getAutorId()) << std::endl;
         std::cout << "Texto: " << post->getConteudo() << std::endl;
         std::cout << "Curtidas: " << post->contarCurtidas() << "\n";
         
@@ -473,7 +473,7 @@ void Sistema::verPerfil() {
 }
 
 void Sistema::esperarEnter() {
-    std::cout << "\n\nPressione ENTER para continuar...";
+    std::cout << "\nPressione ENTER para continuar...";
     std::cin.ignore(10000, '\n'); 
     std::cin.get(); 
 }
@@ -484,4 +484,13 @@ void Sistema::limparTela() {
     #else
         system("clear");
     #endif
+}
+
+std::string Sistema::getNomePeloId(int idUsuario) {
+    for (const auto& u : usuarios) {
+        if (u->getId() == idUsuario) {
+            return u->getNome();
+        }
+    }
+    return "Desconhecido"; 
 }

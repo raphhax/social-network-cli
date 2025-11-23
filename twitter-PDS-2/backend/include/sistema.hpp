@@ -39,6 +39,7 @@ private:
     void verPerfil();
     void esperarEnter();
     void limparTela();
+    std::string getNomePeloId(int idUsuario);
 
     void iniciarSessao(); 
     std::shared_ptr<Usuario> verificarUsuario(const std::string& nome);
