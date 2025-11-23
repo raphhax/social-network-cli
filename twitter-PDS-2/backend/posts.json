@@ -1,15 +1,5 @@
 [
     {
-        "comentarios": [],
-        "conteudo": "Post teste ID 1",
-        "curtidas": [
-            6
-        ],
-        "dataHora": "2025-11-23 12:45:19",
-        "id": 3,
-        "idAutor": 6
-    },
-    {
         "comentarios": [
             {
                 "id": 1,
