@@ -1,5 +1,13 @@
 #include "sistema.hpp"
 #include <iostream>
+#define RESET   "\033[0m"
+#define RED     "\033[31m" // Erros
+#define GREEN   "\033[32m" // Sucesso
+#define YELLOW  "\033[33m" // Alertas
+#define BLUE    "\033[34m" // Informações
+#define MAGENTA "\033[35m" // Títulos
+#define CYAN    "\033[36m" // Nomes de usuário
+#define BOLD    "\033[1m"  // Negrito
 
 Sistema::Sistema(GerenciadorDados gd) : gerenciador(std::move(gd))
 {
@@ -59,12 +67,21 @@ void Sistema::salvarDados() {
 
 int Sistema::menuInicial() {
     int opcaoAcesso;
-    std::cout << "Bem vindo ao Twitter PDS2!\n";
+    limparTela(); 
+    std::cout << CYAN << R"(
+  _______       _ _   _                  
+ |__   __|     (_) | | |                 
+    | |_      ___| |_| |_ ___ _ __       
+    | \ \ /\ / / | __| __/ _ \ '__|      
+    | |\ V  V /| | |_| ||  __/ |         
+    |_| \_/\_/ |_|\__|\__\___|_|         
+          PDS-2 EDITION
+)" << RESET << std::endl;
     do {
-        std::cout << "Selecione o seu tipo de acesso:\n";
-        std::cout << "1 - Usuario Comum\n";
-        std::cout << "2 - Usuario Administrador\n";
-        std::cout << "3 - Usuario de Segurança\n";
+        std::cout << BLUE << "Selecione o seu tipo de acesso:\n" << RESET;
+        std::cout << CYAN << "1 - Usuario Comum\n" << RESET;
+        std::cout << CYAN << "2 - Usuario Administrador\n" << RESET;
+        std::cout << CYAN << "3 - Usuario de Seguranca\n" << RESET;
         std::cout << "Opcao: ";
         std::cin >> opcaoAcesso;
     } while (opcaoAcesso < 1 || opcaoAcesso > 3);
@@ -74,14 +91,14 @@ int Sistema::menuInicial() {
 std::string Sistema::menuComandos() {
     limparTela();
     std::string comando;
-    std::cout << "\nComandos disponiveis:\n";
-    std::cout << "- criar_post\n- visualizar_timeline\n- alterar_perfil\n";
-    std::cout << "- add_curtida\n- add_comentario\n- visualizar_post\n";
-    std::cout << "- visualizar_usuarios\n- diagnostico_seguranca\n";
-    std::cout << "- seguir_usuario\n- deletar_post\n"; 
-    std::cout << "- meu_perfil\n";
-    std::cout << "- fechar_programa\n\n";
-    std::cout << "Digite o comando: ";
+    std::cout << BOLD << "\nComandos disponiveis:\n" << RESET;
+    std::cout << BLUE << "- criar_post\n- visualizar_timeline\n- alterar_perfil\n" << RESET;
+    std::cout << BLUE << "- add_curtida\n- add_comentario\n- visualizar_post\n" << RESET;
+    std::cout << BLUE << "- visualizar_usuarios\n- diagnostico_seguranca\n" << RESET;
+    std::cout << BLUE << "- seguir_usuario\n- deletar_post\n" << RESET; 
+    std::cout << BLUE << "- meu_perfil\n" << RESET;
+    std::cout << RED << "- fechar_programa\n\n" << RESET;
+    std::cout << BOLD << "Digite o comando: " << RESET;
     std::cin >> comando;
     return comando;
 }
@@ -106,15 +123,24 @@ std::shared_ptr<Usuario> Sistema::verificarUsuario(const std::string& nome) {
 }
 
 void Sistema::iniciarSessao() {
-    std::cout << "\n--- BEM VINDO AO TWITTER PDS2 ---\n";
-    std::cout << "Digite seu nome de usuario (username): @";
+    limparTela(); 
+    std::cout << CYAN << R"(
+  _______       _ _   _                  
+ |__   __|     (_) | | |                 
+    | |_      ___| |_| |_ ___ _ __       
+    | \ \ /\ / / | __| __/ _ \ '__|      
+    | |\ V  V /| | |_| ||  __/ |         
+    |_| \_/\_/ |_|\__|\__\___|_|         
+          PDS-2 EDITION
+)" << RESET << std::endl;
+    std::cout << BOLD << "Digite seu nome de usuario (username): @" << RESET;
     std::string nome;
     std::cin >> nome;
     
     std::shared_ptr<Usuario> usuarioEncontrado = verificarUsuario(nome);
     
     if (usuarioEncontrado != nullptr) {
-        std::cout << "Bem vindo de volta, @" << nome << "!\n";
+        std::cout << GREEN << "Bem vindo de volta, " << RESET << CYAN << "@" << nome << RESET << "!\n";
         idUsuarioAtivo = usuarioEncontrado->getId();
         timeline = Timeline(idUsuarioAtivo); 
         
@@ -123,14 +149,14 @@ void Sistema::iniciarSessao() {
             timeline.addPost(p);
         }
     } else {
-        std::cout << "Usuario @" << nome << " nao encontrado. Vamos criar sua conta.\n";
-        std::cout << "Digite seu email: ";
+        std::cout << RED << "Usuario @" << nome << " nao encontrado. Vamos criar sua conta.\n" << RESET;
+        std::cout << BOLD << "Digite seu email: " << RESET;
         std::string email;
         std::cin >> email;
 
         int tipo = menuInicial(); 
         registrarUsuario(tipo, nome, email); 
-        std::cout << "Conta criada com sucesso!\n";
+        std::cout << GREEN << "Conta criada com sucesso!\n" << RESET;
     }
 }
 
@@ -153,11 +179,11 @@ void Sistema::executar() {
         else if (comando == "deletar_post") deletarPost();
         else if (comando == "meu_perfil") verPerfil();
         else if (comando == "fechar_programa") {
-            std::cout << "Fechando o Twitter..." << std::endl;
+            std::cout << RED << "Fechando o Twitter..." << RESET << std::endl;
             ativo = false;
         }
         else {
-            std::cout << "Comando invalido." << std::endl;
+            std::cout << RED << "Comando invalido." << RESET << std::endl;
         }
         if (ativo) {
             esperarEnter();
@@ -203,7 +229,7 @@ void Sistema::buscarPalavrasChave() {
 void Sistema::criarPost() {
     std::cin.ignore();
     std::string texto;
-    std::cout << "Digite o texto do Tweet:" << std::endl;
+    std::cout << BOLD << "Digite o texto do Tweet:" << RESET << std::endl;
     std::getline(std::cin, texto);
 
     auto novoPost = std::make_shared<Post>(idProxPost++, idUsuarioAtivo, texto);
@@ -211,7 +237,7 @@ void Sistema::criarPost() {
     timeline.addPost(novoPost);
     gerenciador.salvarPosts(timeline.getAllPosts());
 
-    std::cout << "Post criado com sucesso! (ID: " << novoPost->getId() << " ) " << std::endl;
+    std::cout << GREEN << "Post criado com sucesso! (ID: " << novoPost->getId() << " ) " << RESET << std::endl;
 }
 
 void Sistema::visualizarTimeline() {
@@ -219,14 +245,14 @@ void Sistema::visualizarTimeline() {
     const auto &posts = timeline.getAllPosts();
 
     if (posts.empty()) {
-        std::cout << "Ainda nao existem posts.\n";
+        std::cout << RED << "Ainda nao existem posts.\n" << RESET;
         return;
     }
 
     for (const auto &p : posts) {
         std::cout << "---------------------\n";
-        std::cout << "(ID: " << p->getId() << ") @" << getNomePeloId(p->getAutorId()) << " [" << p->getData() << " ]" << ":\n";
-        std::cout << p->getConteudo() << "\n";
+        std::cout << "(ID: " << p->getId() << ") " << CYAN << "@" << getNomePeloId(p->getAutorId()) << RESET << " [" << p->getData() << "]" << ":\n";
+        std::cout << BOLD << p->getConteudo() << "\n" << RESET;
         std::cout << "Likes: " << p->contarCurtidas() << " | Coments: " << p->getContagemComentarios() << "\n";
     }
     std::cout << "---------------------\n";
@@ -242,7 +268,7 @@ void Sistema::alterarPerfil() {
     }
 
     if (!usuarioAtivo) {
-        std::cout << "Erro: Usuário atual não encontrado.\n";
+        std::cout << RED << "Erro: Usuário atual não encontrado.\n" << RESET;
         return;
     }
 
@@ -250,55 +276,55 @@ void Sistema::alterarPerfil() {
     std::string alteracao;
 
     while (true) {
-        std::cout << "\nAlterar Perfil:\n1) Nome\n2) Email\n3) Voltar\nOpcao: ";
+        std::cout << BOLD << "\nAlterar Perfil:\n" << RESET << BLUE << "1) Nome\n2) Email\n3) Voltar\n" << RESET << "Opcao: ";
         std::cin >> opcao;
 
         if (opcao == 1) {
-            std::cout << "Novo nome: ";
+            std::cout << BOLD << "Novo nome: " << RESET;
             std::cin >> alteracao;
             usuarioAtivo->editarPerfil(alteracao, usuarioAtivo->getEmail());
-            std::cout << "Nome alterado!\n";
+            std::cout << GREEN << "Nome alterado!\n" << RESET;
             gerenciador.salvarUsuarios(usuarios);
         }
         else if (opcao == 2) {
-            std::cout << "Novo email: ";
+            std::cout << BOLD << "Novo email: " << RESET;
             std::cin >> alteracao;
             usuarioAtivo->editarPerfil(usuarioAtivo->getNome(), alteracao);
-            std::cout << "Email alterado!\n";
+            std::cout << GREEN << "Email alterado!\n" << RESET;
             gerenciador.salvarUsuarios(usuarios);
         }
         else if (opcao == 3) {
             return;
         }
         else {
-            std::cout << "Opcao invalida!\n";
+            std::cout << RED << "Opcao invalida!\n" << RESET;
         }
     }
 }
 
 void Sistema::addCurtida() {
     int idPost;
-    std::cout << "Digite o ID do post para curtir: ";
+    std::cout << BOLD << "Digite o ID do post para curtir: " << RESET;
     std::cin >> idPost;
 
     for (auto &p : timeline.getAllPosts()) {
         if (p->getId() == idPost) {
             try {
                 p->adicionarCurtida(idUsuarioAtivo);
-                std::cout << "Curtida adicionada!" << std::endl;
+                std::cout << GREEN << "Curtida adicionada!" << RESET << std::endl;
                 gerenciador.salvarPosts(timeline.getAllPosts());
             } catch (const std::exception& e) {
-                std::cout << "Erro: " << e.what() << std::endl;
+                std::cout << RED << "Erro: " << RESET << e.what() << std::endl;
             }
             return;
         }
     }
-    std::cout << "Post com ID " << idPost << " NAO existe." << std::endl;
+    std::cout << RED << "Post com ID " << idPost << " NAO existe." << RESET << std::endl;
 }
 
 void Sistema::addComentario() {
     int idPost;
-    std::cout << "Digite o ID do post para comentar: ";
+    std::cout << BOLD << "Digite o ID do post para comentar: " << RESET;
     std::cin >> idPost;
 
     std::shared_ptr<Post> post = timeline.getPost(idPost);
@@ -306,7 +332,7 @@ void Sistema::addComentario() {
     if (post != nullptr) {
         std::cin.ignore(); 
         std::string texto;
-        std::cout << "Digite seu comentario: ";
+        std::cout << BOLD << "Digite seu comentario: " << RESET;
         std::getline(std::cin, texto);
         
         try {
@@ -315,24 +341,24 @@ void Sistema::addComentario() {
             Comentario novoComentario(idComentario, idUsuarioAtivo, texto);
             post->adicionarComentario(novoComentario);
             
-            std::cout << "Comentario adicionado!\n";
+            std::cout << GREEN << "Comentario adicionado!\n" << RESET;
             gerenciador.salvarPosts(timeline.getAllPosts());
         } catch (const std::exception& e) {
-            std::cout << "Erro ao comentar: " << e.what() << std::endl;
+            std::cout << RED << "Erro ao comentar: " << RESET << e.what() << std::endl;
         }
     } else {
-        std::cout << "Post com ID " << idPost << " NAO existe." << std::endl;
+        std::cout << RED << "Post com ID " << idPost << " NAO existe." << RESET << std::endl;
     }
 }
 
 void Sistema::visualizarPost() {
     int idPost;
-    std::cout << "Digite o ID do post para visualizar: ";
+    std::cout << BOLD << "Digite o ID do post para visualizar: " << RESET;
     std::cin >> idPost;
     std::shared_ptr<Post> post = timeline.getPost(idPost);
     if (post != nullptr) {
         std::cout << "\n--- POST (ID: " << post->getId() << ") ---\n";
-        std::cout << "Autor: @" << getNomePeloId(post->getAutorId()) << std::endl;
+        std::cout << "Autor: " << CYAN << "@" << getNomePeloId(post->getAutorId()) << RESET << std::endl;
         std::cout << "Texto: " << post->getConteudo() << std::endl;
         std::cout << "Curtidas: " << post->contarCurtidas() << "\n";
         
@@ -347,7 +373,7 @@ void Sistema::visualizarPost() {
         std::cout << "---------------------\n";
         return;
     }
-    std::cout << "Post com ID " << idPost << " NAO existe." << std::endl;
+    std::cout << RED << "Post com ID " << idPost << " NAO existe." << RESET << std::endl ;
 }
 
 void Sistema::visualizarUsuarios() {
@@ -382,14 +408,14 @@ void Sistema::diagnosticoSeguranca() {
         }
     }
     if (postsCensurados == 0) {
-        std::cout << "Nenhum post censurado encontrado." << std::endl;
+        std::cout << RED << "Nenhum post censurado encontrado." << RESET << std::endl;
     }
     std::cout << "\n";
 }
 
 void Sistema::seguirUsuario() {
     std::cout << "\n--- SEGUIR USUARIO ---\n";
-    std::cout << "Digite o @username de quem voce quer seguir: ";
+    std::cout << BOLD << "Digite o @username de quem voce quer seguir: " << RESET;
     std::string nomeAlvo;
     std::cin >> nomeAlvo;
 
@@ -401,18 +427,18 @@ void Sistema::seguirUsuario() {
         }
     }
     if (eu == nullptr) {
-        std::cout << "Erro: Sessao invalida (voce nao foi encontrado).\n";
+        std::cout << RED << "Erro: Sessao invalida (voce nao foi encontrado).\n" << RESET;
         return;
     }
 
     std::shared_ptr<Usuario> alvo = verificarUsuario(nomeAlvo);
 
     if (alvo == nullptr) {
-        std::cout << "Usuario @" << nomeAlvo << " nao encontrado.\n";
+        std::cout << RED << "Usuario @" << nomeAlvo << " nao encontrado.\n" << RESET;
         return;
     }
     if (eu->getId() == alvo->getId()) {
-        std::cout << "Voce nao pode seguir a si mesmo.\n";
+        std::cout << RED << "Voce nao pode seguir a si mesmo.\n" << RESET;
         return;
     }
     const auto& seguindo = eu->getSeguindo();
@@ -424,12 +450,12 @@ void Sistema::seguirUsuario() {
         }
     }
     if (jaSegue) {
-        std::cout << "Voce ja segue @" << nomeAlvo << ".\n";
+        std::cout << RED "Voce ja segue @" << nomeAlvo << ".\n" << RESET;
         return;
     }
     eu->seguirUsuario(alvo->getId());       
     alvo->adicionarSeguidor(eu->getId());   
-    std::cout << "Sucesso! Agora voce esta seguindo @" << nomeAlvo << ".\n";
+    std::cout << GREEN << "Sucesso! Agora voce esta seguindo " << RESET << CYAN << "@" << nomeAlvo << ".\n" << RESET;
     gerenciador.salvarUsuarios(usuarios);
 }
 
@@ -444,7 +470,7 @@ void Sistema::verPerfil() {
     if (eu == nullptr) return;
 
     std::cout << "\n================ MEU PERFIL ================\n";
-    std::cout << "Nome: @" << eu->getNome() << "\n";
+    std::cout << "Nome: " << CYAN << "@" << eu->getNome() << "\n" << RESET;
     std::cout << "Email: " << eu->getEmail() << "\n";
     std::cout << "Meu ID: " << eu->getId() << "\n";
     std::cout << "--------------------------------------------\n";
@@ -454,19 +480,19 @@ void Sistema::verPerfil() {
     
     std::cout << "\n--- PESSOAS QUE EU SIGO ---\n";
     if (eu->getSeguindo().empty()) {
-        std::cout << "(Voce nao segue ninguem)\n";
+        std::cout << RED << "(Voce nao segue ninguem)\n" << RESET;
     } else {
         for (int idSeguido : eu->getSeguindo()) {
             bool encontrado = false;
             for (const auto& u : usuarios) {
                 if (u->getId() == idSeguido) {
-                    std::cout << "> @" << u->getNome() << "\n";
+                    std::cout << "> " << CYAN << "@" << u->getNome() << "\n" << RESET;
                     encontrado = true;
                     break;
                 }
             }
             if (!encontrado) {
-                std::cout << "> (Usuario deletado ou desconhecido - ID: " << idSeguido << ")\n";
+                std::cout << RED << "> (Usuario deletado ou desconhecido - ID: " << idSeguido << ")\n" << RESET;
             }
         }
     }
@@ -474,7 +500,7 @@ void Sistema::verPerfil() {
 }
 
 void Sistema::esperarEnter() {
-    std::cout << "\nPressione ENTER para continuar...";
+    std::cout << BOLD << "\nPressione ENTER para continuar..." << RESET;
     std::cin.ignore(10000, '\n'); 
     std::cin.get(); 
 }
@@ -502,7 +528,7 @@ void Sistema::deletarPost() {
     int idPost;
     
     if (!(std::cin >> idPost)) {
-        std::cout << "Entrada invalida.\n";
+        std::cout << RED << "Entrada invalida.\n" << RESET;
         std::cin.clear();
         std::cin.ignore(10000, '\n');
         return;
@@ -512,7 +538,7 @@ void Sistema::deletarPost() {
     std::shared_ptr<Post> post = timeline.getPost(idPost);
     
     if (post == nullptr) {
-        std::cout << "Post nao encontrado.\n";
+        std::cout << RED << "Post nao encontrado.\n" << RESET;
         return;
     }
 
@@ -533,13 +559,13 @@ void Sistema::deletarPost() {
 
     if (ehDono || ehAdmin) {
         if (timeline.removePost(idPost)) {
-            std::cout << "Post deletado com sucesso!\n";
+            std::cout << GREEN << "Post deletado com sucesso!\n" << RESET;
             
             gerenciador.salvarPosts(timeline.getAllPosts());
         } else {
-            std::cout << "Erro interno ao remover post.\n";
+            std::cout << RED << "Erro interno ao remover post.\n" << RESET;
         }
     } else {
-        std::cout << "ERRO: Voce nao tem permissao para deletar este post.\n";
+        std::cout << RED << "ERRO: Voce nao tem permissao para deletar este post.\n" << RESET;
     }
 }

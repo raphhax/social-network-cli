@@ -27,7 +27,9 @@
         "email": "raphael@gmail.com",
         "id": 4,
         "nome": "raphhax",
-        "seguidores": [],
+        "seguidores": [
+            6
+        ],
         "seguindo": [],
         "type": "Comum"
     },
@@ -47,8 +49,41 @@
         "nome": "mateus.arantesn",
         "seguidores": [],
         "seguindo": [
-            5
+            5,
+            4
         ],
+        "type": "Comum"
+    },
+    {
+        "email": "testando@gmail.com",
+        "id": 7,
+        "nome": "usuario_teste",
+        "seguidores": [],
+        "seguindo": [],
+        "type": "Comum"
+    },
+    {
+        "email": "teste@gmail.com",
+        "id": 8,
+        "nome": "teste",
+        "seguidores": [],
+        "seguindo": [],
+        "type": "Comum"
+    },
+    {
+        "email": "issoehumteste@gmail.com",
+        "id": 9,
+        "nome": "testatndo",
+        "seguidores": [],
+        "seguindo": [],
+        "type": "Comum"
+    },
+    {
+        "email": "d",
+        "id": 10,
+        "nome": "mateus.arantes",
+        "seguidores": [],
+        "seguindo": [],
         "type": "Comum"
     }
 ]
