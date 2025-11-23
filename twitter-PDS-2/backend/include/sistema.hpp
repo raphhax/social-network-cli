@@ -37,6 +37,8 @@ private:
     int lerInteiroSeguro(const std::string& mensagem);
     void seguirUsuario();
     void verPerfil();
+    void esperarEnter();
+    void limparTela();
 
     void iniciarSessao(); 
     std::shared_ptr<Usuario> verificarUsuario(const std::string& nome);

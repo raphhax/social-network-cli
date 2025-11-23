@@ -72,6 +72,7 @@ int Sistema::menuInicial() {
 }
 
 std::string Sistema::menuComandos() {
+    limparTela();
     std::string comando;
     std::cout << "\nComandos disponiveis:\n";
     std::cout << "- criar_post\n- visualizar_timeline\n- alterar_perfil\n";
@@ -156,6 +157,9 @@ void Sistema::executar() {
         }
         else {
             std::cout << "Comando invalido." << std::endl;
+        }
+        if (ativo) {
+            esperarEnter();
         }
     }
 }
@@ -466,4 +470,18 @@ void Sistema::verPerfil() {
         }
     }
     std::cout << "============================================\n";
+}
+
+void Sistema::esperarEnter() {
+    std::cout << "\n\nPressione ENTER para continuar...";
+    std::cin.ignore(10000, '\n'); 
+    std::cin.get(); 
+}
+
+void Sistema::limparTela() {
+    #ifdef _WIN32
+        system("cls");
+    #else
+        system("clear");
+    #endif
 }
