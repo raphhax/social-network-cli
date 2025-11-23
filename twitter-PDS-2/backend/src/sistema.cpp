@@ -78,6 +78,7 @@ std::string Sistema::menuComandos() {
     std::cout << "- add_curtida\n- add_comentario\n- visualizar_post\n";
     std::cout << "- visualizar_usuarios\n- diagnostico_seguranca\n";
     std::cout << "- seguir_usuario\n- deletar_post\n"; 
+    std::cout << "- meu_perfil\n";
     std::cout << "- fechar_programa\n\n";
     std::cout << "Digite o comando: ";
     std::cin >> comando;
@@ -148,6 +149,7 @@ void Sistema::executar() {
         else if (comando == "visualizar_usuarios") visualizarUsuarios();
         else if (comando == "diagnostico_seguranca") diagnosticoSeguranca();
         else if (comando == "seguir_usuario") seguirUsuario();
+        else if (comando == "meu_perfil") verPerfil();
         else if (comando == "fechar_programa") {
             std::cout << "Fechando o Twitter..." << std::endl;
             ativo = false;
@@ -424,4 +426,44 @@ void Sistema::seguirUsuario() {
     alvo->adicionarSeguidor(eu->getId());   
     std::cout << "Sucesso! Agora voce esta seguindo @" << nomeAlvo << ".\n";
     gerenciador.salvarUsuarios(usuarios);
+}
+
+void Sistema::verPerfil() {
+    std::shared_ptr<Usuario> eu = nullptr;
+    for (auto& u : usuarios) {
+        if (u->getId() == idUsuarioAtivo) {
+            eu = u;
+            break;
+        }
+    }
+    if (eu == nullptr) return;
+
+    std::cout << "\n================ MEU PERFIL ================\n";
+    std::cout << "Nome: @" << eu->getNome() << "\n";
+    std::cout << "Email: " << eu->getEmail() << "\n";
+    std::cout << "Meu ID: " << eu->getId() << "\n";
+    std::cout << "--------------------------------------------\n";
+    
+    std::cout << "Seguidores: " << eu->getSeguidores().size() << "\n";
+    std::cout << "Seguindo:   " << eu->getSeguindo().size() << "\n";
+    
+    std::cout << "\n--- PESSOAS QUE EU SIGO ---\n";
+    if (eu->getSeguindo().empty()) {
+        std::cout << "(Voce nao segue ninguem)\n";
+    } else {
+        for (int idSeguido : eu->getSeguindo()) {
+            bool encontrado = false;
+            for (const auto& u : usuarios) {
+                if (u->getId() == idSeguido) {
+                    std::cout << "> @" << u->getNome() << "\n";
+                    encontrado = true;
+                    break;
+                }
+            }
+            if (!encontrado) {
+                std::cout << "> (Usuario deletado ou desconhecido - ID: " << idSeguido << ")\n";
+            }
+        }
+    }
+    std::cout << "============================================\n";
 }
