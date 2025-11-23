@@ -26,7 +26,7 @@ TEST_OBJ = \
 	build/teste_timeline.o \
 	build/teste_main.o
 
-
+$(OBJ) $(TEST_OBJ): | $(BUILD_DIR)
 
 all: build/main
 
