@@ -35,7 +35,9 @@
         "email": "gabrielBaea@email.com",
         "id": 5,
         "nome": "gaybriel",
-        "seguidores": [],
+        "seguidores": [
+            6
+        ],
         "seguindo": [],
         "type": "Seguranca"
     },
@@ -44,7 +46,9 @@
         "id": 6,
         "nome": "mateus.arantesn",
         "seguidores": [],
-        "seguindo": [],
+        "seguindo": [
+            5
+        ],
         "type": "Comum"
     }
 ]
