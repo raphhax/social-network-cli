@@ -241,21 +241,33 @@ void Sistema::criarPost() {
 }
 
 void Sistema::visualizarTimeline() {
-    std::cout << "\n--- TIMELINE ---\n";
+    limparTela();
+    std::cout << "\n" << BOLD << MAGENTA << "=== TIMELINE DO TWITTER ===" << RESET << "\n\n";
+    
     const auto &posts = timeline.getAllPosts();
 
     if (posts.empty()) {
-        std::cout << RED << "Ainda nao existem posts.\n" << RESET;
+        std::cout << YELLOW << "  (Nenhum post encontrado. Seja o primeiro a postar!)" << RESET << "\n";
         return;
     }
 
     for (const auto &p : posts) {
-        std::cout << "---------------------\n";
-        std::cout << "(ID: " << p->getId() << ") " << CYAN << "@" << getNomePeloId(p->getAutorId()) << RESET << " [" << p->getData() << "]" << ":\n";
-        std::cout << BOLD << p->getConteudo() << "\n" << RESET;
-        std::cout << "Likes: " << p->contarCurtidas() << " | Coments: " << p->getContagemComentarios() << "\n";
+        std::cout << BLUE << "-----------------------------------------------" << RESET << "\n";
+        
+        std::cout << BLUE << "|" << CYAN << BOLD << "@" << getNomePeloId(p->getAutorId()) << RESET 
+                  << " (ID: " << p->getId() << ")"
+                  << "\t" << YELLOW << "[" << p->getData() << "]" << RESET << "\n";
+        
+        std::cout << BLUE << "-----------------------------------------------" << RESET << "\n";
+        
+        std::cout << "| " << p->getConteudo() << "\n";
+        
+        std::cout << GREEN << p->contarCurtidas() << RESET 
+                  << " curtidas  " 
+                  << MAGENTA << p->getContagemComentarios() << RESET 
+                  << " comentarios" << "\n\n";
     }
-    std::cout << "---------------------\n";
+    std::cout << BOLD << "==============================================" << RESET << "\n";
 }
 
 void Sistema::alterarPerfil() {

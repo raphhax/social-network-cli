@@ -1,1 +1,26 @@
-[]
+[
+    {
+        "comentarios": [],
+        "conteudo": "Post Teste",
+        "curtidas": [],
+        "dataHora": "2025-11-23 16:55:13",
+        "id": 1,
+        "idAutor": 6
+    },
+    {
+        "comentarios": [],
+        "conteudo": "Voces viram o que aconteceu no Rio de Janeiro? :(",
+        "curtidas": [],
+        "dataHora": "2025-11-23 16:58:27",
+        "id": 2,
+        "idAutor": 6
+    },
+    {
+        "comentarios": [],
+        "conteudo": "Gosto muito de musica!!!!!!!",
+        "curtidas": [],
+        "dataHora": "2025-11-23 16:58:40",
+        "id": 3,
+        "idAutor": 6
+    }
+]
