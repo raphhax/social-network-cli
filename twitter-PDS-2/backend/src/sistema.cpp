@@ -150,6 +150,7 @@ void Sistema::executar() {
         else if (comando == "visualizar_usuarios") visualizarUsuarios();
         else if (comando == "diagnostico_seguranca") diagnosticoSeguranca();
         else if (comando == "seguir_usuario") seguirUsuario();
+        else if (comando == "deletar_post") deletarPost();
         else if (comando == "meu_perfil") verPerfil();
         else if (comando == "fechar_programa") {
             std::cout << "Fechando o Twitter..." << std::endl;
@@ -493,4 +494,52 @@ std::string Sistema::getNomePeloId(int idUsuario) {
         }
     }
     return "Desconhecido"; 
+}
+
+void Sistema::deletarPost() {
+    std::cout << "\n--- DELETAR POST ---\n";
+    std::cout << "Digite o ID do post que deseja deletar: ";
+    int idPost;
+    
+    if (!(std::cin >> idPost)) {
+        std::cout << "Entrada invalida.\n";
+        std::cin.clear();
+        std::cin.ignore(10000, '\n');
+        return;
+    }
+    std::cin.ignore(); 
+
+    std::shared_ptr<Post> post = timeline.getPost(idPost);
+    
+    if (post == nullptr) {
+        std::cout << "Post nao encontrado.\n";
+        return;
+    }
+
+    std::shared_ptr<Usuario> eu = nullptr;
+    for(auto& u : usuarios) {
+        if(u->getId() == idUsuarioAtivo) {
+            eu = u;
+            break;
+        }
+    }
+
+    if (!eu) return; 
+
+    bool ehDono = (post->getAutorId() == idUsuarioAtivo);
+    
+    std::string nivel = eu->nivelAcesso();
+    bool ehAdmin = (nivel == "Admin" || nivel == "Administrador");
+
+    if (ehDono || ehAdmin) {
+        if (timeline.removePost(idPost)) {
+            std::cout << "Post deletado com sucesso!\n";
+            
+            gerenciador.salvarPosts(timeline.getAllPosts());
+        } else {
+            std::cout << "Erro interno ao remover post.\n";
+        }
+    } else {
+        std::cout << "ERRO: Voce nao tem permissao para deletar este post.\n";
+    }
 }

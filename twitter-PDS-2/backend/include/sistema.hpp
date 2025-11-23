@@ -36,6 +36,7 @@ private:
     void buscarPalavrasChave();
     int lerInteiroSeguro(const std::string& mensagem);
     void seguirUsuario();
+    void deletarPost();
     void verPerfil();
     void esperarEnter();
     void limparTela();
