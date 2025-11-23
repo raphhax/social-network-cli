@@ -379,7 +379,7 @@ void Sistema::visualizarPost() {
             std::cout << "  (Nenhum comentario)\n";
         } else {
             for (const auto& c : post->getComentarios()) {
-                std::cout << "  > @" << getNomePeloId(c.getAutorId()) << ": " << c.getTexto() << "\n";
+                std::cout << "  > " << CYAN << "@" << getNomePeloId(c.getAutorId()) << RESET << ": " << c.getTexto() << "\n";
             }
         }
         std::cout << "---------------------\n";
@@ -389,10 +389,10 @@ void Sistema::visualizarPost() {
 }
 
 void Sistema::visualizarUsuarios() {
-    std::cout << "\n--- LISTA DE USUARIOS (ADM) ---\n";
+    std::cout << MAGENTA << "\n--- LISTA DE USUARIOS (ADM) ---\n" << RESET;
     int quantUser = 0;
     for (const auto &u : usuarios) {
-        std::cout << "ID: " << u->getId() << " - Nome: @" << u->getNome() 
+        std::cout << "ID: " << u->getId() << " - Nome: " << CYAN << "@" << u->getNome() << RESET 
                   << " - Email: " << u->getEmail() 
                   << " - Seguidores: " << u->getNumSeguindo() << std::endl;
         quantUser++;
