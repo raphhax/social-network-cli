@@ -14,7 +14,6 @@
 
 class Sistema {
 private:
-
     std::vector<std::shared_ptr<Usuario>> usuarios;
     GerenciadorDados gerenciador;
 
@@ -35,29 +34,21 @@ private:
     void visualizarUsuarios();
     void diagnosticoSeguranca();
     void buscarPalavrasChave();
-    void iniciarSessao(); 
     int lerInteiroSeguro(const std::string& mensagem);
+
+    void iniciarSessao(); 
     std::shared_ptr<Usuario> verificarUsuario(const std::string& nome);
 
 public:
     Sistema(GerenciadorDados gd);
-    
-    Sistema(): gerenciador("usuarios.json", "posts.json", "comentarios.json")
-    {
-        usuarios = gerenciador.carregarUsuarios();
-        auto posts = gerenciador.carregarPosts();
-        for (auto& p : posts) {
-            timeline.addPost(p);
-        }
-    }
+    Sistema(); 
 
-
-    ~Sistema() {
-        gerenciador.salvarUsuarios(usuarios);
-        //gerenciador.salvarTimeline(timeline);
-    }
+    ~Sistema();
     
     void executar();
+
+    void carregarDados();
+    void salvarDados();
 };
 
 #endif
