@@ -35,6 +35,7 @@ private:
     void diagnosticoSeguranca();
     void buscarPalavrasChave();
     int lerInteiroSeguro(const std::string& mensagem);
+    void seguirUsuario();
 
     void iniciarSessao(); 
     std::shared_ptr<Usuario> verificarUsuario(const std::string& nome);

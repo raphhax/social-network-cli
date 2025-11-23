@@ -147,6 +147,7 @@ void Sistema::executar() {
         else if (comando == "visualizar_post") visualizarPost();
         else if (comando == "visualizar_usuarios") visualizarUsuarios();
         else if (comando == "diagnostico_seguranca") diagnosticoSeguranca();
+        else if (comando == "seguir_usuario") seguirUsuario();
         else if (comando == "fechar_programa") {
             std::cout << "Fechando o Twitter..." << std::endl;
             ativo = false;
@@ -377,4 +378,50 @@ void Sistema::diagnosticoSeguranca() {
         std::cout << "Nenhum post censurado encontrado." << std::endl;
     }
     std::cout << "\n";
+}
+
+void Sistema::seguirUsuario() {
+    std::cout << "\n--- SEGUIR USUARIO ---\n";
+    std::cout << "Digite o @username de quem voce quer seguir: ";
+    std::string nomeAlvo;
+    std::cin >> nomeAlvo;
+
+    std::shared_ptr<Usuario> eu = nullptr;
+    for (auto& u : usuarios) {
+        if (u->getId() == idUsuarioAtivo) {
+            eu = u;
+            break;
+        }
+    }
+    if (eu == nullptr) {
+        std::cout << "Erro: Sessao invalida (voce nao foi encontrado).\n";
+        return;
+    }
+
+    std::shared_ptr<Usuario> alvo = verificarUsuario(nomeAlvo);
+
+    if (alvo == nullptr) {
+        std::cout << "Usuario @" << nomeAlvo << " nao encontrado.\n";
+        return;
+    }
+    if (eu->getId() == alvo->getId()) {
+        std::cout << "Voce nao pode seguir a si mesmo.\n";
+        return;
+    }
+    const auto& seguindo = eu->getSeguindo();
+    bool jaSegue = false;
+    for (int id : seguindo) {
+        if (id == alvo->getId()) {
+            jaSegue = true;
+            break;
+        }
+    }
+    if (jaSegue) {
+        std::cout << "Voce ja segue @" << nomeAlvo << ".\n";
+        return;
+    }
+    eu->seguirUsuario(alvo->getId());       
+    alvo->adicionarSeguidor(eu->getId());   
+    std::cout << "Sucesso! Agora voce esta seguindo @" << nomeAlvo << ".\n";
+    gerenciador.salvarUsuarios(usuarios);
 }
