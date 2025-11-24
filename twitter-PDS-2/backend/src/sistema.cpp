@@ -110,6 +110,10 @@ void Sistema::registrarUsuario(int tipo, const std::string &nome, const std::str
 
     idUsuarioAtivo = usuarios.back()->getId();
     timeline = Timeline(idUsuarioAtivo);
+    auto posts = gerenciador.carregarPosts();
+    for (auto& p : posts) {
+        timeline.addPost(p);
+    }
     salvarDados(); 
 }
 
@@ -288,7 +292,7 @@ void Sistema::alterarPerfil() {
     std::string alteracao;
 
     while (true) {
-        std::cout << BOLD << "\nAlterar Perfil:\n" << RESET << BLUE << "1) Nome\n2) Email\n3) Voltar\n" << RESET << "Opcao: ";
+        std::cout << BOLD << "\nAlterar Perfil:\n" << RESET << BLUE << "1) Nome\n2) Email\n3) Voltar\n" << RESET;
         int opcao = lerInteiroSeguro("Opcao: ");
 
         if (opcao == 1) {

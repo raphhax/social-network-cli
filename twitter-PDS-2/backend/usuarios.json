@@ -85,5 +85,13 @@
         "seguidores": [],
         "seguindo": [],
         "type": "Comum"
+    },
+    {
+        "email": "maria@gmail.com",
+        "id": 11,
+        "nome": "maria",
+        "seguidores": [],
+        "seguindo": [],
+        "type": "Comum"
     }
 ]
