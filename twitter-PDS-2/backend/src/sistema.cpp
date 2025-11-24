@@ -2,6 +2,8 @@
 #include <iostream>
 #include <iomanip>
 #include <map>
+#include <algorithm>
+#include <vector>
 #define RESET "\033[0m"
 #define RED "\033[31m"     // Erros
 #define GREEN "\033[32m"   // Sucesso
@@ -786,6 +788,14 @@ void Sistema::deletarPost()
     }
 }
 
+std::string desenharBarra(int valor, int maxValor, int larguraMax = 20) {
+    if (maxValor == 0) return "";
+    int tamanho = (valor * larguraMax) / maxValor;
+    std::string barra = "";
+    for (int i = 0; i < tamanho; ++i) barra += "|"; 
+    return barra;
+}
+
 void Sistema::estatisticasSistema()
 {
     limparTela();
@@ -878,6 +888,43 @@ void Sistema::estatisticasSistema()
     if (postMaisComentado && maxComentarios > 0 && postMaisComentado != postMaisCurtido) {
         std::cout << YELLOW << " POST MAIS DEBATIDO:" << RESET << "\n";
         std::cout << "  @" << getNomePeloId(postMaisComentado->getAutorId()) << ": \"" 
-                  << postMaisComentado->getConteudo() << "\" " << GREEN << maxComentarios << " Comentarios" << RESET << "\n";
+                  << postMaisComentado->getConteudo() << "\" " << GREEN << maxComentarios << " Comentarios" << RESET << "\n\n";
     }
+
+    std::vector<std::pair<int, int>> rankingAtividade;
+    for (auto const& [id, qtd] : postsPorUsuario) {
+        rankingAtividade.push_back({id, qtd});
+    }
+
+    // Ordena do maior para o menor (Lambda function)
+    std::sort(rankingAtividade.begin(), rankingAtividade.end(), 
+              [](const std::pair<int,int>& a, const std::pair<int,int>& b) {
+                  return a.second > b.second; 
+              });
+
+    std::cout << BLUE << "---GRAFICO: USUARIOS MAIS ATIVOS (POSTS) -------------" << RESET << "\n";
+    
+    int maxExibidos = (rankingAtividade.size() < 5) ? rankingAtividade.size() : 5;
+    int maiorQtdNoGrafico = (maxExibidos > 0) ? rankingAtividade[0].second : 1;
+
+    if (maxExibidos == 0) {
+        std::cout << "| " << YELLOW << "Sem dados para exibir." << std::setw(36) << " " << RESET << "|\n";
+    } else {
+        for (int i = 0; i < maxExibidos; ++i) {
+            int id = rankingAtividade[i].first;
+            int qtd = rankingAtividade[i].second;
+            std::string nome = getNomePeloId(id);
+
+            std::string label = "@" + nome;
+            const int TAM_COLUNA_NOME = 15;
+            if (label.size() > TAM_COLUNA_NOME) {
+                label = label.substr(0, TAM_COLUNA_NOME - 2) + "..";
+            }
+            std::string barra = desenharBarra(qtd, maiorQtdNoGrafico, 20); 
+            std::cout << "| " << std::setw(TAM_COLUNA_NOME) << std::left << label 
+                      << " | " << CYAN << std::left << std::setw(20) << barra << RESET 
+                      << " " << std::setw(3) << qtd << " |\n";
+    }
+}
+    std::cout << BLUE << "------------------------------------------------------" << RESET << "\n";
 }
