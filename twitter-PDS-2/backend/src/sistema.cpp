@@ -39,31 +39,13 @@ void Sistema::carregarDados() {
             idProxPost = p->getId() + 1;
         }
     }
-    
-    auto comentarios = gerenciador.carregarComentarios();
-    for (const auto& par : comentarios) {
-        int idPostAlvo = par.first;
-        Comentario comm = par.second;
-    
-        std::shared_ptr<Post> postAlvo = timeline.getPost(idPostAlvo);
-        if (postAlvo != nullptr) {
-            postAlvo->adicionarComentario(comm);
-        }
-    }
+
 }
 
 void Sistema::salvarDados() {
     gerenciador.salvarUsuarios(usuarios);
     gerenciador.salvarPosts(timeline.getAllPosts());
-    
-    std::vector<std::pair<int, Comentario>> listaComentarios;
-    for(const auto& post : timeline.getAllPosts()) {
-        for(const auto& com : post->getComentarios()) {
-            listaComentarios.push_back({post->getId(), com});
-        }
     }
-    gerenciador.salvarComentarios(listaComentarios);
-}
 
 int Sistema::menuInicial() {
     int opcaoAcesso;
