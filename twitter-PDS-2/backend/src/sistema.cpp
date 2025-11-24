@@ -76,6 +76,7 @@ std::string Sistema::menuComandos() {
     std::cout << BLUE << "- criar_post\n- visualizar_timeline\n- alterar_perfil\n" << RESET;
     std::cout << BLUE << "- add_curtida\n- add_comentario\n- visualizar_post\n" << RESET;
     std::cout << BLUE << "- visualizar_usuarios\n- diagnostico_seguranca\n" << RESET;
+    std::cout << BLUE << "- estatisticas\n" << RESET;
     std::cout << BLUE << "- seguir_usuario\n- deletar_post\n" << RESET; 
     std::cout << BLUE << "- meu_perfil\n" << RESET;
     std::cout << RED << "- fechar_programa\n\n" << RESET;
@@ -160,6 +161,7 @@ void Sistema::executar() {
         else if (comando == "visualizar_post") visualizarPost();
         else if (comando == "visualizar_usuarios") visualizarUsuarios();
         else if (comando == "diagnostico_seguranca") diagnosticoSeguranca();
+        else if (comando == "estatisticas") estatisticasSistema();
         else if (comando == "seguir_usuario") seguirUsuario();
         else if (comando == "deletar_post") deletarPost();
         else if (comando == "meu_perfil") verPerfil();
@@ -560,4 +562,28 @@ void Sistema::deletarPost() {
     } else {
         std::cout << RED << "ERRO: Voce nao tem permissao para deletar este post.\n" << RESET;
     }
+}
+
+void Sistema::estatisticasSistema() {
+    int totalUsuarios = usuarios.size();
+    int totalPosts = timeline.getAllPosts().size();
+    int totalCurtidas = 0;
+    int totalComentarios = 0;
+
+    for (const auto& p : timeline.getAllPosts()) {
+        totalCurtidas += p->contarCurtidas();
+        totalComentarios += p->getContagemComentarios();
+    }
+
+    double mediaCurtidas = (totalPosts > 0) ? (double)totalCurtidas / totalPosts : 0.0;
+
+    std::cout << MAGENTA << "\n=== ESTATISTICAS DO SISTEMA ===\n" << RESET;
+    std::cout << "Usuarios Cadastrados: " << BOLD << totalUsuarios << RESET << "\n";
+    std::cout << "Total de Posts:       " << BOLD << totalPosts << RESET << "\n";
+    std::cout << "-------------------------------\n";
+    std::cout << "Total de Curtidas:    " << GREEN << totalCurtidas << RESET << "\n";
+    std::cout << "Total de Comentarios: " << CYAN << totalComentarios << RESET << "\n";
+    std::cout << "-------------------------------\n";
+    std::cout << "Media Curtidas/Post:  " << YELLOW << mediaCurtidas << RESET << "\n";
+    std::cout << "===============================\n";
 }
