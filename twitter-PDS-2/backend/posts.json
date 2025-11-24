@@ -43,7 +43,28 @@
         "idAutor": 6
     },
     {
-        "comentarios": [],
+        "comentarios": [
+            {
+                "id": 1,
+                "idAutor": 6,
+                "texto": "Oi Mateus"
+            },
+            {
+                "id": 2,
+                "idAutor": 6,
+                "texto": "Gostei desse post!"
+            },
+            {
+                "id": 3,
+                "idAutor": 6,
+                "texto": "Voce tem quantos anos?"
+            },
+            {
+                "id": 4,
+                "idAutor": 6,
+                "texto": "Voce estuda na ufmg?"
+            }
+        ],
         "conteudo": "Sou o Mateus",
         "curtidas": [],
         "dataHora": "2025-11-24 10:10:49",

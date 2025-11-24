@@ -855,29 +855,29 @@ void Sistema::estatisticasSistema()
     std::cout << BLUE << "--- DESTAQUES DA COMUNIDADE --------------------" << RESET << "\n";
     
     if (topInfluencer) {
-        std::cout << "| " << CYAN << "Top Influencer: " << RESET << "@" << std::setw(15) << std::left << topInfluencer->getNome() 
+        std::cout << "| " << CYAN << "Mais Seguido: " << RESET << "@" << std::setw(15) << std::left << topInfluencer->getNome() 
                   << GREEN << std::right << std::setw(4) << maxSeguidores << " Seguidores" << RESET << " |\n";
     } else {
-        std::cout << "| " << CYAN << "Top Influencer: " << RESET << std::setw(20) << " (N/A) " << "      |\n";
+        std::cout << "| " << CYAN << "Mais Seguido: " << RESET << std::setw(20) << " (N/A) " << "      |\n";
     }
 
     if (topAtivo && maxPostsUser > 0) {
-        std::cout << "| " << CYAN << "Mais Ativo:     " << RESET << "@" << std::setw(15) << std::left << topAtivo->getNome() 
-                  << YELLOW << std::right << std::setw(4) << maxPostsUser << " posts" << RESET << " |\n";
+        std::cout << "| " << CYAN << "Mais Ativo: " << RESET << "@" << std::setw(15) << std::left << topAtivo->getNome() 
+                  << YELLOW << std::right << std::setw(4) << maxPostsUser << " Posts" << RESET << " |\n";
     } else {
-        std::cout << "| " << CYAN << "Mais Ativo:     " << RESET << std::setw(20) << " (N/A) " << "      |\n";
+        std::cout << "| " << CYAN << "Mais Ativo: " << RESET << std::setw(20) << " (N/A) " << "      |\n";
     }
     std::cout << BLUE << "-----------------------------------------------" << RESET << "\n\n";
 
     if (postMaisCurtido && maxCurtidas > 0) {
         std::cout << YELLOW << " POST DESTAQUE:" << RESET << "\n";
         std::cout << "  @" << getNomePeloId(postMaisCurtido->getAutorId()) << ": \"" 
-                  << postMaisCurtido->getConteudo() << "\" (" << GREEN << maxCurtidas << " curtidas" << RESET << ")\n\n";
+                  << postMaisCurtido->getConteudo() << "\" " << GREEN << maxCurtidas << " Curtidas" << RESET << "\n";
     }
 
     if (postMaisComentado && maxComentarios > 0 && postMaisComentado != postMaisCurtido) {
-        std::cout << MAGENTA << " POST MAIS DEBATIDO:" << RESET << "\n";
+        std::cout << YELLOW << " POST MAIS DEBATIDO:" << RESET << "\n";
         std::cout << "  @" << getNomePeloId(postMaisComentado->getAutorId()) << ": \"" 
-                  << postMaisComentado->getConteudo() << "\" (" << MAGENTA << maxComentarios << " coments" << RESET << ")\n";
+                  << postMaisComentado->getConteudo() << "\" " << GREEN << maxComentarios << " Comentarios" << RESET << "\n";
     }
 }
