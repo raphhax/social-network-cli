@@ -789,7 +789,7 @@ void Sistema::deletarPost()
 void Sistema::estatisticasSistema()
 {
     limparTela();
-    std::cout << BOLD << MAGENTA << "\n========= DASHBOARD DE ANALISE (ESTATISTICAS) =========" << RESET << "\n\n";
+    std::cout << BOLD << MAGENTA << "\n========= ESTATISTICAS =========" << RESET << "\n\n";
     
     int totalUsuarios = usuarios.size();
     int totalPosts = 0;
