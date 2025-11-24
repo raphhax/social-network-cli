@@ -132,5 +132,13 @@
         "seguidores": [],
         "seguindo": [],
         "type": "Seguranca"
+    },
+    {
+        "email": "w",
+        "id": 16,
+        "nome": "mateus.arantesn",
+        "seguidores": [],
+        "seguindo": [],
+        "type": "Comum"
     }
 ]

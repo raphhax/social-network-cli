@@ -361,7 +361,7 @@ void Sistema::visualizarPost() {
     bool visualizando = true;
     while (visualizando) {
         limparTela();
-        std::cout << "\n" << BOLD << "=== DETALHES DO POST ===" << RESET << "\n";
+        std::cout << "\n" << MAGENTA << "=== DETALHES DO POST ===" << RESET << "\n";
         std::cout << CYAN << "@" << getNomePeloId(post->getAutorId()) << RESET << "\n";
         std::cout << "\"" << post->getConteudo() << "\"\n";
         std::cout << YELLOW << "[" << post->getData() << "]" << RESET << "\n";
@@ -423,7 +423,7 @@ void Sistema::visualizarPost() {
 }
 
 void Sistema::visualizarUsuarios() {
-    std::cout << MAGENTA << "\n--- LISTA DE USUARIOS (ADM) ---\n" << RESET;
+    std::cout << MAGENTA << "\n======== LISTA DE USUARIOS ========\n" << RESET;
     int quantUser = 0;
     for (const auto &u : usuarios) {
         std::cout << "ID: " << u->getId() << " - Nome: " << CYAN << "@" << u->getNome() << RESET 
@@ -440,7 +440,7 @@ void Sistema::diagnosticoSeguranca() {
         std::cout << "Sem usuarios cadastrados." << std::endl;
         return;
     }
-    std::cout << "\n--- DIAGNOSTICO DE SEGURANCA ---\n";
+    std::cout << MAGENTA << "\n======== DIAGNOSTICO DE SEGURANCA ========\n" << RESET;
 
     int postsCensurados = 0;
 

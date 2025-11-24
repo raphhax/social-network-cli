@@ -5,6 +5,11 @@
                 "id": 1,
                 "idAutor": 14,
                 "texto": "Educados respondem."
+            },
+            {
+                "id": 2,
+                "idAutor": 6,
+                "texto": "Bom dia Gabriel!"
             }
         ],
         "conteudo": "Bom dia!",
@@ -22,5 +27,21 @@
         "dataHora": "2025-11-24 09:27:17",
         "id": 2,
         "idAutor": 5
+    },
+    {
+        "comentarios": [],
+        "conteudo": "Hoje vou trabalhar muito!",
+        "curtidas": [],
+        "dataHora": "2025-11-24 10:10:07",
+        "id": 3,
+        "idAutor": 6
+    },
+    {
+        "comentarios": [],
+        "conteudo": "Sou o Mateus",
+        "curtidas": [],
+        "dataHora": "2025-11-24 10:10:49",
+        "id": 4,
+        "idAutor": 6
     }
 ]
