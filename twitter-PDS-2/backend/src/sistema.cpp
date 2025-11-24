@@ -349,26 +349,77 @@ void Sistema::addComentario() {
 }
 
 void Sistema::visualizarPost() {
-    int idPost = lerInteiroSeguro("Digite o ID do post para visualizar: ");
+    int idPost = lerInteiroSeguro("Digite o ID do post para abrir: ");
+    
     std::shared_ptr<Post> post = timeline.getPost(idPost);
-    if (post != nullptr) {
-        std::cout << "\n--- POST (ID: " << post->getId() << ") ---\n";
-        std::cout << "Autor: " << CYAN << "@" << getNomePeloId(post->getAutorId()) << RESET << std::endl;
-        std::cout << "Texto: " << post->getConteudo() << std::endl;
-        std::cout << "Curtidas: " << post->contarCurtidas() << "\n";
-        
-        std::cout << "Comentarios (" << post->getContagemComentarios() << "):\n";
-        if (post->getContagemComentarios() == 0) {
-            std::cout << "  (Nenhum comentario)\n";
-        } else {
-            for (const auto& c : post->getComentarios()) {
-                std::cout << "  > " << CYAN << "@" << getNomePeloId(c.getAutorId()) << RESET << ": " << c.getTexto() << "\n";
-            }
-        }
-        std::cout << "---------------------\n";
+
+    if (post == nullptr) {
+        std::cout << RED << "Post com ID " << idPost << " NAO existe." << RESET << std::endl;
         return;
     }
-    std::cout << RED << "Post com ID " << idPost << " NAO existe." << RESET << std::endl ;
+
+    bool visualizando = true;
+    while (visualizando) {
+        limparTela();
+        std::cout << "\n" << BOLD << "=== DETALHES DO POST ===" << RESET << "\n";
+        std::cout << CYAN << "@" << getNomePeloId(post->getAutorId()) << RESET << "\n";
+        std::cout << "\"" << post->getConteudo() << "\"\n";
+        std::cout << YELLOW << "[" << post->getData() << "]" << RESET << "\n";
+        std::cout << "------------------------\n";
+        std::cout << GREEN << post->contarCurtidas() << " curtidas" << RESET << " | " 
+                  << MAGENTA << post->getContagemComentarios() << " comentarios" << RESET << "\n";
+        
+        if (post->getContagemComentarios() > 0) {
+            std::cout << "\nComentarios:\n";
+            for (const auto& c : post->getComentarios()) {
+                std::cout << " > " << CYAN << "@" << getNomePeloId(c.getAutorId()) << RESET 
+                          << ": " << c.getTexto() << "\n";
+            }
+        }
+        std::cout << "------------------------\n";
+
+        std::cout << "1) Curtir este post\n";
+        std::cout << "2) Comentar neste post\n";
+        std::cout << "3) Voltar para o menu principal\n";
+        
+        int opcao = lerInteiroSeguro("Escolha: ");
+
+        if (opcao == 1) {
+            try {
+                post->adicionarCurtida(idUsuarioAtivo);
+                std::cout << GREEN << "\nVoce curtiu este post!\n" << RESET;
+                gerenciador.salvarPosts(timeline.getAllPosts());
+                esperarEnter(); 
+            } catch (const std::exception& e) {
+                std::cout << RED << "\nErro: " << e.what() << RESET << "\n";
+                esperarEnter();
+            }
+        } 
+        else if (opcao == 2) {
+            std::string texto;
+            std::cout << "\nDigite seu comentario: ";
+            std::getline(std::cin, texto); 
+            
+            try {
+                int idComentario = post->getContagemComentarios() + 1;   
+                Comentario novoComentario(idComentario, idUsuarioAtivo, texto);
+                post->adicionarComentario(novoComentario);
+                std::cout << GREEN << "Comentario enviado!\n" << RESET;
+                gerenciador.salvarPosts(timeline.getAllPosts());
+                esperarEnter();
+            } catch (const std::exception& e) {
+                std::cout << RED << "Erro: " << e.what() << RESET << "\n";
+                esperarEnter();
+            }
+        } 
+        else if (opcao == 3) {
+            visualizando = false;
+        } 
+        else {
+            std::cout << "Opcao invalida.\n";
+            esperarEnter();
+        }
+    }
 }
 
 void Sistema::visualizarUsuarios() {
