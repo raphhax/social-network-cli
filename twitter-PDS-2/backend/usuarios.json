@@ -46,8 +46,10 @@
     {
         "email": "mat.a.novaes@gmail.com",
         "id": 6,
-        "nome": "mateus.arantesn",
-        "seguidores": [],
+        "nome": "mateus",
+        "seguidores": [
+            12
+        ],
         "seguindo": [
             5,
             4
@@ -90,6 +92,24 @@
         "email": "maria@gmail.com",
         "id": 11,
         "nome": "maria",
+        "seguidores": [],
+        "seguindo": [],
+        "type": "Comum"
+    },
+    {
+        "email": "luiza@gmail.com",
+        "id": 12,
+        "nome": "luiza",
+        "seguidores": [],
+        "seguindo": [
+            6
+        ],
+        "type": "Comum"
+    },
+    {
+        "email": "leonardo@gmail.com",
+        "id": 13,
+        "nome": "leonardo",
         "seguidores": [],
         "seguindo": [],
         "type": "Comum"

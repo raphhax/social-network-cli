@@ -82,7 +82,6 @@ int Sistema::menuInicial() {
         std::cout << CYAN << "1 - Usuario Comum\n" << RESET;
         std::cout << CYAN << "2 - Usuario Administrador\n" << RESET;
         std::cout << CYAN << "3 - Usuario de Seguranca\n" << RESET;
-        std::cout << "Opcao: ";
         opcaoAcesso = lerInteiroSeguro("Opcao: ");
     } while (opcaoAcesso < 1 || opcaoAcesso > 3);
     return opcaoAcesso;
@@ -392,7 +391,7 @@ void Sistema::visualizarUsuarios() {
     for (const auto &u : usuarios) {
         std::cout << "ID: " << u->getId() << " - Nome: " << CYAN << "@" << u->getNome() << RESET 
                   << " - Email: " << u->getEmail() 
-                  << " - Seguidores: " << u->getNumSeguindo() << std::endl;
+                  << " - Seguindo: " << u->getNumSeguindo() << std::endl;
         quantUser++;
     }
     if (quantUser == 0)

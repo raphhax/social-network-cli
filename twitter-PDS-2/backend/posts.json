@@ -1,1 +1,44 @@
-[]
+[
+    {
+        "comentarios": [],
+        "conteudo": "Primeiro post nessa rede. Bem-Vindos!",
+        "curtidas": [
+            12
+        ],
+        "dataHora": "2025-11-23 21:55:35",
+        "id": 1,
+        "idAutor": 6
+    },
+    {
+        "comentarios": [
+            {
+                "id": 1,
+                "idAutor": 12,
+                "texto": "Gostando muito dessa rede social!"
+            }
+        ],
+        "conteudo": "Ja me sinto em casa, e voces?",
+        "curtidas": [],
+        "dataHora": "2025-11-23 21:55:50",
+        "id": 2,
+        "idAutor": 6
+    },
+    {
+        "comentarios": [],
+        "conteudo": "Meu nome eh Luisa e gosto de assistir Basquete! Lebron GOAT",
+        "curtidas": [],
+        "dataHora": "2025-11-23 21:57:32",
+        "id": 3,
+        "idAutor": 12
+    },
+    {
+        "comentarios": [],
+        "conteudo": "CRUZEIRO CABULOSO, quem concorda curte esse post!!!!",
+        "curtidas": [
+            5
+        ],
+        "dataHora": "2025-11-23 22:00:27",
+        "id": 4,
+        "idAutor": 5
+    }
+]
