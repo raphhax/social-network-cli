@@ -34,6 +34,7 @@ private:
     void visualizarUsuarios();
     void diagnosticoSeguranca();
     void buscarPalavrasChave();
+    void estatisticasSistema();
     int lerInteiroSeguro(const std::string& mensagem);
     void seguirUsuario();
     void deletarPost();
