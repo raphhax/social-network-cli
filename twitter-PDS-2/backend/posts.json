@@ -1,8 +1,16 @@
 [
     {
-        "comentarios": [],
+        "comentarios": [
+            {
+                "id": 1,
+                "idAutor": 14,
+                "texto": "Educados respondem."
+            }
+        ],
         "conteudo": "Bom dia!",
-        "curtidas": [],
+        "curtidas": [
+            14
+        ],
         "dataHora": "2025-11-24 09:25:02",
         "id": 1,
         "idAutor": 14
