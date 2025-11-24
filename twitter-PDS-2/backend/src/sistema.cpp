@@ -87,7 +87,7 @@ std::string Sistema::menuComandos()
               << RESET;
     std::cout << BLUE << "- criar_post\n- visualizar_timeline\n- alterar_perfil\n"
               << RESET;
-    std::cout << BLUE << "visualizar_post\n"
+    std::cout << BLUE << "- visualizar_post\n"
               << RESET;
     std::cout << BLUE << "- visualizar_usuarios\n- diagnostico_seguranca\n"
               << RESET;
