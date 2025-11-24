@@ -254,7 +254,9 @@ void Sistema::visualizarTimeline() {
         return;
     }
 
-    for (const auto &p : posts) {
+    for (auto it = posts.rbegin(); it != posts.rend(); ++it) {
+        const auto &p = *it; 
+
         std::cout << BLUE << "-----------------------------------------------" << RESET << "\n";
         
         std::cout << BLUE << "|" << CYAN << BOLD << "@" << getNomePeloId(p->getAutorId()) << RESET 
@@ -266,7 +268,7 @@ void Sistema::visualizarTimeline() {
         std::cout << "| " << p->getConteudo() << "\n";
         
         std::cout << GREEN << p->contarCurtidas() << RESET 
-                  << " curtidas  " 
+                  << " curtidas   " 
                   << MAGENTA << p->getContagemComentarios() << RESET 
                   << " comentarios" << "\n\n";
     }

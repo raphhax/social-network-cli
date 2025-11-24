@@ -38,7 +38,8 @@
         "id": 5,
         "nome": "gaybriel",
         "seguidores": [
-            6
+            6,
+            14
         ],
         "seguindo": [],
         "type": "Seguranca"
@@ -119,7 +120,17 @@
         "id": 14,
         "nome": "gabrielbahia",
         "seguidores": [],
-        "seguindo": [],
+        "seguindo": [
+            5
+        ],
         "type": "Comum"
+    },
+    {
+        "email": "segurancagabriel@UFMG",
+        "id": 15,
+        "nome": "segurancagabriel",
+        "seguidores": [],
+        "seguindo": [],
+        "type": "Seguranca"
     }
 ]
