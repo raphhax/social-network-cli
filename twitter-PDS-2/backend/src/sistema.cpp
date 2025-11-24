@@ -230,14 +230,14 @@ void Sistema::criarPost() {
 void Sistema::visualizarTimeline() {
     limparTela();
     std::cout << "\n" << BOLD << MAGENTA << "=== TIMELINE DO TWITTER ===" << RESET << "\n\n";
-    
+
     const auto &posts = timeline.getAllPosts();
 
     if (posts.empty()) {
         std::cout << YELLOW << "  (Nenhum post encontrado. Seja o primeiro a postar!)" << RESET << "\n";
         return;
     }
-
+    
     for (auto it = posts.rbegin(); it != posts.rend(); ++it) {
         const auto &p = *it; 
 
@@ -616,25 +616,49 @@ void Sistema::deletarPost() {
 }
 
 void Sistema::estatisticasSistema() {
+    limparTela();
+    std::cout << MAGENTA << "\n=== ESTATISTICAS DO TWITTER ===\n" << RESET;
+
     int totalUsuarios = usuarios.size();
-    int totalPosts = timeline.getAllPosts().size();
+    int totalPosts = 0;
     int totalCurtidas = 0;
     int totalComentarios = 0;
+    
+    std::shared_ptr<Post> postDestaque = nullptr;
+    int maxCurtidas = -1;
 
     for (const auto& p : timeline.getAllPosts()) {
-        totalCurtidas += p->contarCurtidas();
+        totalPosts++;
+        int curtidasDoPost = p->contarCurtidas();
+        
+        totalCurtidas += curtidasDoPost;
         totalComentarios += p->getContagemComentarios();
+
+        if (curtidasDoPost > maxCurtidas) {
+            maxCurtidas = curtidasDoPost;
+            postDestaque = p;
+        }
     }
 
     double mediaCurtidas = (totalPosts > 0) ? (double)totalCurtidas / totalPosts : 0.0;
 
-    std::cout << MAGENTA << "\n=== ESTATISTICAS DO SISTEMA ===\n" << RESET;
     std::cout << "Usuarios Cadastrados: " << BOLD << totalUsuarios << RESET << "\n";
     std::cout << "Total de Posts:       " << BOLD << totalPosts << RESET << "\n";
     std::cout << "-------------------------------\n";
     std::cout << "Total de Curtidas:    " << GREEN << totalCurtidas << RESET << "\n";
     std::cout << "Total de Comentarios: " << CYAN << totalComentarios << RESET << "\n";
-    std::cout << "-------------------------------\n";
     std::cout << "Media Curtidas/Post:  " << YELLOW << mediaCurtidas << RESET << "\n";
     std::cout << "===============================\n";
+
+    if (postDestaque != nullptr && maxCurtidas > 0) {
+        std::cout << "\n" << YELLOW << " POST DESTAQUE (Mais Curtido)" << RESET << "\n";
+        std::cout << "Autor: " << CYAN << "@" << getNomePeloId(postDestaque->getAutorId()) << RESET << "\n";
+        std::cout << "\"" << postDestaque->getConteudo() << "\"\n";
+        std::cout << "Curtidas: " << GREEN << maxCurtidas << RESET << "\n";
+        std::cout << "ID para interagir: " << BOLD << postDestaque->getId() << RESET << "\n";
+    } else {
+        std::cout << "\n(Ainda não há posts com curtidas para destacar)\n";
+    }
+    
+    std::cout << "\n";
 }
