@@ -10,11 +10,17 @@
                 "id": 2,
                 "idAutor": 6,
                 "texto": "Bom dia Gabriel!"
+            },
+            {
+                "id": 3,
+                "idAutor": 2,
+                "texto": "Bom dia Bahia!"
             }
         ],
         "conteudo": "Bom dia!",
         "curtidas": [
-            14
+            14,
+            2
         ],
         "dataHora": "2025-11-24 09:25:02",
         "id": 1,
