@@ -1,7 +1,10 @@
 #include <iostream>
 #include "sistema.hpp"
+#include <clocale>
 
 int main() {
+
+    std::setlocale(LC_ALL, "Portuguese");
 
     try {
         GerenciadorDados gd("usuarios.json", "posts.json", "comentarios.json");

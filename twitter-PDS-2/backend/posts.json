@@ -43,11 +43,56 @@
         "idAutor": 6
     },
     {
-        "comentarios": [],
+        "comentarios": [
+            {
+                "id": 1,
+                "idAutor": 6,
+                "texto": "Oi Mateus"
+            },
+            {
+                "id": 2,
+                "idAutor": 6,
+                "texto": "Gostei desse post!"
+            },
+            {
+                "id": 3,
+                "idAutor": 6,
+                "texto": "Voce tem quantos anos?"
+            },
+            {
+                "id": 4,
+                "idAutor": 6,
+                "texto": "Voce estuda na ufmg?"
+            }
+        ],
         "conteudo": "Sou o Mateus",
         "curtidas": [],
         "dataHora": "2025-11-24 10:10:49",
         "id": 4,
         "idAutor": 6
+    },
+    {
+        "comentarios": [],
+        "conteudo": "Messi bateu 896 gols!!",
+        "curtidas": [],
+        "dataHora": "2025-11-24 12:38:43",
+        "id": 5,
+        "idAutor": 6
+    },
+    {
+        "comentarios": [],
+        "conteudo": "Gol de bicleta do CR7 nos meus stories!!",
+        "curtidas": [],
+        "dataHora": "2025-11-24 12:39:40",
+        "id": 6,
+        "idAutor": 11
+    },
+    {
+        "comentarios": [],
+        "conteudo": "Amo a Virginia! :)",
+        "curtidas": [],
+        "dataHora": "2025-11-24 12:39:56",
+        "id": 7,
+        "idAutor": 11
     }
 ]

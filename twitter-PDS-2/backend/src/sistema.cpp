@@ -1,5 +1,9 @@
 #include "sistema.hpp"
 #include <iostream>
+#include <iomanip>
+#include <map>
+#include <algorithm>
+#include <vector>
 #define RESET "\033[0m"
 #define RED "\033[31m"     // Erros
 #define GREEN "\033[32m"   // Sucesso
@@ -784,58 +788,143 @@ void Sistema::deletarPost()
     }
 }
 
+std::string desenharBarra(int valor, int maxValor, int larguraMax = 20) {
+    if (maxValor == 0) return "";
+    int tamanho = (valor * larguraMax) / maxValor;
+    std::string barra = "";
+    for (int i = 0; i < tamanho; ++i) barra += "|"; 
+    return barra;
+}
+
 void Sistema::estatisticasSistema()
 {
     limparTela();
-    std::cout << MAGENTA << "\n=== ESTATISTICAS DO TWITTER ===\n"
-              << RESET;
-
+    std::cout << BOLD << MAGENTA << "\n========= ESTATISTICAS =========" << RESET << "\n\n";
+    
     int totalUsuarios = usuarios.size();
     int totalPosts = 0;
     int totalCurtidas = 0;
     int totalComentarios = 0;
 
-    std::shared_ptr<Post> postDestaque = nullptr;
+    std::shared_ptr<Post> postMaisCurtido = nullptr;
+    std::shared_ptr<Post> postMaisComentado = nullptr;
     int maxCurtidas = -1;
+    int maxComentarios = -1;
+
+    std::map<int, int> postsPorUsuario; 
 
     for (const auto &p : timeline.getAllPosts())
     {
         totalPosts++;
-        int curtidasDoPost = p->contarCurtidas();
+        int likes = p->contarCurtidas();
+        int coments = p->getContagemComentarios();
 
-        totalCurtidas += curtidasDoPost;
-        totalComentarios += p->getContagemComentarios();
+        totalCurtidas += likes;
+        totalComentarios += coments;
 
-        if (curtidasDoPost > maxCurtidas)
-        {
-            maxCurtidas = curtidasDoPost;
-            postDestaque = p;
+        if (likes > maxCurtidas) {
+            maxCurtidas = likes;
+            postMaisCurtido = p;
+        }
+
+        if (coments > maxComentarios) {
+            maxComentarios = coments;
+            postMaisComentado = p;
+        }
+
+        postsPorUsuario[p->getAutorId()]++;
+    }
+
+    std::shared_ptr<Usuario> topInfluencer = nullptr; 
+    std::shared_ptr<Usuario> topAtivo = nullptr;      
+    size_t maxSeguidores = 0;
+    int maxPostsUser = -1;
+
+    for (const auto& u : usuarios) {
+        if (u->getSeguidores().size() >= maxSeguidores) {
+            maxSeguidores = u->getSeguidores().size();
+            topInfluencer = u;
+        }
+        
+        int postsDesteUser = postsPorUsuario[u->getId()];
+        if (postsDesteUser > maxPostsUser) {
+            maxPostsUser = postsDesteUser;
+            topAtivo = u;
         }
     }
 
-    double mediaCurtidas = (totalPosts > 0) ? (double)totalCurtidas / totalPosts : 0.0;
+    double mediaLikes = (totalPosts > 0) ? (double)totalCurtidas / totalPosts : 0.0;
 
-    std::cout << "Usuarios Cadastrados: " << BOLD << totalUsuarios << RESET << "\n";
-    std::cout << "Total de Posts:       " << BOLD << totalPosts << RESET << "\n";
-    std::cout << "-------------------------------\n";
-    std::cout << "Total de Curtidas:    " << GREEN << totalCurtidas << RESET << "\n";
-    std::cout << "Total de Comentarios: " << CYAN << totalComentarios << RESET << "\n";
-    std::cout << "Media Curtidas/Post:  " << YELLOW << mediaCurtidas << RESET << "\n";
-    std::cout << "===============================\n";
+    std::cout << BLUE << "-- METRICAS GERAIS -----------------------------" << RESET << "\n";
+    std::cout << "| Usuarios:    " << BOLD << std::setw(5) << totalUsuarios << RESET 
+              << " | Posts Totais: " << BOLD << std::setw(5) << totalPosts << RESET << " |\n";
+    std::cout << "| Interacoes:  " << GREEN << std::setw(5) << (totalCurtidas + totalComentarios) << RESET 
+              << " | Media Curtidas:  " << YELLOW << std::setw(5) << std::fixed << std::setprecision(1) << mediaLikes << RESET << " |\n";
+    std::cout << BLUE << "------------------------------------------" << RESET << "\n\n";
 
-    if (postDestaque != nullptr && maxCurtidas > 0)
-    {
-        std::cout << "\n"
-                  << YELLOW << " POST DESTAQUE (Mais Curtido)" << RESET << "\n";
-        std::cout << "Autor: " << CYAN << "@" << getNomePeloId(postDestaque->getAutorId()) << RESET << "\n";
-        std::cout << "\"" << postDestaque->getConteudo() << "\"\n";
-        std::cout << "Curtidas: " << GREEN << maxCurtidas << RESET << "\n";
-        std::cout << "ID para interagir: " << BOLD << postDestaque->getId() << RESET << "\n";
-    }
-    else
-    {
-        std::cout << "\n(Ainda não há posts com curtidas para destacar)\n";
+    std::cout << BLUE << "--- DESTAQUES DA COMUNIDADE --------------------" << RESET << "\n";
+    
+    if (topInfluencer) {
+        std::cout << "| " << CYAN << "Mais Seguido: " << RESET << "@" << std::setw(15) << std::left << topInfluencer->getNome() 
+                  << GREEN << std::right << std::setw(4) << maxSeguidores << " Seguidores" << RESET << " |\n";
+    } else {
+        std::cout << "| " << CYAN << "Mais Seguido: " << RESET << std::setw(20) << " (N/A) " << "      |\n";
     }
 
-    std::cout << "\n";
+    if (topAtivo && maxPostsUser > 0) {
+        std::cout << "| " << CYAN << "Mais Ativo: " << RESET << "@" << std::setw(15) << std::left << topAtivo->getNome() 
+                  << YELLOW << std::right << std::setw(4) << maxPostsUser << " Posts" << RESET << " |\n";
+    } else {
+        std::cout << "| " << CYAN << "Mais Ativo: " << RESET << std::setw(20) << " (N/A) " << "      |\n";
+    }
+    std::cout << BLUE << "-----------------------------------------------" << RESET << "\n\n";
+
+    if (postMaisCurtido && maxCurtidas > 0) {
+        std::cout << YELLOW << " POST DESTAQUE:" << RESET << "\n";
+        std::cout << "  @" << getNomePeloId(postMaisCurtido->getAutorId()) << ": \"" 
+                  << postMaisCurtido->getConteudo() << "\" " << GREEN << maxCurtidas << " Curtidas" << RESET << "\n";
+    }
+
+    if (postMaisComentado && maxComentarios > 0 && postMaisComentado != postMaisCurtido) {
+        std::cout << YELLOW << " POST MAIS DEBATIDO:" << RESET << "\n";
+        std::cout << "  @" << getNomePeloId(postMaisComentado->getAutorId()) << ": \"" 
+                  << postMaisComentado->getConteudo() << "\" " << GREEN << maxComentarios << " Comentarios" << RESET << "\n\n";
+    }
+
+    std::vector<std::pair<int, int>> rankingAtividade;
+    for (auto const& [id, qtd] : postsPorUsuario) {
+        rankingAtividade.push_back({id, qtd});
+    }
+
+    // Ordena do maior para o menor (Lambda function)
+    std::sort(rankingAtividade.begin(), rankingAtividade.end(), 
+              [](const std::pair<int,int>& a, const std::pair<int,int>& b) {
+                  return a.second > b.second; 
+              });
+
+    std::cout << BLUE << "---GRAFICO: USUARIOS MAIS ATIVOS (POSTS) -------------" << RESET << "\n";
+    
+    int maxExibidos = (rankingAtividade.size() < 5) ? rankingAtividade.size() : 5;
+    int maiorQtdNoGrafico = (maxExibidos > 0) ? rankingAtividade[0].second : 1;
+
+    if (maxExibidos == 0) {
+        std::cout << "| " << YELLOW << "Sem dados para exibir." << std::setw(36) << " " << RESET << "|\n";
+    } else {
+        for (int i = 0; i < maxExibidos; ++i) {
+            int id = rankingAtividade[i].first;
+            int qtd = rankingAtividade[i].second;
+            std::string nome = getNomePeloId(id);
+
+            std::string label = "@" + nome;
+            const int TAM_COLUNA_NOME = 15;
+            if (label.size() > TAM_COLUNA_NOME) {
+                label = label.substr(0, TAM_COLUNA_NOME - 2) + "..";
+            }
+            std::string barra = desenharBarra(qtd, maiorQtdNoGrafico, 20); 
+            std::cout << "| " << std::setw(TAM_COLUNA_NOME) << std::left << label 
+                      << " | " << CYAN << std::left << std::setw(20) << barra << RESET 
+                      << " " << std::setw(3) << qtd << " |\n";
+    }
+}
+    std::cout << BLUE << "------------------------------------------------------" << RESET << "\n";
 }
