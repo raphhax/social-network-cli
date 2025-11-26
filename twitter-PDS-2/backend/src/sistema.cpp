@@ -305,13 +305,17 @@ void Sistema::buscarPalavrasChave()
 
 void Sistema::criarPost()
 {
-    std::cin.ignore();
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     std::string texto;
     std::cout << BOLD << "Digite o texto do Tweet:" << RESET << std::endl;
-    std::getline(std::cin, texto);
 
     if (!std::getline(std::cin, texto))
     {
+        if (std::cin.eof())
+        {
+            std::cout << RED << "Erro: Entrada encerrada inesperadamente (EOF).\n" << RESET;
+            return;
+        }
         std::cin.clear();
         std::cout << RED << "Erro ao ler o texto do post.\n" << RESET;
         return;
@@ -324,13 +328,6 @@ void Sistema::criarPost()
     }
 
     auto novoPost = std::make_shared<Post>(idProxPost++, idUsuarioAtivo, texto);
-
-    
-    if (!novoPost)
-    {
-        std::cout << RED << "Erro interno ao criar post.\n" << RESET;
-        return;
-    }
 
     timeline.addPost(novoPost);
 
@@ -401,9 +398,6 @@ void Sistema::alterarPerfil()
                   << RESET;
         return;
     }
-
-    
-    std::string alteracao;
 
     while (true)
     {
@@ -698,9 +692,31 @@ void Sistema::seguirUsuario()
 {
     std::cout << "\n--- SEGUIR USUARIO ---\n";
     std::cout << BOLD << "Digite o @username de quem voce quer seguir: " << RESET;
-    std::string nomeAlvo;
-    std::cin >> nomeAlvo;
 
+    std::string nomeAlvo;
+
+    
+    if (!(std::cin >> nomeAlvo))
+    {
+        if (std::cin.eof())
+        {
+            std::cout << RED << "Erro: Entrada encerrada inesperadamente (EOF).\n" << RESET;
+            return;
+        }
+
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        std::cout << RED << "Entrada invalida para nome de usuario.\n" << RESET;
+        return;
+    }
+
+    if (nomeAlvo.empty())
+    {
+        std::cout << RED << "O username nao pode ser vazio.\n" << RESET;
+        return;
+    }
+
+    
     std::shared_ptr<Usuario> eu = nullptr;
     for (auto &u : usuarios)
     {
@@ -710,29 +726,33 @@ void Sistema::seguirUsuario()
             break;
         }
     }
-    if (eu == nullptr)
+
+    if (!eu)
     {
-        std::cout << RED << "Erro: Sessao invalida (voce nao foi encontrado).\n"
-                  << RESET;
+        std::cout << RED << "Erro: Sessao invalida. Usuario atual nao encontrado.\n" << RESET;
         return;
     }
 
+    
     std::shared_ptr<Usuario> alvo = verificarUsuario(nomeAlvo);
 
-    if (alvo == nullptr)
+    if (!alvo)
     {
-        std::cout << RED << "Usuario @" << nomeAlvo << " nao encontrado.\n"
-                  << RESET;
+        std::cout << RED << "Usuario @" << nomeAlvo << " nao encontrado.\n" << RESET;
         return;
     }
+
+   
     if (eu->getId() == alvo->getId())
     {
-        std::cout << RED << "Voce nao pode seguir a si mesmo.\n"
-                  << RESET;
+        std::cout << RED << "Voce nao pode seguir a si mesmo.\n" << RESET;
         return;
     }
+
+    
     const auto &seguindo = eu->getSeguindo();
     bool jaSegue = false;
+
     for (int id : seguindo)
     {
         if (id == alvo->getId())
@@ -741,18 +761,30 @@ void Sistema::seguirUsuario()
             break;
         }
     }
+
     if (jaSegue)
     {
-        std::cout << RED "Voce ja segue @" << nomeAlvo << ".\n"
-                  << RESET;
+        std::cout << RED << "Voce ja segue @" << nomeAlvo << ".\n" << RESET;
         return;
     }
-    eu->seguirUsuario(alvo->getId());
-    alvo->adicionarSeguidor(eu->getId());
-    std::cout << GREEN << "Sucesso! Agora voce esta seguindo " << RESET << CYAN << "@" << nomeAlvo << ".\n"
-              << RESET;
-    gerenciador.salvarUsuarios(usuarios);
+
+    
+    try
+    {
+        eu->seguirUsuario(alvo->getId());
+        alvo->adicionarSeguidor(eu->getId());
+
+        gerenciador.salvarUsuarios(usuarios);
+
+        std::cout << GREEN << "Sucesso! Agora voce esta seguindo "
+                  << RESET << CYAN << "@" << nomeAlvo << RESET << ".\n";
+    }
+    catch (const std::exception &e)
+    {
+        std::cout << RED << "Erro ao atualizar dados de usuarios: " << e.what() << RESET << "\n";
+    }
 }
+
 
 void Sistema::verPerfil()
 {
