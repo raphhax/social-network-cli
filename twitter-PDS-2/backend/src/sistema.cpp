@@ -515,12 +515,30 @@ void Sistema::addComentario()
 
     std::shared_ptr<Post> post = timeline.getPost(idPost);
 
-    if (post != nullptr)
-    {
-        std::cin.ignore();
+    if (post == nullptr){
+        std::cout << RED << "Post com ID " << idPost << " NAO existe." << RESET << std::endl;
+        return;
+    }
+    
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         std::string texto;
         std::cout << BOLD << "Digite seu comentario: " << RESET;
-        std::getline(std::cin, texto);
+        
+        if (!std::getline(std::cin, texto)) {
+            if (std::cin.eof()) {
+                std::cout << RED << "Erro: entrada encerrada inesperadamente (EOF).\n" << RESET;
+                return;
+            }
+            std::cin.clear();
+            std::cout << RED << "Erro ao ler o comentario.\n" << RESET;
+            return;
+        }
+
+        if (texto.empty())
+        {
+            std::cout << RED << "O comentario nao pode ser vazio.\n" << RESET;
+            return;
+        }
 
         try
         {
@@ -530,18 +548,15 @@ void Sistema::addComentario()
             post->adicionarComentario(novoComentario);
 
             std::cout << GREEN << "Comentario adicionado!\n"
-                      << RESET;
+                      << RESET;     
             gerenciador.salvarPosts(timeline.getAllPosts());
         }
         catch (const std::exception &e)
         {
             std::cout << RED << "Erro ao comentar: " << RESET << e.what() << std::endl;
         }
-    }
-    else
-    {
-        std::cout << RED << "Post com ID " << idPost << " NAO existe." << RESET << std::endl;
-    }
+    
+
 }
 
 void Sistema::visualizarPost()
@@ -549,7 +564,7 @@ void Sistema::visualizarPost()
     int idPost = lerInteiroSeguro("Digite o ID do post para abrir: ");
 
     if (idPost < 0)
-    {
+    {       
         std::cout << RED << "ID de post invalido.\n" << RESET;
         return;
     }
@@ -610,9 +625,31 @@ void Sistema::visualizarPost()
         }
         else if (opcao == 2)
         {
-            std::string texto;
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            std::string texto;  
             std::cout << "\nDigite seu comentario: ";
-            std::getline(std::cin, texto);
+
+            if (!std::getline(std::cin, texto))
+            {
+                if (std::cin.eof())
+                {
+                    std::cout << RED << "Erro: entrada encerrada inesperadamente (EOF).\n" << RESET;
+                    return;
+                }
+
+                std::cin.clear();
+                std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); 
+                std::cout << RED << "Erro ao ler comentario.\n" << RESET;
+                esperarEnter();
+                continue;
+            }
+
+            if (texto.empty())
+            {
+                std::cout << RED << "O comentario nao pode ser vazio.\n" << RESET;
+                esperarEnter();
+                continue;
+            }
 
             try
             {
@@ -642,21 +679,42 @@ void Sistema::visualizarPost()
     }
 }
 
-void Sistema::visualizarUsuarios()
-{
-    std::cout << MAGENTA << "\n======== LISTA DE USUARIOS ========\n"
+void Sistema::visualizarUsuarios() {
+    std::cout << MAGENTA 
+              << "\n======== LISTA DE USUARIOS ========\n"
               << RESET;
-    int quantUser = 0;
-    for (const auto &u : usuarios)
-    {
-        std::cout << "ID: " << u->getId() << " - Nome: " << CYAN << "@" << u->getNome() << RESET
-                  << " - Email: " << u->getEmail()
-                  << " - Seguindo: " << u->getNumSeguindo() << std::endl;
-        quantUser++;
+
+    if (usuarios.empty()) {
+        std::cout << RED << "Sem usuarios cadastrados.\n" << RESET;
+        return;
     }
-    if (quantUser == 0)
-        std::cout << "Sem usuarios cadastrados." << std::endl;
+
+    try {
+        int quantUser = 0;
+        for (const auto &u : usuarios) {
+            if (!u) {
+                std::cout << RED << "(Usuario invalido encontrado.)\n"
+                          << RESET;
+                continue;
+            }
+
+            std::cout << "ID: " << u->getId()
+                      << " - Nome: " << CYAN << "@" << u->getNome() << RESET
+                      << " - Email: " << u->getEmail()
+                      << " - Seguindo: " << u->getNumSeguindo()
+                      << std::endl;
+            quantUser++;
+        }
+        if (quantUser == 0) {
+            std::cout << RED << "Nenhum usuario valido encontrado.\n" << RESET;
+        }
+    }
+    catch (const std::exception &e) {
+        std::cout << RED << "Erro ao exibir usuarios: " << e.what()
+                  << RESET << "\n";
+    }
 }
+
 
 void Sistema::diagnosticoSeguranca()
 {
