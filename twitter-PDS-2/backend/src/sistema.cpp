@@ -151,36 +151,57 @@ void Sistema::iniciarSessao()
     |_| \_/\_/ |_|\__|\__\___|_|         
           PDS-2 EDITION
 )" << RESET << std::endl;
-    std::cout << BOLD << "Digite seu nome de usuario (username): @" << RESET;
+     std::cout << BOLD << "Digite seu nome de usuario (username): @" << RESET;
+
     std::string nome;
-    std::cin >> nome;
+    if (!(std::cin >> nome)) {
+        std::cin.clear();
+        std::cin.ignore(10000, '\n');
+        std::cout << RED << "Entrada invalida para nome de usuario.\n" << RESET;
+        return;
+    }
+
+    if (nome.empty()) {
+        std::cout << RED << "Nome nao pode ser vazio.\n" << RESET;
+        return;
+    }
 
     std::shared_ptr<Usuario> usuarioEncontrado = verificarUsuario(nome);
 
-    if (usuarioEncontrado != nullptr)
-    {
+    if (usuarioEncontrado != nullptr) {
         std::cout << GREEN << "Bem vindo de volta, " << RESET << CYAN << "@" << nome << RESET << "!\n";
+
         idUsuarioAtivo = usuarioEncontrado->getId();
         timeline = Timeline(idUsuarioAtivo);
 
         auto posts = gerenciador.carregarPosts();
-        for (auto &p : posts)
-        {
-            timeline.addPost(p);
+        for (auto &p : posts) {
+            if (p != nullptr) {
+                timeline.addPost(p);
+            }
         }
-    }
-    else
-    {
-        std::cout << RED << "Usuario @" << nome << " nao encontrado. Vamos criar sua conta.\n"
-                  << RESET;
+    } else {
+        std::cout << RED << "Usuario @" << nome << " nao encontrado. Vamos criar sua conta.\n" << RESET;
+
         std::cout << BOLD << "Digite seu email: " << RESET;
         std::string email;
-        std::cin >> email;
+
+        if (!(std::cin >> email)) {
+            std::cin.clear();
+            std::cin.ignore(10000, '\n');
+            std::cout << RED << "Email invalido.\n" << RESET;
+            return;
+        }
+
+        if (email.empty() || email.find('@') == std::string::npos) {
+            std::cout << RED << "Formato de email invalido.\n" << RESET;
+            return;
+        }
 
         int tipo = menuInicial();
         registrarUsuario(tipo, nome, email);
-        std::cout << GREEN << "Conta criada com sucesso!\n"
-                  << RESET;
+
+        std::cout << GREEN << "Conta criada com sucesso!\n" << RESET;
     }
 }
 
@@ -192,6 +213,11 @@ void Sistema::executar()
     while (ativo)
     {
         std::string comando = menuComandos();
+
+        if (comando.empty())
+        {
+            std::cout << RED << "Entrada vazia. Digite um comando valido.\n" << RESET;
+        }
 
         if (comando == "criar_post")
             criarPost();
@@ -221,6 +247,8 @@ void Sistema::executar()
         else
         {
             std::cout << RED << "Comando invalido." << RESET << std::endl;
+            std::cin.clear();
+            std::cin.ignore(10000, '\n');
         }
         if (ativo)
         {
@@ -229,25 +257,27 @@ void Sistema::executar()
     }
 }
 
-int Sistema::lerInteiroSeguro(const std::string &mensagem)
-{
+int Sistema::lerInteiroSeguro(const std::string &mensagem) {
     int valor;
-    while (true)
-    {
+    while (true) {
         std::cout << mensagem;
-        if (std::cin >> valor)
-        {
+        if (std::cin >> valor) {
             std::cin.ignore();
             return valor;
-        }
-        else
-        {
+        } else {
+            if (std::cin.eof()) {
+                std::cout << RED
+                          << "Erro: fluxo de entrada encerrado (EOF). Encerrando operacao.\n"
+                          << RESET;
+                return 0;
+            }
             std::cout << "Entrada invalida. Por favor, digite um numero inteiro.\n";
             std::cin.clear();
             std::cin.ignore(10000, '\n');
         }
     }
 }
+
 
 void Sistema::buscarPalavrasChave()
 {
@@ -280,10 +310,39 @@ void Sistema::criarPost()
     std::cout << BOLD << "Digite o texto do Tweet:" << RESET << std::endl;
     std::getline(std::cin, texto);
 
+    if (!std::getline(std::cin, texto))
+    {
+        std::cin.clear();
+        std::cout << RED << "Erro ao ler o texto do post.\n" << RESET;
+        return;
+    }
+
+    if (texto.empty())
+    {
+        std::cout << RED << "O post nao pode ser vazio.\n" << RESET;
+        return;
+    }
+
     auto novoPost = std::make_shared<Post>(idProxPost++, idUsuarioAtivo, texto);
 
+    
+    if (!novoPost)
+    {
+        std::cout << RED << "Erro interno ao criar post.\n" << RESET;
+        return;
+    }
+
     timeline.addPost(novoPost);
-    gerenciador.salvarPosts(timeline.getAllPosts());
+
+    try{
+        gerenciador.salvarPosts(timeline.getAllPosts());
+    }
+    catch (const std::exception &e)
+    {
+        std::cout << RED << "Erro ao salvar post: " << e.what() << RESET << std::endl;
+        return;
+    }
+    
 
     std::cout << GREEN << "Post criado com sucesso! (ID: " << novoPost->getId() << " ) " << RESET << std::endl;
 }
@@ -343,7 +402,7 @@ void Sistema::alterarPerfil()
         return;
     }
 
-    int opcao = 0;
+    
     std::string alteracao;
 
     while (true)
@@ -355,21 +414,70 @@ void Sistema::alterarPerfil()
 
         if (opcao == 1)
         {
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            std::string novoNome;
             std::cout << BOLD << "Novo nome: " << RESET;
-            std::cin >> alteracao;
-            usuarioAtivo->editarPerfil(alteracao, usuarioAtivo->getEmail());
+            
+            if (!std::getline(std::cin, novoNome))
+            {
+                std::cin.clear();
+                std::cout << RED << "Erro ao ler nome.\n" << RESET;
+                continue;
+            }
+
+            if (novoNome.empty())
+            {
+                std::cout << RED << "Nome nao pode ser vazio.\n" << RESET;
+                continue;
+            }
+
+
+            usuarioAtivo->editarPerfil(novoNome, usuarioAtivo->getEmail());
+
+            try{
+                 gerenciador.salvarUsuarios(usuarios);
+            }
+            catch (const std::exception &e)
+            {
+                std::cout << RED << "Erro ao salvar: " << e.what() << RESET << "\n";
+            }
             std::cout << GREEN << "Nome alterado!\n"
                       << RESET;
-            gerenciador.salvarUsuarios(usuarios);
+            
         }
         else if (opcao == 2)
-        {
+        {   
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             std::cout << BOLD << "Novo email: " << RESET;
-            std::cin >> alteracao;
-            usuarioAtivo->editarPerfil(usuarioAtivo->getNome(), alteracao);
+            std::string novoEmail;
+
+            if (!std::getline(std::cin, novoEmail))
+            {
+                std::cin.clear();
+                std::cout << RED << "Erro ao ler email.\n" << RESET;
+                continue;
+            }
+
+            if (novoEmail.empty() || novoEmail.find('@') == std::string::npos)
+            {
+                std::cout << RED << "Email invalido.\n" << RESET;
+                continue;
+            }
+
+            usuarioAtivo->editarPerfil(usuarioAtivo->getNome(), novoEmail);
+
+                        try
+            {
+                gerenciador.salvarUsuarios(usuarios);
+            }
+            catch (const std::exception &e)
+            {
+                std::cout << RED << "Erro ao salvar: " << e.what() << RESET << "\n";
+            }
+
             std::cout << GREEN << "Email alterado!\n"
                       << RESET;
-            gerenciador.salvarUsuarios(usuarios);
+            
         }
         else if (opcao == 3)
         {
@@ -445,6 +553,12 @@ void Sistema::addComentario()
 void Sistema::visualizarPost()
 {
     int idPost = lerInteiroSeguro("Digite o ID do post para abrir: ");
+
+    if (idPost < 0)
+    {
+        std::cout << RED << "ID de post invalido.\n" << RESET;
+        return;
+    }
 
     std::shared_ptr<Post> post = timeline.getPost(idPost);
 
