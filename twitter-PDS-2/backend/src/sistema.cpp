@@ -105,6 +105,7 @@ std::string Sistema::menuComandos()
               << RESET;
     std::cout << BOLD << "Digite o comando: " << RESET;
     std::cin >> comando;
+    std::cin.ignore(10000, '\n');
     return comando;
 }
 
@@ -261,15 +262,10 @@ int Sistema::lerInteiroSeguro(const std::string &mensagem) {
     while (true) {
         std::cout << mensagem;
         if (std::cin >> valor) {
-            std::cin.ignore();
+            std::cin.ignore(10000, '\n'); 
             return valor;
         } else {
-            if (std::cin.eof()) {
-                std::cout << RED
-                          << "Erro: fluxo de entrada encerrado (EOF). Encerrando operacao.\n"
-                          << RESET;
-                return 0;
-            }
+            if (std::cin.eof()) return 0;
             std::cout << "Entrada invalida. Por favor, digite um numero inteiro.\n";
             std::cin.clear();
             std::cin.ignore(10000, '\n');
@@ -304,7 +300,7 @@ void Sistema::buscarPalavrasChave()
 
 void Sistema::criarPost()
 {
-    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
     std::string texto;
     std::cout << BOLD << "Digite o texto do Tweet:" << RESET << std::endl;
 
@@ -407,7 +403,7 @@ void Sistema::alterarPerfil()
 
         if (opcao == 1)
         {
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
             std::string novoNome;
             std::cout << BOLD << "Novo nome: " << RESET;
             
@@ -440,7 +436,7 @@ void Sistema::alterarPerfil()
         }
         else if (opcao == 2)
         {   
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
             std::cout << BOLD << "Novo email: " << RESET;
             std::string novoEmail;
 
@@ -518,8 +514,7 @@ void Sistema::addComentario()
         std::cout << RED << "Post com ID " << idPost << " NAO existe." << RESET << std::endl;
         return;
     }
-    
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
         std::string texto;
         std::cout << BOLD << "Digite seu comentario: " << RESET;
         
@@ -901,12 +896,8 @@ void Sistema::verPerfil()
 
 void Sistema::esperarEnter() {
     std::cout << BOLD << "\nPressione ENTER para continuar..." << RESET;
-    
-    while (std::cin.peek() == '\n' || std::cin.peek() == '\r') {
-        std::cin.ignore();
-    }
-    
-    std::cin.get(); 
+    std::string dummy;
+    std::getline(std::cin, dummy);
 }
 
 void Sistema::limparTela()
