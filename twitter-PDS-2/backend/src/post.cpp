@@ -5,8 +5,29 @@
 #include <ctime>
 
 static const std::string palavroes[] = {
-    "caralho", "porra", "pika", "merda", "bosta", "desgraça",
-    "inferno", "buceta", "puta", "arrombado", "foda", "fodase"
+    "caralho", "porra", "pika", "pica", "merda", "bosta", "desgraça", "desgraca",
+    "inferno", "buceta", "boceta", "puta", "puto", "arrombado", "arrombada",
+    "foda", "fodase", "foda-se", "cu", "cusao", "cuzao", "cuzão", 
+    "pau", "piroca", "cacete", "krl", "fdp", "viado", "viada", "bicha",
+    "corno", "corna", "vadia", "vagabundo", "vagabunda", "imbecil", "idiota",
+    "retardado", "retardada", "babaca", "otario", "otaria", "mongol",
+    "xoxota", "grelo", "pentelho", "siririca", "punheta", "boquete",
+
+    "Caralho", "Porra", "Pika", "Pica", "Merda", "Bosta", "Desgraça", "Desgraca",
+    "Inferno", "Buceta", "Boceta", "Puta", "Puto", "Arrombado", "Arrombada",
+    "Foda", "Fodase", "Foda-se", "Cu", "Cusao", "Cuzao", "Cuzão", 
+    "Pau", "Piroca", "Cacete", "Krl", "Fdp", "Viado", "Viada", "Bicha",
+    "Corno", "Corna", "Vadia", "Vagabundo", "Vagabunda", "Imbecil", "Idiota",
+    "Retardado", "Retardada", "Babaca", "Otario", "Otaria", "Mongol",
+    "Xoxota", "Grelo", "Pentelho", "Siririca", "Punheta", "Boquete",
+
+    "CARALHO", "PORRA", "PIKA", "PICA", "MERDA", "BOSTA", "DESGRAÇA", "DESGRACA",
+    "INFERNO", "BUCETA", "BOCETA", "PUTA", "PUTO", "ARROMBADO", "ARROMBADA",
+    "FODA", "FODASE", "FODA-SE", "CU", "CUSAO", "CUZAO", "CUZÃO", 
+    "PAU", "PIROCA", "CACETE", "KRL", "FDP", "VIADO", "VIADA", "BICHA",
+    "CORNO", "CORNA", "VADIA", "VAGABUNDO", "VAGABUNDA", "IMBECIL", "IDIOTA",
+    "RETARDADO", "RETARDADA", "BABACA", "OTARIO", "OTARIA", "MONGOL",
+    "XOXOTA", "GRELO", "PENTELHO", "SIRIRICA", "PUNHETA", "BOQUETE"
 };
 
 static const int MAX_CHAR_POST = 280;
