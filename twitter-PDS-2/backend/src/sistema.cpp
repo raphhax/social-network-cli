@@ -247,8 +247,7 @@ void Sistema::executar()
         else
         {
             std::cout << RED << "Comando invalido." << RESET << std::endl;
-            std::cin.clear();
-            std::cin.ignore(10000, '\n');
+
         }
         if (ativo)
         {
@@ -902,9 +901,12 @@ void Sistema::verPerfil()
 
 void Sistema::esperarEnter() {
     std::cout << BOLD << "\nPressione ENTER para continuar..." << RESET;
-
-    std::string dummy;
-    std::getline(std::cin, dummy); 
+    
+    while (std::cin.peek() == '\n' || std::cin.peek() == '\r') {
+        std::cin.ignore();
+    }
+    
+    std::cin.get(); 
 }
 
 void Sistema::limparTela()

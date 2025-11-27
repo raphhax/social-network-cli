@@ -102,5 +102,13 @@
         "dataHora": "2025-11-26 20:48:57",
         "id": 8,
         "idAutor": 14
+    },
+    {
+        "comentarios": [],
+        "conteudo": "teste",
+        "curtidas": [],
+        "dataHora": "2025-11-26 21:45:10",
+        "id": 9,
+        "idAutor": 14
     }
 ]
