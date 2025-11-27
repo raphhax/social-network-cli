@@ -407,7 +407,7 @@ void Sistema::alterarPerfil()
 
         if (opcao == 1)
         {
-
+       
             std::string novoNome;
             std::cout << BOLD << "Novo nome: " << RESET;
             
@@ -440,7 +440,7 @@ void Sistema::alterarPerfil()
         }
         else if (opcao == 2)
         {   
-            
+    
             std::cout << BOLD << "Novo email: " << RESET;
             std::string novoEmail;
 
@@ -459,7 +459,7 @@ void Sistema::alterarPerfil()
 
             usuarioAtivo->editarPerfil(usuarioAtivo->getNome(), novoEmail);
 
-                        try
+            try
             {
                 gerenciador.salvarUsuarios(usuarios);
             }
