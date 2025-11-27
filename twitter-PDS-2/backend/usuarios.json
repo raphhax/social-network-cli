@@ -140,5 +140,13 @@
         "seguidores": [],
         "seguindo": [],
         "type": "Comum"
+    },
+    {
+        "email": "mp10@ufmg",
+        "id": 17,
+        "nome": "mp10",
+        "seguidores": [],
+        "seguindo": [],
+        "type": "Admin"
     }
 ]
