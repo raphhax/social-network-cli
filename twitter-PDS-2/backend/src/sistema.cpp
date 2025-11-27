@@ -835,6 +835,9 @@ void Sistema::seguirUsuario()
     {
         std::cout << RED << "Erro ao atualizar dados de usuarios: " << e.what() << RESET << "\n";
     }
+
+    std::cin.ignore(10000, '\n');
+    
 }
 
 
@@ -929,7 +932,7 @@ void Sistema::deletarPost()
     int idPost = lerInteiroSeguro("Digite o ID do post que deseja deletar: ");
 
 
-    
+
     std::shared_ptr<Post> post = timeline.getPost(idPost);
 
     if (post == nullptr)
