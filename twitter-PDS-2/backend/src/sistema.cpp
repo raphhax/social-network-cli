@@ -921,27 +921,20 @@ std::string Sistema::getNomePeloId(int idUsuario)
     return "Desconhecido";
 }
 
+
 void Sistema::deletarPost()
 {
     std::cout << "\n--- DELETAR POST ---\n";
+    
     int idPost = lerInteiroSeguro("Digite o ID do post que deseja deletar: ");
 
-    if (!(std::cin >> idPost))
-    {
-        std::cout << RED << "Entrada invalida.\n"
-                  << RESET;
-        std::cin.clear();
-        std::cin.ignore(10000, '\n');
-        return;
-    }
-    std::cin.ignore();
 
+    
     std::shared_ptr<Post> post = timeline.getPost(idPost);
 
     if (post == nullptr)
     {
-        std::cout << RED << "Post nao encontrado.\n"
-                  << RESET;
+        std::cout << RED << "Post nao encontrado.\n" << RESET;
         return;
     }
 
@@ -955,8 +948,7 @@ void Sistema::deletarPost()
         }
     }
 
-    if (!eu)
-        return;
+    if (!eu) return;
 
     bool ehDono = (post->getAutorId() == idUsuarioAtivo);
 
@@ -967,21 +959,17 @@ void Sistema::deletarPost()
     {
         if (timeline.removePost(idPost))
         {
-            std::cout << GREEN << "Post deletado com sucesso!\n"
-                      << RESET;
-
+            std::cout << GREEN << "Post deletado com sucesso!\n" << RESET;
             gerenciador.salvarPosts(timeline.getAllPosts());
         }
         else
         {
-            std::cout << RED << "Erro interno ao remover post.\n"
-                      << RESET;
+            std::cout << RED << "Erro interno ao remover post.\n" << RESET;
         }
     }
     else
     {
-        std::cout << RED << "ERRO: Voce nao tem permissao para deletar este post.\n"
-                  << RESET;
+        std::cout << RED << "ERRO: Voce nao tem permissao para deletar este post.\n" << RESET;
     }
 }
 
