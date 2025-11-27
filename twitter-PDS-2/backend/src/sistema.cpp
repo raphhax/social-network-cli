@@ -305,7 +305,6 @@ void Sistema::buscarPalavrasChave()
 
 void Sistema::criarPost()
 {
-    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     std::string texto;
     std::cout << BOLD << "Digite o texto do Tweet:" << RESET << std::endl;
 
@@ -408,7 +407,7 @@ void Sistema::alterarPerfil()
 
         if (opcao == 1)
         {
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
             std::string novoNome;
             std::cout << BOLD << "Novo nome: " << RESET;
             
@@ -441,7 +440,7 @@ void Sistema::alterarPerfil()
         }
         else if (opcao == 2)
         {   
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            
             std::cout << BOLD << "Novo email: " << RESET;
             std::string novoEmail;
 
@@ -518,9 +517,7 @@ void Sistema::addComentario()
     if (post == nullptr){
         std::cout << RED << "Post com ID " << idPost << " NAO existe." << RESET << std::endl;
         return;
-    }
-    
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    }    
         std::string texto;
         std::cout << BOLD << "Digite seu comentario: " << RESET;
         
