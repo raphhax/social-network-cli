@@ -835,9 +835,9 @@ void Sistema::seguirUsuario()
     {
         std::cout << RED << "Erro ao atualizar dados de usuarios: " << e.what() << RESET << "\n";
     }
-
-    std::cin.ignore(10000, '\n');
     
+    std::cin.ignore(10000, '\n');
+
 }
 
 
