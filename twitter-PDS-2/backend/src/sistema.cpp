@@ -902,9 +902,10 @@ void Sistema::verPerfil()
 
 void Sistema::esperarEnter()
 {
-    std::cout << BOLD << "\nPressione ENTER para continuar..." << RESET;
-    std::cin.ignore(10000, '\n');
-    std::cin.get();
+    std::cout << BOLD << "\nPressione ENTER para continuar..." << RESET; 
+    std::cin.ignore(10000, '\n'); 
+    std::string dummy;
+    std::getline(std::cin, dummy);
 }
 
 void Sistema::limparTela()
