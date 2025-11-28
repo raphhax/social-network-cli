@@ -1,152 +1,22 @@
 [
     {
-        "email": "testePDS@UFMG",
-        "id": 1,
-        "nome": "testePDS",
-        "seguidores": [],
-        "seguindo": [],
-        "type": "Comum"
-    },
-    {
-        "email": "testandoPacheco",
-        "id": 2,
-        "nome": "testePacheco",
-        "seguidores": [],
-        "seguindo": [],
-        "type": "Comum"
-    },
-    {
-        "email": "gabrielbahia@ufmg",
-        "id": 3,
-        "nome": "gabriel",
-        "seguidores": [],
-        "seguindo": [],
-        "type": "Comum"
-    },
-    {
-        "email": "raphael@gmail.com",
-        "id": 4,
-        "nome": "raphhax",
-        "seguidores": [
-            6
-        ],
-        "seguindo": [],
-        "type": "Comum"
-    },
-    {
-        "email": "gabrielBaea@email.com",
-        "id": 5,
-        "nome": "gaybriel",
-        "seguidores": [
-            6,
-            14
-        ],
-        "seguindo": [],
-        "type": "Seguranca"
-    },
-    {
-        "email": "mat.a.novaes@gmail.com",
-        "id": 6,
-        "nome": "mateus",
-        "seguidores": [
-            12
-        ],
-        "seguindo": [
-            5,
-            4
-        ],
-        "type": "Comum"
-    },
-    {
-        "email": "testando@gmail.com",
-        "id": 7,
-        "nome": "usuario_teste",
-        "seguidores": [],
-        "seguindo": [],
-        "type": "Comum"
-    },
-    {
-        "email": "teste@gmail.com",
-        "id": 8,
-        "nome": "teste",
-        "seguidores": [],
-        "seguindo": [],
-        "type": "Comum"
-    },
-    {
-        "email": "issoehumteste@gmail.com",
-        "id": 9,
-        "nome": "testatndo",
-        "seguidores": [],
-        "seguindo": [],
-        "type": "Comum"
-    },
-    {
-        "email": "d",
-        "id": 10,
-        "nome": "mateus.arantes",
-        "seguidores": [],
-        "seguindo": [],
-        "type": "Comum"
-    },
-    {
-        "email": "maria@gmail.com",
-        "id": 11,
-        "nome": "maria",
-        "seguidores": [],
-        "seguindo": [],
-        "type": "Comum"
-    },
-    {
-        "email": "luiza@gmail.com",
-        "id": 12,
-        "nome": "luiza",
+        "email": "p@gmail.com",
+        "id": 28,
+        "nome": "pedro",
         "seguidores": [],
         "seguindo": [
-            6
+            29
         ],
         "type": "Comum"
     },
     {
-        "email": "leonardo@gmail.com",
-        "id": 13,
-        "nome": "leonardo",
-        "seguidores": [],
-        "seguindo": [],
-        "type": "Comum"
-    },
-    {
-        "email": "gabrielbahia@ufmg",
-        "id": 14,
-        "nome": "gabrielbahia",
-        "seguidores": [],
-        "seguindo": [
-            5
+        "email": "a@gmail.com",
+        "id": 29,
+        "nome": "ana",
+        "seguidores": [
+            28
         ],
-        "type": "Comum"
-    },
-    {
-        "email": "segurancagabriel@UFMG",
-        "id": 15,
-        "nome": "segurancagabriel",
-        "seguidores": [],
-        "seguindo": [],
-        "type": "Seguranca"
-    },
-    {
-        "email": "w",
-        "id": 16,
-        "nome": "mateus.arantesn",
-        "seguidores": [],
         "seguindo": [],
         "type": "Comum"
-    },
-    {
-        "email": "mp10@ufmg",
-        "id": 17,
-        "nome": "mp10",
-        "seguidores": [],
-        "seguindo": [],
-        "type": "Admin"
     }
 ]

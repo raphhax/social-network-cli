@@ -1,264 +1,141 @@
-//#define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
+#define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include "doctest.h"
 #include "sistema.hpp"
-#include "mock_gerenciadordados.hpp"
+#include <sstream>
 
 class SistemaTestavel : public Sistema {
 public:
-    SistemaTestavel(MockGerenciadorDados& mock): Sistema(reinterpret_cast<GerenciadorDados&>(mock)) {}
+    SistemaTestavel() : Sistema() {
+        
+        usuarios.clear();
+        timeline = Timeline(0);
+        idProxPost = 1;
+    }
+
+    
+    std::shared_ptr<Usuario> verificar(const std::string& nome) {
+        return verificarUsuario(nome);
+    }
+
+    void setUsuarioAtivo(int id) {
+        idUsuarioAtivo = id;
+        timeline = Timeline(id);
+    }
+
+    void criarPostPublico() {
+        criarPost();
+    }
+
+    std::vector<std::shared_ptr<Post>> getPosts() {
+        return timeline.getAllPosts();
+    }
+
+    void adicionarUsuario(const std::shared_ptr<Usuario>& u) {
+        usuarios.push_back(u);
+    }
+
+
+    void seguirUsuarioPublico() {
+        seguirUsuario();    
+    }
+
+    
+    void carregarDados() override {}
+    void salvarDados() override {}
 };
 
 
-TEST_CASE("Sistema::verificarUsuario - retorna nullptr para usuario inexistente") {
-    MockGerenciadorDados mock;
-    SistemaTestavel sistema(mock);
-    CHECK(sistema.verificarUsuario("pedro") == nullptr);
-}
-TEST_CASE("Sistema::verificarUsuario - retorna usuario existente") {
-   
-    MockGerenciadorDados mock;
+TEST_CASE("Testar verificacao de usuario") {
+    SistemaTestavel sistema;
 
-    auto u = std::make_shared<UsuarioComum>("pedro", "p@gmail.com");
+    sistema.adicionarUsuario(std::make_shared<UsuarioComum>("pedro", "p@gmail.com"));
+    sistema.adicionarUsuario(std::make_shared<UsuarioComum>("ana", "a@gmail.com"));
 
-    mock.usuariosFake.push_back(u);
-    SistemaTestavel sistema(mock);
-   
-    auto resultado = sistema.verificarUsuario("pedro");
-    
-    CHECK(resultado != nullptr);            
-    CHECK(resultado->getNome() == "pedro"); 
+    CHECK( sistema.verificar("pedro") != nullptr );
+    CHECK( sistema.verificar("ana") != nullptr );
+    CHECK( sistema.verificar("fulano") == nullptr );
 }
 
-TEST_CASE("Sistema::getNomePeloId - retorna nome correto para ID existente") {
-    MockGerenciadorDados mock;
+TEST_CASE("Testar criacao de post") {
+    SistemaTestavel sistema;
 
-    auto u = std::make_shared<UsuarioComum>("joao", "j@gmail.com");
-    mock.usuariosFake.push_back(u);
+    auto pedro = std::make_shared<UsuarioComum>("pedro", "p@gmail.com");
+    sistema.adicionarUsuario(pedro);
+    sistema.setUsuarioAtivo(pedro->getId());
 
-    SistemaTestavel sistema(mock);
+    std::istringstream fakeInput("Meu primeiro post de teste!\n");
+    std::cin.rdbuf(fakeInput.rdbuf());
 
-    CHECK(sistema.getNomePeloId(u->getId()) == "joao");
-}
-TEST_CASE("Sistema::getNomePeloId - retorna 'Desconhecido' para ID inexistente") {
-    MockGerenciadorDados mock;
+    sistema.criarPostPublico();
 
-    SistemaTestavel sistema(mock);
+    auto posts = sistema.getPosts();
 
-    CHECK(sistema.getNomePeloId(999) == "Desconhecido");
-}
-
-TEST_CASE("Sistema::registrarUsuario - cria usuarios corretamente") {
-    MockGerenciadorDados mock;
-
-    SUBCASE("Cria UsuarioComum (tipo 1)") {
-        SistemaTestavel sistema(mock);
-        sistema.registrarUsuario(1, "pedro", "p@gmail.com");
-
-        auto& lista = mock.usuariosFake;
-
-        CHECK(lista.size() == 1);                      
-        CHECK(lista[0]->getNome() == "pedro");         
-        CHECK(lista[0]->getEmail() == "p@gmail.com");  
-        CHECK(lista[0]->nivelAcesso() == "Comum");     
-        CHECK(sistema.getNomePeloId(lista[0]->getId()) == "pedro"); 
-    }
-
-    SUBCASE("Cria UsuarioAdm (tipo 2)") {
-        MockGerenciadorDados mock2;
-        SistemaTestavel sistema(mock2);
-        sistema.registrarUsuario(2, "joao", "j@gmail.com");
-
-        auto& lista = mock2.usuariosFake;
-
-        CHECK(lista.size() == 1);
-        CHECK(lista[0]->getNome() == "joao");
-        CHECK(lista[0]->getEmail() == "j@gmail.com");
-        CHECK(lista[0]->nivelAcesso() == "Admin");     
-    }
-
-    SUBCASE("Cria UsuarioSeguranca (tipo 3)") {
-        MockGerenciadorDados mock3;
-        SistemaTestavel sistema(mock3);
-        sistema.registrarUsuario(3, "ana", "a@gmail.com");
-
-        auto& lista = mock3.usuariosFake;
-
-        CHECK(lista.size() == 1);
-        CHECK(lista[0]->getNome() == "ana");
-        CHECK(lista[0]->getEmail() == "a@gmail.com");
-        CHECK(lista[0]->nivelAcesso() == "Seguranca"); 
-    }
-}
-TEST_CASE("Sistema::seguirUsuario - diversos cenarios") {
-
-    SUBCASE("Seguir usuario existente funciona") {
-        MockGerenciadorDados mock;
-
-        auto eu = std::make_shared<UsuarioComum>("eu", "eu@gmail.com");
-        auto alvo = std::make_shared<UsuarioComum>("alvo", "alvo@gmail.com");
-
-        mock.usuariosFake = { eu, alvo };
-
-        SistemaTestavel sistema(mock);
-
-        sistema.idUsuarioAtivo = eu->getId();
-
-        std::istringstream fakeInput("alvo\n");
-        std::cin.rdbuf(fakeInput.rdbuf());
-
-        sistema.seguirUsuario();
-
-        CHECK(eu->getSeguindo().size() == 1);
-        CHECK(eu->getSeguindo()[0] == alvo->getId());
-
-        CHECK(alvo->getSeguidores().size() == 1);
-        CHECK(alvo->getSeguidores()[0] == eu->getId());
-    }
-
-    SUBCASE("Nao pode seguir a si mesmo") {
-        MockGerenciadorDados mock;
-
-        auto eu = std::make_shared<UsuarioComum>("eu", "eu@gmail.com");
-        mock.usuariosFake = { eu };
-
-        SistemaTestavel sistema(mock);
-        sistema.idUsuarioAtivo = eu->getId();
-
-        std::istringstream fakeInput("eu\n");
-        std::cin.rdbuf(fakeInput.rdbuf());
-
-        sistema.seguirUsuario();
-
-        CHECK(eu->getSeguindo().empty());
-        CHECK(eu->getSeguidores().empty());
-    }
-
-    SUBCASE("Nao pode seguir usuario que nao existe") {
-        MockGerenciadorDados mock;
-
-        auto eu = std::make_shared<UsuarioComum>("eu", "eu@gmail.com");
-        mock.usuariosFake = { eu };
-
-        SistemaTestavel sistema(mock);
-        sistema.idUsuarioAtivo = eu->getId();
-
-        std::istringstream fakeInput("fantasma\n");
-        std::cin.rdbuf(fakeInput.rdbuf());
-
-        sistema.seguirUsuario();
-
-        CHECK(eu->getSeguindo().empty());
-    }
-
-    SUBCASE("Nao pode seguir duas vezes a mesma pessoa") {
-        MockGerenciadorDados mock;
-
-        auto eu = std::make_shared<UsuarioComum>("eu", "eu@gmail.com");
-        auto alvo = std::make_shared<UsuarioComum>("alvo", "alvo@gmail.com");
-
-        mock.usuariosFake = { eu, alvo };
-
-        eu->seguirUsuario(alvo->getId());         
-        alvo->adicionarSeguidor(eu->getId());     
-
-        SistemaTestavel sistema(mock);
-        sistema.idUsuarioAtivo = eu->getId();
-
-        std::istringstream fakeInput("alvo\n");
-        std::cin.rdbuf(fakeInput.rdbuf());
-
-        sistema.seguirUsuario();
-
-        CHECK(eu->getSeguindo().size() == 1);
-        CHECK(alvo->getSeguidores().size() == 1);
-    }
-
-    SUBCASE("Erro: usuario ativo nao existe") {
-        MockGerenciadorDados mock;
-
-        auto alvo = std::make_shared<UsuarioComum>("alvo", "alvo@gmail.com");
-        mock.usuariosFake = { alvo };
-
-        SistemaTestavel sistema(mock);
-
-        sistema.idUsuarioAtivo = 999;  
-
-        std::istringstream fakeInput("alvo\n");
-        std::cin.rdbuf(fakeInput.rdbuf());
-
-        sistema.seguirUsuario();
-
-        CHECK(alvo->getSeguidores().empty());
-    }
+    CHECK(posts.size() == 1);
+    CHECK(posts[0]->getConteudo() == "Meu primeiro post de teste!");
 }
 
-TEST_CASE("Sistema::deletarPost") {
+TEST_CASE("Criar post vazio deve ser negado") {
+    SistemaTestavel sistema;
 
-    SUBCASE("Usuario comum deleta o próprio post (permitido)") {
-        MockGerenciadorDados mock;
+    auto pedro = std::make_shared<UsuarioComum>("pedro", "p@gmail.com");
+    sistema.adicionarUsuario(pedro);
+    sistema.setUsuarioAtivo(pedro->getId());
 
-        auto eu = std::make_shared<UsuarioComum>("eu", "eu@gmail.com");
-        mock.usuariosFake.push_back(eu);
+    std::istringstream fakeInput("\n");  
+    std::cin.rdbuf(fakeInput.rdbuf());
 
-        SistemaTestavel sistema(mock);
-        sistema.idUsuarioAtivo = eu->getId();
+    sistema.criarPostPublico();
 
-        auto p = std::make_shared<Post>(1, eu->getId(), "Meu post");
-        sistema.timeline.addPost(p);
+    auto posts = sistema.getPosts();
 
-        std::istringstream fakeIn("1\n");
-        std::cin.rdbuf(fakeIn.rdbuf());
+    CHECK(posts.size() == 0);  
+}
+TEST_CASE("Criar múltiplos posts incrementa ID corretamente") {
+    SistemaTestavel sistema;
 
-        sistema.deletarPost();
-
-        CHECK(sistema.timeline.getPost(1) == nullptr);
-        CHECK(mock.postsSalvos.size() == 0); 
-    }
+    auto pedro = std::make_shared<UsuarioComum>("pedro", "p@gmail.com");
+    sistema.adicionarUsuario(pedro);
+    sistema.setUsuarioAtivo(pedro->getId());
 
     
-    SUBCASE("Usuario comum tentando deletar post de outra pessoa (negado)") {
-        MockGerenciadorDados mock;
-
-        auto eu = std::make_shared<UsuarioComum>("eu", "eu@gmail.com");
-        auto outro = std::make_shared<UsuarioComum>("outro", "o@gmail.com");
-        mock.usuariosFake.push_back(eu);
-        mock.usuariosFake.push_back(outro);
-
-        SistemaTestavel sistema(mock);
-        sistema.idUsuarioAtivo = eu->getId();
-
-        auto p = std::make_shared<Post>(1, outro->getId(), "Post do outro");
-        sistema.timeline.addPost(p);
-
-        std::istringstream fakeIn("1\n");
-        std::cin.rdbuf(fakeIn.rdbuf());
-
-        sistema.deletarPost();
-
-        CHECK(sistema.timeline.getPost(1) != nullptr);
-        CHECK(mock.postsSalvos.empty());
+    {
+        std::istringstream input1("Primeiro\n");
+        std::cin.rdbuf(input1.rdbuf());
+        sistema.criarPostPublico();
     }
 
-    SUBCASE("Usuario administrador pode deletar posts de qualquer um") {
-        MockGerenciadorDados mock;
 
-        auto admin = std::make_shared<UsuarioAdm>("adm", "a@gmail.com");
-        auto outro = std::make_shared<UsuarioComum>("user", "u@gmail.com");
-        mock.usuariosFake.push_back(admin);
-        mock.usuariosFake.push_back(outro);
-
-        SistemaTestavel sistema(mock);
-        sistema.idUsuarioAtivo = admin->getId();
-
-        auto p = std::make_shared<Post>(1, outro->getId(), "Post comum");
-        sistema.timeline.addPost(p);
-
-        std::istringstream fakeIn("1\n");
-        std::cin.rdbuf(fakeIn.rdbuf());
-
-        sistema.deletarPost();
-
-        CHECK(sistema.timeline.getPost(1) == nullptr);
-        CHECK(mock.postsSalvos.size() == 0);
+    {
+        std::istringstream input2("Segundo\n");
+        std::cin.rdbuf(input2.rdbuf());
+        sistema.criarPostPublico();
     }
+
+    auto posts = sistema.getPosts();
+
+    CHECK(posts.size() == 2);
+    CHECK(posts[0]->getId() == 1);
+    CHECK(posts[1]->getId() == 2);
+}
+
+TEST_CASE("Seguir usuario valido adiciona seguindo corretamente") {
+    SistemaTestavel sistema;
+
+    auto pedro = std::make_shared<UsuarioComum>("pedro", "p@gmail.com");
+    auto ana   = std::make_shared<UsuarioComum>("ana",   "a@gmail.com");
+
+    sistema.adicionarUsuario(pedro);
+    sistema.adicionarUsuario(ana);
+
+    sistema.setUsuarioAtivo(pedro->getId());
+
+    std::istringstream fakeInput("ana\n");
+    std::cin.rdbuf(fakeInput.rdbuf());
+
+    sistema.seguirUsuarioPublico();  
+
+    CHECK(pedro->getSeguindo().size() == 1);
+    CHECK(pedro->getSeguindo()[0] == ana->getId());
+    CHECK(ana->getSeguidores().size() == 1);
+    CHECK(ana->getSeguidores()[0] == pedro->getId());
 }

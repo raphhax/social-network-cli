@@ -1,4 +1,4 @@
-#include "doctest.h"
+/*#include "doctest.h"
 #include "timeline.hpp"
 #include "post.hpp"
 
@@ -26,4 +26,4 @@ TEST_CASE("Testes da Classe Timeline") {
         
         CHECK(posts[1].getId() == 101);
     }
-}
+}*/

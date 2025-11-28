@@ -13,7 +13,7 @@
 #include "usuarioSeguranca.hpp"
 
 class Sistema {
-private:
+protected:
     std::vector<std::shared_ptr<Usuario>> usuarios;
     GerenciadorDados gerenciador;
 
@@ -54,8 +54,8 @@ public:
     
     void executar();
 
-    void carregarDados();
-    void salvarDados();
+    virtual void carregarDados();
+    virtual void salvarDados();
 };
 
 #endif
