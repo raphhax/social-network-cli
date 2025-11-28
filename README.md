@@ -60,7 +60,7 @@ Opções de comandos para os usuários:
 ## Ferramentas:
 Utilizamos as seguintes linguagem e ferramentas no desenvolvimeto do projeto:
 
-* Linguagem: C++
+* Linguagem: C++ 17
 * Compilação: Make
 * Persistência de Dados: JSON (biblioteca nlohmann/json)
 * Documentação: Doxygen
