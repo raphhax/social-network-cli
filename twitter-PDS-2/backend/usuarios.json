@@ -1,21 +1,9 @@
 [
     {
-        "email": "p@gmail.com",
-        "id": 28,
+        "email": "novoemail@gmail.com",
+        "id": 170,
         "nome": "pedro",
         "seguidores": [],
-        "seguindo": [
-            29
-        ],
-        "type": "Comum"
-    },
-    {
-        "email": "a@gmail.com",
-        "id": 29,
-        "nome": "ana",
-        "seguidores": [
-            28
-        ],
         "seguindo": [],
         "type": "Comum"
     }
