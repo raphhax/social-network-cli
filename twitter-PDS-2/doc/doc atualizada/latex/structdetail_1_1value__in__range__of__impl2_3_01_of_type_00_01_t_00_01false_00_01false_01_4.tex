@@ -1,0 +1,36 @@
+\doxysection{Referência à estrutura Template detail\+::value\+\_\+in\+\_\+range\+\_\+of\+\_\+impl2\texorpdfstring{$<$}{<} Of\+Type, T, false, false \texorpdfstring{$>$}{>}}
+\hypertarget{structdetail_1_1value__in__range__of__impl2_3_01_of_type_00_01_t_00_01false_00_01false_01_4}{}\label{structdetail_1_1value__in__range__of__impl2_3_01_of_type_00_01_t_00_01false_00_01false_01_4}\index{detail::value\_in\_range\_of\_impl2$<$ OfType, T, false, false $>$@{detail::value\_in\_range\_of\_impl2$<$ OfType, T, false, false $>$}}
+
+
+{\ttfamily \#include $<$type\+\_\+traits.\+hpp$>$}
+
+\doxysubsubsection*{Membros públicos estáticos}
+\begin{DoxyCompactItemize}
+\item 
+static constexpr bool \mbox{\hyperlink{structdetail_1_1value__in__range__of__impl2_3_01_of_type_00_01_t_00_01false_00_01false_01_4_a9091eedb73917741fc2a9282194a3786}{test}} (T val)
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{structdetail_1_1value__in__range__of__impl2_3_01_of_type_00_01_t_00_01false_00_01false_01_4_doc-func-members}
+\doxysubsection{Documentação das funções}
+\Hypertarget{structdetail_1_1value__in__range__of__impl2_3_01_of_type_00_01_t_00_01false_00_01false_01_4_a9091eedb73917741fc2a9282194a3786}\index{detail::value\_in\_range\_of\_impl2$<$ OfType, T, false, false $>$@{detail::value\_in\_range\_of\_impl2$<$ OfType, T, false, false $>$}!test@{test}}
+\index{test@{test}!detail::value\_in\_range\_of\_impl2$<$ OfType, T, false, false $>$@{detail::value\_in\_range\_of\_impl2$<$ OfType, T, false, false $>$}}
+\doxysubsubsection{\texorpdfstring{test()}{test()}}
+{\footnotesize\ttfamily \label{structdetail_1_1value__in__range__of__impl2_3_01_of_type_00_01_t_00_01false_00_01false_01_4_a9091eedb73917741fc2a9282194a3786} 
+template$<$typename Of\+Type, typename T$>$ \\
+constexpr bool \mbox{\hyperlink{structdetail_1_1value__in__range__of__impl2}{detail\+::value\+\_\+in\+\_\+range\+\_\+of\+\_\+impl2}}$<$ Of\+Type, T, false, false $>$\+::test (\begin{DoxyParamCaption}\item[{T}]{val}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}, {\ttfamily [constexpr]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00717\ \ \ \ \ \{}
+\DoxyCodeLine{00718\ \ \ \ \ \ \ \ \ \textcolor{keyword}{using\ }\mbox{\hyperlink{structdetail_1_1value__in__range__of__impl2}{CommonType}}\ =\ \textcolor{keyword}{typename}\ \mbox{\hyperlink{structdetail_1_1value__in__range__of__impl2}{std::common\_type<OfType,\ T>::type}};}
+\DoxyCodeLine{00719\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{static\_cast<}\mbox{\hyperlink{structdetail_1_1value__in__range__of__impl2}{CommonType}}\textcolor{keyword}{>}(\mbox{\hyperlink{structdetail_1_1value__in__range__of__impl2}{val}})\ <=\ \textcolor{keyword}{static\_cast<}\mbox{\hyperlink{structdetail_1_1value__in__range__of__impl2}{CommonType}}\textcolor{keyword}{>}((\mbox{\hyperlink{structdetail_1_1value__in__range__of__impl2}{std::numeric\_limits<OfType>::max}})());}
+\DoxyCodeLine{00720\ \ \ \ \ \}}
+
+\end{DoxyCode}
+
+
+A documentação para esta estrutura foi gerada a partir do seguinte ficheiro\+:\begin{DoxyCompactItemize}
+\item 
+include/nlohmann/detail/meta/\mbox{\hyperlink{type__traits_8hpp}{type\+\_\+traits.\+hpp}}\end{DoxyCompactItemize}

@@ -1,0 +1,35 @@
+\doxysection{Referência à estrutura detail\+::to\+\_\+json\+\_\+fn}
+\hypertarget{structdetail_1_1to__json__fn}{}\label{structdetail_1_1to__json__fn}\index{detail::to\_json\_fn@{detail::to\_json\_fn}}
+
+
+{\ttfamily \#include $<$to\+\_\+json.\+hpp$>$}
+
+\doxysubsubsection*{Membros públicos}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename Basic\+Json\+Type, typename T$>$ }\\auto \mbox{\hyperlink{structdetail_1_1to__json__fn_a1b7ab97a1aa13ec9123e2a4213ce2e31}{operator()}} (Basic\+Json\+Type \&j, T \&\&val) const noexcept(noexcept(\mbox{\hyperlink{namespacedetail_acfdf2e4c8f09d5acaa2841358db51f82}{to\+\_\+json}}(j, std\+::forward$<$ T $>$(val)))) -\/$>$ decltype(\mbox{\hyperlink{namespacedetail_acfdf2e4c8f09d5acaa2841358db51f82}{to\+\_\+json}}(j, std\+::forward$<$ T $>$(val)), void())
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{structdetail_1_1to__json__fn_doc-func-members}
+\doxysubsection{Documentação das funções}
+\Hypertarget{structdetail_1_1to__json__fn_a1b7ab97a1aa13ec9123e2a4213ce2e31}\index{detail::to\_json\_fn@{detail::to\_json\_fn}!operator()@{operator()}}
+\index{operator()@{operator()}!detail::to\_json\_fn@{detail::to\_json\_fn}}
+\doxysubsubsection{\texorpdfstring{operator()()}{operator()()}}
+{\footnotesize\ttfamily \label{structdetail_1_1to__json__fn_a1b7ab97a1aa13ec9123e2a4213ce2e31} 
+template$<$typename Basic\+Json\+Type, typename T$>$ \\
+auto detail\+::to\+\_\+json\+\_\+fn\+::operator() (\begin{DoxyParamCaption}\item[{Basic\+Json\+Type \&}]{j}{, }\item[{T \&\&}]{val}{}\end{DoxyParamCaption}) const -\/$>$ decltype(\mbox{\hyperlink{namespacedetail_acfdf2e4c8f09d5acaa2841358db51f82}{to\+\_\+json}}(j, std\+::forward$<$T$>$(val)), void())     \hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00467\ \ \ \ \ \{}
+\DoxyCodeLine{00468\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{namespacedetail_acfdf2e4c8f09d5acaa2841358db51f82}{to\_json}}(j,\ std::forward<T>(val));}
+\DoxyCodeLine{00469\ \ \ \ \ \}}
+
+\end{DoxyCode}
+
+
+A documentação para esta estrutura foi gerada a partir do seguinte ficheiro\+:\begin{DoxyCompactItemize}
+\item 
+include/nlohmann/detail/conversions/\mbox{\hyperlink{to__json_8hpp}{to\+\_\+json.\+hpp}}\end{DoxyCompactItemize}

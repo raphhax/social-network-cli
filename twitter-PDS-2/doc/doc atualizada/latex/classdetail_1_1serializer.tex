@@ -1,0 +1,1024 @@
+\doxysection{Referência à classe Template detail\+::serializer\texorpdfstring{$<$}{<} Basic\+Json\+Type \texorpdfstring{$>$}{>}}
+\hypertarget{classdetail_1_1serializer}{}\label{classdetail_1_1serializer}\index{detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}}
+
+
+{\ttfamily \#include $<$serializer.\+hpp$>$}
+
+\doxysubsubsection*{Membros públicos}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classdetail_1_1serializer_a3d025f3aa1e8661554858b8aaab08c3b}{serializer}} (\mbox{\hyperlink{namespacedetail_a558c0470e929e42aad8be2527da6c033}{output\+\_\+adapter\+\_\+t}}$<$ char $>$ s, const char ichar, \mbox{\hyperlink{namespacedetail_abe7cfa1fd8fa706ff4392bff9d1a8298}{error\+\_\+handler\+\_\+t}} error\+\_\+handler\+\_\+=\mbox{\hyperlink{namespacedetail_abe7cfa1fd8fa706ff4392bff9d1a8298a2133fd717402a7966ee88d06f9e0b792}{error\+\_\+handler\+\_\+t\+::strict}})
+\item 
+\mbox{\hyperlink{classdetail_1_1serializer_aee27a802605bff8959928c98c2d81e8f}{serializer}} (const \mbox{\hyperlink{classdetail_1_1serializer}{serializer}} \&)=delete
+\item 
+\mbox{\hyperlink{classdetail_1_1serializer}{serializer}} \& \mbox{\hyperlink{classdetail_1_1serializer_a603e3f19725d9703fe22e74a59be4a33}{operator=}} (const \mbox{\hyperlink{classdetail_1_1serializer}{serializer}} \&)=delete
+\item 
+\mbox{\hyperlink{classdetail_1_1serializer_af84deb8c14f27012063e02ce6b7a9c86}{serializer}} (\mbox{\hyperlink{classdetail_1_1serializer}{serializer}} \&\&)=delete
+\item 
+\mbox{\hyperlink{classdetail_1_1serializer}{serializer}} \& \mbox{\hyperlink{classdetail_1_1serializer_a9783d5ef7ff7234162e0253bbac50353}{operator=}} (\mbox{\hyperlink{classdetail_1_1serializer}{serializer}} \&\&)=delete
+\item 
+\mbox{\hyperlink{classdetail_1_1serializer_a6da545edc260d2582353b5cd58964a20}{\texorpdfstring{$\sim$}{\string~}serializer}} ()=default
+\item 
+void \mbox{\hyperlink{classdetail_1_1serializer_ae73c1bac64bcc810923b9f1261af8b09}{dump}} (const Basic\+Json\+Type \&val, const bool pretty\+\_\+print, const bool \mbox{\hyperlink{classdetail_1_1serializer_a414071fcc39c97fa8e64455a222d8d08}{ensure\+\_\+ascii}}, const unsigned int indent\+\_\+step, const unsigned int current\+\_\+indent=0)
+\begin{DoxyCompactList}\small\item\em internal implementation of the serialization function \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classdetail_1_1serializer_a491abc2de2affbc9c3490bde110b7f07}{for}} (\mbox{\hyperlink{namespacestd_a2a88bc267d8fe2228f9ef18e79d79268}{std\+::size\+\_\+t}} i=0;i$<$ s.\+size();++i)
+\item 
+\mbox{\hyperlink{classdetail_1_1serializer_a167710da81ad08541c61bc5640d15688}{if}} (\mbox{\hyperlink{hedley_8hpp_a355f2770653ff7bdd5c74b204b5a3ad0}{JSON\+\_\+\+HEDLEY\+\_\+\+LIKELY}}(\mbox{\hyperlink{classdetail_1_1serializer_a2db3d61cfc616f83763b6d4a03d0d772}{state}}==\mbox{\hyperlink{classdetail_1_1serializer_ae438db375240b68486babdd41798d0e7}{UTF8\+\_\+\+ACCEPT}}))
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Atributos Públicos}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{macro__scope_8hpp_a2cf645f34610e7f7d6e09ab88a2ab917}{JSON\+\_\+\+PRIVATE\+\_\+\+UNLESS\+\_\+\+TESTED}} \+: void dump\+\_\+escaped(const \mbox{\hyperlink{classdetail_1_1serializer_aac47594d3c641fbde34f97badb149be2}{string\+\_\+t}}\& s
+\item 
+\mbox{\hyperlink{macro__scope_8hpp_a2cf645f34610e7f7d6e09ab88a2ab917}{JSON\+\_\+\+PRIVATE\+\_\+\+UNLESS\+\_\+\+TESTED}} const bool \mbox{\hyperlink{classdetail_1_1serializer_a414071fcc39c97fa8e64455a222d8d08}{ensure\+\_\+ascii}}
+\item 
+std\+::uint8\+\_\+t \mbox{\hyperlink{classdetail_1_1serializer_a2db3d61cfc616f83763b6d4a03d0d772}{state}} = \mbox{\hyperlink{classdetail_1_1serializer_ae438db375240b68486babdd41798d0e7}{UTF8\+\_\+\+ACCEPT}}
+\item 
+\mbox{\hyperlink{namespacestd_a2a88bc267d8fe2228f9ef18e79d79268}{std\+::size\+\_\+t}} \mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}} = 0
+\item 
+\mbox{\hyperlink{namespacestd_a2a88bc267d8fe2228f9ef18e79d79268}{std\+::size\+\_\+t}} \mbox{\hyperlink{classdetail_1_1serializer_a3c23eca4cc58a835a0a08ff580dcaae0}{bytes\+\_\+after\+\_\+last\+\_\+accept}} = 0
+\item 
+\mbox{\hyperlink{namespacestd_a2a88bc267d8fe2228f9ef18e79d79268}{std\+::size\+\_\+t}} \mbox{\hyperlink{classdetail_1_1serializer_a44a05646a5ac7caec54f97ba17cb893b}{undumped\+\_\+chars}} = 0
+\item 
+\mbox{\hyperlink{classdetail_1_1serializer_a1cef7f1e504d729887dc828910497cd2}{else}}
+\item 
+\mbox{\hyperlink{classdetail_1_1serializer_a77f1e3cc414fd8d40d080463cbec4937}{enable\+\_\+if\+\_\+t$<$ std\+::is\+\_\+signed$<$ Number\+Type $>$\+::value, int $>$}}
+\item 
+\mbox{\hyperlink{classdetail_1_1serializer_a8cf05f60b14398d7ef350c41d4150349}{enable\+\_\+if\+\_\+t$<$ std\+::is\+\_\+unsigned$<$ Number\+Type $>$\+::value, int $>$}}
+\item 
+std\+::array$<$ char, 64 $>$ \mbox{\hyperlink{classdetail_1_1serializer_ace18a55b8304310fee309d31e54a3e27}{number\+\_\+buffer}} \{\{\}\}
+\begin{DoxyCompactList}\small\item\em a (hopefully) large enough character buffer \end{DoxyCompactList}\item 
+const std\+::lconv \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classdetail_1_1serializer_a80ca90565eec446d377ab65a023297ab}{loc}} = nullptr
+\begin{DoxyCompactList}\small\item\em the locale \end{DoxyCompactList}\item 
+const char \mbox{\hyperlink{classdetail_1_1serializer_a5b75b99511362e4e5d011c8a961e96bb}{thousands\+\_\+sep}} = \textquotesingle{}\textbackslash{}0\textquotesingle{}
+\begin{DoxyCompactList}\small\item\em the locale\textquotesingle{}s thousand separator character \end{DoxyCompactList}\item 
+const char \mbox{\hyperlink{classdetail_1_1serializer_a5f01fcbf64cb1e5f36d8853ebcd96412}{decimal\+\_\+point}} = \textquotesingle{}\textbackslash{}0\textquotesingle{}
+\begin{DoxyCompactList}\small\item\em the locale\textquotesingle{}s decimal point character \end{DoxyCompactList}\item 
+std\+::array$<$ char, 512 $>$ \mbox{\hyperlink{classdetail_1_1serializer_a27a61728ed0fbc65de009286531a6e70}{string\+\_\+buffer}} \{\{\}\}
+\begin{DoxyCompactList}\small\item\em string buffer \end{DoxyCompactList}\item 
+const char \mbox{\hyperlink{classdetail_1_1serializer_acf6f783e3299d8b18ce4b5d9746f39f6}{indent\+\_\+char}}
+\begin{DoxyCompactList}\small\item\em the indentation character \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classdetail_1_1serializer_aac47594d3c641fbde34f97badb149be2}{string\+\_\+t}} \mbox{\hyperlink{classdetail_1_1serializer_a7f6f1d36859514ab42984deb28d2521e}{indent\+\_\+string}}
+\begin{DoxyCompactList}\small\item\em the indentation string \end{DoxyCompactList}\item 
+const \mbox{\hyperlink{namespacedetail_abe7cfa1fd8fa706ff4392bff9d1a8298}{error\+\_\+handler\+\_\+t}} \mbox{\hyperlink{classdetail_1_1serializer_a79d25c7416dd71a0db8b10988ec360f7}{error\+\_\+handler}}
+\begin{DoxyCompactList}\small\item\em error\+\_\+handler how to react on decoding errors \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Tipos Privados}
+\begin{DoxyCompactItemize}
+\item 
+using \mbox{\hyperlink{classdetail_1_1serializer_aac47594d3c641fbde34f97badb149be2}{string\+\_\+t}} = typename Basic\+Json\+Type\+::string\+\_\+t
+\item 
+using \mbox{\hyperlink{classdetail_1_1serializer_a9557e99e8e13c7239c5613cd5f0706de}{number\+\_\+float\+\_\+t}} = typename Basic\+Json\+Type\+::number\+\_\+float\+\_\+t
+\item 
+using \mbox{\hyperlink{classdetail_1_1serializer_a8b88ea030c1aae84d0e2ecb562c5285b}{number\+\_\+integer\+\_\+t}} = typename Basic\+Json\+Type\+::number\+\_\+integer\+\_\+t
+\item 
+using \mbox{\hyperlink{classdetail_1_1serializer_a3a55fb2d953e0e60a673d3db320c2177}{number\+\_\+unsigned\+\_\+t}} = typename Basic\+Json\+Type\+::number\+\_\+unsigned\+\_\+t
+\item 
+using \mbox{\hyperlink{classdetail_1_1serializer_a1ac757c21b1db6c1147ae5ff486132f0}{binary\+\_\+char\+\_\+t}} = typename Basic\+Json\+Type\+::binary\+\_\+t\+::value\+\_\+type
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Atributos Privados Estáticos}
+\begin{DoxyCompactItemize}
+\item 
+static constexpr std\+::uint8\+\_\+t \mbox{\hyperlink{classdetail_1_1serializer_ae438db375240b68486babdd41798d0e7}{UTF8\+\_\+\+ACCEPT}} = 0
+\item 
+static constexpr std\+::uint8\+\_\+t \mbox{\hyperlink{classdetail_1_1serializer_a5d2ff388d1b974d55b4032a6226d5dbe}{UTF8\+\_\+\+REJECT}} = 1
+\end{DoxyCompactItemize}
+
+
+\label{doc-typedef-members}
+\Hypertarget{classdetail_1_1serializer_doc-typedef-members}
+\doxysubsection{Documentação das definições de tipo}
+\Hypertarget{classdetail_1_1serializer_a1ac757c21b1db6c1147ae5ff486132f0}\index{detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}!binary\_char\_t@{binary\_char\_t}}
+\index{binary\_char\_t@{binary\_char\_t}!detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}}
+\doxysubsubsection{\texorpdfstring{binary\_char\_t}{binary\_char\_t}}
+{\footnotesize\ttfamily \label{classdetail_1_1serializer_a1ac757c21b1db6c1147ae5ff486132f0} 
+template$<$typename Basic\+Json\+Type$>$ \\
+using \mbox{\hyperlink{classdetail_1_1serializer}{detail\+::serializer}}$<$ Basic\+Json\+Type $>$\+::binary\+\_\+char\+\_\+t = typename Basic\+Json\+Type\+::binary\+\_\+t\+::value\+\_\+type\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classdetail_1_1serializer_a9557e99e8e13c7239c5613cd5f0706de}\index{detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}!number\_float\_t@{number\_float\_t}}
+\index{number\_float\_t@{number\_float\_t}!detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}}
+\doxysubsubsection{\texorpdfstring{number\_float\_t}{number\_float\_t}}
+{\footnotesize\ttfamily \label{classdetail_1_1serializer_a9557e99e8e13c7239c5613cd5f0706de} 
+template$<$typename Basic\+Json\+Type$>$ \\
+using \mbox{\hyperlink{classdetail_1_1serializer}{detail\+::serializer}}$<$ Basic\+Json\+Type $>$\+::number\+\_\+float\+\_\+t = typename Basic\+Json\+Type\+::number\+\_\+float\+\_\+t\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classdetail_1_1serializer_a8b88ea030c1aae84d0e2ecb562c5285b}\index{detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}!number\_integer\_t@{number\_integer\_t}}
+\index{number\_integer\_t@{number\_integer\_t}!detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}}
+\doxysubsubsection{\texorpdfstring{number\_integer\_t}{number\_integer\_t}}
+{\footnotesize\ttfamily \label{classdetail_1_1serializer_a8b88ea030c1aae84d0e2ecb562c5285b} 
+template$<$typename Basic\+Json\+Type$>$ \\
+using \mbox{\hyperlink{classdetail_1_1serializer}{detail\+::serializer}}$<$ Basic\+Json\+Type $>$\+::number\+\_\+integer\+\_\+t = typename Basic\+Json\+Type\+::number\+\_\+integer\+\_\+t\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classdetail_1_1serializer_a3a55fb2d953e0e60a673d3db320c2177}\index{detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}!number\_unsigned\_t@{number\_unsigned\_t}}
+\index{number\_unsigned\_t@{number\_unsigned\_t}!detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}}
+\doxysubsubsection{\texorpdfstring{number\_unsigned\_t}{number\_unsigned\_t}}
+{\footnotesize\ttfamily \label{classdetail_1_1serializer_a3a55fb2d953e0e60a673d3db320c2177} 
+template$<$typename Basic\+Json\+Type$>$ \\
+using \mbox{\hyperlink{classdetail_1_1serializer}{detail\+::serializer}}$<$ Basic\+Json\+Type $>$\+::number\+\_\+unsigned\+\_\+t = typename Basic\+Json\+Type\+::number\+\_\+unsigned\+\_\+t\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classdetail_1_1serializer_aac47594d3c641fbde34f97badb149be2}\index{detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}!string\_t@{string\_t}}
+\index{string\_t@{string\_t}!detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}}
+\doxysubsubsection{\texorpdfstring{string\_t}{string\_t}}
+{\footnotesize\ttfamily \label{classdetail_1_1serializer_aac47594d3c641fbde34f97badb149be2} 
+template$<$typename Basic\+Json\+Type$>$ \\
+using \mbox{\hyperlink{classdetail_1_1serializer}{detail\+::serializer}}$<$ Basic\+Json\+Type $>$\+::string\+\_\+t = typename Basic\+Json\+Type\+::string\+\_\+t\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\label{doc-constructors}
+\Hypertarget{classdetail_1_1serializer_doc-constructors}
+\doxysubsection{Documentação dos Construtores \& Destrutor}
+\Hypertarget{classdetail_1_1serializer_a3d025f3aa1e8661554858b8aaab08c3b}\index{detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}!serializer@{serializer}}
+\index{serializer@{serializer}!detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}}
+\doxysubsubsection{\texorpdfstring{serializer()}{serializer()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
+{\footnotesize\ttfamily \label{classdetail_1_1serializer_a3d025f3aa1e8661554858b8aaab08c3b} 
+template$<$typename Basic\+Json\+Type$>$ \\
+\mbox{\hyperlink{classdetail_1_1serializer}{detail\+::serializer}}$<$ Basic\+Json\+Type $>$\+::serializer (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacedetail_a558c0470e929e42aad8be2527da6c033}{output\+\_\+adapter\+\_\+t}}$<$ char $>$}]{s}{, }\item[{const char}]{ichar}{, }\item[{\mbox{\hyperlink{namespacedetail_abe7cfa1fd8fa706ff4392bff9d1a8298}{error\+\_\+handler\+\_\+t}}}]{error\+\_\+handler\+\_\+}{ = {\ttfamily \mbox{\hyperlink{namespacedetail_abe7cfa1fd8fa706ff4392bff9d1a8298a2133fd717402a7966ee88d06f9e0b792}{error\+\_\+handler\+\_\+t\+::strict}}}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+\begin{DoxyParams}[1]{Parâmetros}
+\mbox{\texttt{in}}  & {\em s} & output stream to serialize to \\
+\hline
+\mbox{\texttt{in}}  & {\em ichar} & indentation character to use \\
+\hline
+\mbox{\texttt{in}}  & {\em error\+\_\+handler\+\_\+} & how to react on decoding errors \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ :\ \mbox{\hyperlink{classdetail_1_1serializer}{o}}(\mbox{\hyperlink{classdetail_1_1serializer}{std::move}}(\mbox{\hyperlink{classdetail_1_1serializer}{s}}))}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ ,\ \mbox{\hyperlink{classdetail_1_1serializer_a80ca90565eec446d377ab65a023297ab}{loc}}(\mbox{\hyperlink{classdetail_1_1serializer}{std::localeconv}}())}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ ,\ \mbox{\hyperlink{classdetail_1_1serializer_a5b75b99511362e4e5d011c8a961e96bb}{thousands\_sep}}(\mbox{\hyperlink{classdetail_1_1serializer_a80ca90565eec446d377ab65a023297ab}{loc}}-\/>thousands\_sep\ ==\ \textcolor{keyword}{nullptr}\ ?\ \textcolor{charliteral}{'\(\backslash\)0'}\ :\ \mbox{\hyperlink{classdetail_1_1serializer}{std::char\_traits<char>::to\_char\_type}}(*\ (\mbox{\hyperlink{classdetail_1_1serializer_a80ca90565eec446d377ab65a023297ab}{loc}}-\/>thousands\_sep)))}
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ ,\ \mbox{\hyperlink{classdetail_1_1serializer_a5f01fcbf64cb1e5f36d8853ebcd96412}{decimal\_point}}(\mbox{\hyperlink{classdetail_1_1serializer_a80ca90565eec446d377ab65a023297ab}{loc}}-\/>decimal\_point\ ==\ \textcolor{keyword}{nullptr}\ ?\ \textcolor{charliteral}{'\(\backslash\)0'}\ :\ \mbox{\hyperlink{classdetail_1_1serializer}{std::char\_traits<char>::to\_char\_type}}(*\ (\mbox{\hyperlink{classdetail_1_1serializer_a80ca90565eec446d377ab65a023297ab}{loc}}-\/>decimal\_point)))}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ ,\ \mbox{\hyperlink{classdetail_1_1serializer_acf6f783e3299d8b18ce4b5d9746f39f6}{indent\_char}}(\mbox{\hyperlink{classdetail_1_1serializer}{ichar}})}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ ,\ \mbox{\hyperlink{classdetail_1_1serializer_a7f6f1d36859514ab42984deb28d2521e}{indent\_string}}(512,\ \mbox{\hyperlink{classdetail_1_1serializer_acf6f783e3299d8b18ce4b5d9746f39f6}{indent\_char}})}
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ ,\ \mbox{\hyperlink{classdetail_1_1serializer_a79d25c7416dd71a0db8b10988ec360f7}{error\_handler}}(\mbox{\hyperlink{classdetail_1_1serializer}{error\_handler\_}})}
+\DoxyCodeLine{00076\ \ \ \ \ \{\}}
+
+\end{DoxyCode}
+\Hypertarget{classdetail_1_1serializer_aee27a802605bff8959928c98c2d81e8f}\index{detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}!serializer@{serializer}}
+\index{serializer@{serializer}!detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}}
+\doxysubsubsection{\texorpdfstring{serializer()}{serializer()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+{\footnotesize\ttfamily \label{classdetail_1_1serializer_aee27a802605bff8959928c98c2d81e8f} 
+template$<$typename Basic\+Json\+Type$>$ \\
+\mbox{\hyperlink{classdetail_1_1serializer}{detail\+::serializer}}$<$ Basic\+Json\+Type $>$\+::serializer (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classdetail_1_1serializer}{serializer}}$<$ Basic\+Json\+Type $>$ \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+\Hypertarget{classdetail_1_1serializer_af84deb8c14f27012063e02ce6b7a9c86}\index{detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}!serializer@{serializer}}
+\index{serializer@{serializer}!detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}}
+\doxysubsubsection{\texorpdfstring{serializer()}{serializer()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily \label{classdetail_1_1serializer_af84deb8c14f27012063e02ce6b7a9c86} 
+template$<$typename Basic\+Json\+Type$>$ \\
+\mbox{\hyperlink{classdetail_1_1serializer}{detail\+::serializer}}$<$ Basic\+Json\+Type $>$\+::serializer (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classdetail_1_1serializer}{serializer}}$<$ Basic\+Json\+Type $>$ \&\&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+\Hypertarget{classdetail_1_1serializer_a6da545edc260d2582353b5cd58964a20}\index{detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}!````~serializer@{\texorpdfstring{$\sim$}{\string~}serializer}}
+\index{````~serializer@{\texorpdfstring{$\sim$}{\string~}serializer}!detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}serializer()}{\string~serializer()}}
+{\footnotesize\ttfamily \label{classdetail_1_1serializer_a6da545edc260d2582353b5cd58964a20} 
+template$<$typename Basic\+Json\+Type$>$ \\
+\mbox{\hyperlink{classdetail_1_1serializer}{detail\+::serializer}}$<$ Basic\+Json\+Type $>$\+::\texorpdfstring{$\sim$}{\string~}\mbox{\hyperlink{classdetail_1_1serializer}{serializer}} (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+\label{doc-func-members}
+\Hypertarget{classdetail_1_1serializer_doc-func-members}
+\doxysubsection{Documentação das funções}
+\Hypertarget{classdetail_1_1serializer_ae73c1bac64bcc810923b9f1261af8b09}\index{detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}!dump@{dump}}
+\index{dump@{dump}!detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}}
+\doxysubsubsection{\texorpdfstring{dump()}{dump()}}
+{\footnotesize\ttfamily \label{classdetail_1_1serializer_ae73c1bac64bcc810923b9f1261af8b09} 
+template$<$typename Basic\+Json\+Type$>$ \\
+void \mbox{\hyperlink{classdetail_1_1serializer}{detail\+::serializer}}$<$ Basic\+Json\+Type $>$\+::dump (\begin{DoxyParamCaption}\item[{const Basic\+Json\+Type \&}]{val}{, }\item[{const bool}]{pretty\+\_\+print}{, }\item[{const bool}]{ensure\+\_\+ascii}{, }\item[{const unsigned int}]{indent\+\_\+step}{, }\item[{const unsigned int}]{current\+\_\+indent}{ = {\ttfamily 0}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+internal implementation of the serialization function 
+
+This function is called by the public member function dump and organizes the serialization internally. The indentation level is propagated as additional parameter. In case of arrays and objects, the function is called recursively.
+
+
+\begin{DoxyItemize}
+\item strings and object keys are escaped using {\ttfamily escape\+\_\+string()}
+\item integer numbers are converted implicitly via {\ttfamily operator\texorpdfstring{$<$}{<}\texorpdfstring{$<$}{<}}
+\item floating-\/point numbers are converted to a string using {\ttfamily "{}\%g"{}} format
+\item binary values are serialized as objects containing the subtype and the byte array
+\end{DoxyItemize}
+
+
+\begin{DoxyParams}[1]{Parâmetros}
+\mbox{\texttt{in}}  & {\em val} & value to serialize \\
+\hline
+\mbox{\texttt{in}}  & {\em pretty\+\_\+print} & whether the output shall be pretty-\/printed \\
+\hline
+\mbox{\texttt{in}}  & {\em ensure\+\_\+ascii} & If {\itshape ensure\+\_\+ascii} is true, all non-\/\+ASCII characters in the output are escaped with {\ttfamily \textbackslash{}u\+XXXX} sequences, and the result consists of ASCII characters only. \\
+\hline
+\mbox{\texttt{in}}  & {\em indent\+\_\+step} & the indent level \\
+\hline
+\mbox{\texttt{in}}  & {\em current\+\_\+indent} & the current indent level (only used internally) \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00112\ \ \ \ \ \{}
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{switch}\ (\mbox{\hyperlink{classdetail_1_1serializer}{val}}.m\_data.m\_type)}
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{classdetail_1_1serializer}{value\_t::object}}:}
+\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1serializer}{val}}.m\_data.m\_value.object-\/>empty())}
+\DoxyCodeLine{00118\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00119\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\textcolor{stringliteral}{"{}\{\}"{}},\ 2);}
+\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00122\ }
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1serializer}{pretty\_print}})}
+\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00125\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\textcolor{stringliteral}{"{}\{\(\backslash\)n"{}},\ 2);}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ variable\ to\ hold\ indentation\ for\ recursive\ calls}}
+\DoxyCodeLine{00128\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{auto}\ \mbox{\hyperlink{classdetail_1_1serializer}{new\_indent}}\ =\ \mbox{\hyperlink{classdetail_1_1serializer}{current\_indent}}\ +\ \mbox{\hyperlink{classdetail_1_1serializer}{indent\_step}};}
+\DoxyCodeLine{00129\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hedley_8hpp_a8df7de76ab3c9445f46f6994ec205bcd}{JSON\_HEDLEY\_UNLIKELY}}(\mbox{\hyperlink{classdetail_1_1serializer_a7f6f1d36859514ab42984deb28d2521e}{indent\_string}}.size()\ <\ \mbox{\hyperlink{classdetail_1_1serializer}{new\_indent}}))}
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_a7f6f1d36859514ab42984deb28d2521e}{indent\_string}}.resize(\mbox{\hyperlink{classdetail_1_1serializer_a7f6f1d36859514ab42984deb28d2521e}{indent\_string}}.size()\ *\ 2,\ \textcolor{charliteral}{'\ '});}
+\DoxyCodeLine{00132\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ first\ n-\/1\ elements}}
+\DoxyCodeLine{00135\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ \mbox{\hyperlink{classdetail_1_1serializer}{i}}\ =\ \mbox{\hyperlink{classdetail_1_1serializer}{val}}.m\_data.m\_value.object-\/>cbegin();}
+\DoxyCodeLine{00136\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\mbox{\hyperlink{classdetail_1_1serializer}{std::size\_t}}\ \mbox{\hyperlink{classdetail_1_1serializer}{cnt}}\ =\ 0;\ \mbox{\hyperlink{classdetail_1_1serializer}{cnt}}\ <\ \mbox{\hyperlink{classdetail_1_1serializer}{val}}.m\_data.m\_value.object-\/>size()\ -\/\ 1;\ ++\mbox{\hyperlink{classdetail_1_1serializer}{cnt}},\ ++\mbox{\hyperlink{classdetail_1_1serializer}{i}})}
+\DoxyCodeLine{00137\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00138\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\mbox{\hyperlink{classdetail_1_1serializer_a7f6f1d36859514ab42984deb28d2521e}{indent\_string}}.c\_str(),\ \mbox{\hyperlink{classdetail_1_1serializer}{new\_indent}});}
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_character(\textcolor{charliteral}{'\(\backslash\)"{}'});}
+\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{dump\_escaped}}(\mbox{\hyperlink{classdetail_1_1serializer}{i}}-\/>first,\ \mbox{\hyperlink{classdetail_1_1serializer_a414071fcc39c97fa8e64455a222d8d08}{ensure\_ascii}});}
+\DoxyCodeLine{00141\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\textcolor{stringliteral}{"{}\(\backslash\)"{}:\ "{}},\ 3);}
+\DoxyCodeLine{00142\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_ae73c1bac64bcc810923b9f1261af8b09}{dump}}(\mbox{\hyperlink{classdetail_1_1serializer}{i}}-\/>second,\ \textcolor{keyword}{true},\ \mbox{\hyperlink{classdetail_1_1serializer_a414071fcc39c97fa8e64455a222d8d08}{ensure\_ascii}},\ \mbox{\hyperlink{classdetail_1_1serializer}{indent\_step}},\ \mbox{\hyperlink{classdetail_1_1serializer}{new\_indent}});}
+\DoxyCodeLine{00143\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\textcolor{stringliteral}{"{},\(\backslash\)n"{}},\ 2);}
+\DoxyCodeLine{00144\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00145\ }
+\DoxyCodeLine{00146\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ last\ element}}
+\DoxyCodeLine{00147\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{macro__scope_8hpp_a69f131cff49da1989667220173fbeae6}{JSON\_ASSERT}}(\mbox{\hyperlink{classdetail_1_1serializer}{i}}\ !=\ \mbox{\hyperlink{classdetail_1_1serializer}{val}}.m\_data.m\_value.object-\/>cend());}
+\DoxyCodeLine{00148\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{macro__scope_8hpp_a69f131cff49da1989667220173fbeae6}{JSON\_ASSERT}}(\mbox{\hyperlink{classdetail_1_1serializer}{std::next}}(\mbox{\hyperlink{classdetail_1_1serializer}{i}})\ ==\ \mbox{\hyperlink{classdetail_1_1serializer}{val}}.m\_data.m\_value.object-\/>cend());}
+\DoxyCodeLine{00149\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\mbox{\hyperlink{classdetail_1_1serializer_a7f6f1d36859514ab42984deb28d2521e}{indent\_string}}.c\_str(),\ \mbox{\hyperlink{classdetail_1_1serializer}{new\_indent}});}
+\DoxyCodeLine{00150\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_character(\textcolor{charliteral}{'\(\backslash\)"{}'});}
+\DoxyCodeLine{00151\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{dump\_escaped}}(\mbox{\hyperlink{classdetail_1_1serializer}{i}}-\/>first,\ \mbox{\hyperlink{classdetail_1_1serializer_a414071fcc39c97fa8e64455a222d8d08}{ensure\_ascii}});}
+\DoxyCodeLine{00152\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\textcolor{stringliteral}{"{}\(\backslash\)"{}:\ "{}},\ 3);}
+\DoxyCodeLine{00153\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_ae73c1bac64bcc810923b9f1261af8b09}{dump}}(\mbox{\hyperlink{classdetail_1_1serializer}{i}}-\/>second,\ \textcolor{keyword}{true},\ \mbox{\hyperlink{classdetail_1_1serializer_a414071fcc39c97fa8e64455a222d8d08}{ensure\_ascii}},\ \mbox{\hyperlink{classdetail_1_1serializer}{indent\_step}},\ \mbox{\hyperlink{classdetail_1_1serializer}{new\_indent}});}
+\DoxyCodeLine{00154\ }
+\DoxyCodeLine{00155\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_character(\textcolor{charliteral}{'\(\backslash\)n'});}
+\DoxyCodeLine{00156\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\mbox{\hyperlink{classdetail_1_1serializer_a7f6f1d36859514ab42984deb28d2521e}{indent\_string}}.c\_str(),\ \mbox{\hyperlink{classdetail_1_1serializer}{current\_indent}});}
+\DoxyCodeLine{00157\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_character(\textcolor{charliteral}{'\}'});}
+\DoxyCodeLine{00158\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00159\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00160\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00161\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_character(\textcolor{charliteral}{'\{'});}
+\DoxyCodeLine{00162\ }
+\DoxyCodeLine{00163\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ first\ n-\/1\ elements}}
+\DoxyCodeLine{00164\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ \mbox{\hyperlink{classdetail_1_1serializer}{i}}\ =\ \mbox{\hyperlink{classdetail_1_1serializer}{val}}.m\_data.m\_value.object-\/>cbegin();}
+\DoxyCodeLine{00165\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\mbox{\hyperlink{classdetail_1_1serializer}{std::size\_t}}\ \mbox{\hyperlink{classdetail_1_1serializer}{cnt}}\ =\ 0;\ \mbox{\hyperlink{classdetail_1_1serializer}{cnt}}\ <\ \mbox{\hyperlink{classdetail_1_1serializer}{val}}.m\_data.m\_value.object-\/>size()\ -\/\ 1;\ ++\mbox{\hyperlink{classdetail_1_1serializer}{cnt}},\ ++\mbox{\hyperlink{classdetail_1_1serializer}{i}})}
+\DoxyCodeLine{00166\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00167\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_character(\textcolor{charliteral}{'\(\backslash\)"{}'});}
+\DoxyCodeLine{00168\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{dump\_escaped}}(\mbox{\hyperlink{classdetail_1_1serializer}{i}}-\/>first,\ \mbox{\hyperlink{classdetail_1_1serializer_a414071fcc39c97fa8e64455a222d8d08}{ensure\_ascii}});}
+\DoxyCodeLine{00169\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\textcolor{stringliteral}{"{}\(\backslash\)"{}:"{}},\ 2);}
+\DoxyCodeLine{00170\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_ae73c1bac64bcc810923b9f1261af8b09}{dump}}(\mbox{\hyperlink{classdetail_1_1serializer}{i}}-\/>second,\ \textcolor{keyword}{false},\ \mbox{\hyperlink{classdetail_1_1serializer_a414071fcc39c97fa8e64455a222d8d08}{ensure\_ascii}},\ \mbox{\hyperlink{classdetail_1_1serializer}{indent\_step}},\ \mbox{\hyperlink{classdetail_1_1serializer}{current\_indent}});}
+\DoxyCodeLine{00171\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_character(\textcolor{charliteral}{','});}
+\DoxyCodeLine{00172\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00173\ }
+\DoxyCodeLine{00174\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ last\ element}}
+\DoxyCodeLine{00175\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{macro__scope_8hpp_a69f131cff49da1989667220173fbeae6}{JSON\_ASSERT}}(\mbox{\hyperlink{classdetail_1_1serializer}{i}}\ !=\ \mbox{\hyperlink{classdetail_1_1serializer}{val}}.m\_data.m\_value.object-\/>cend());}
+\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{macro__scope_8hpp_a69f131cff49da1989667220173fbeae6}{JSON\_ASSERT}}(\mbox{\hyperlink{classdetail_1_1serializer}{std::next}}(\mbox{\hyperlink{classdetail_1_1serializer}{i}})\ ==\ \mbox{\hyperlink{classdetail_1_1serializer}{val}}.m\_data.m\_value.object-\/>cend());}
+\DoxyCodeLine{00177\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_character(\textcolor{charliteral}{'\(\backslash\)"{}'});}
+\DoxyCodeLine{00178\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{dump\_escaped}}(\mbox{\hyperlink{classdetail_1_1serializer}{i}}-\/>first,\ \mbox{\hyperlink{classdetail_1_1serializer_a414071fcc39c97fa8e64455a222d8d08}{ensure\_ascii}});}
+\DoxyCodeLine{00179\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\textcolor{stringliteral}{"{}\(\backslash\)"{}:"{}},\ 2);}
+\DoxyCodeLine{00180\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_ae73c1bac64bcc810923b9f1261af8b09}{dump}}(\mbox{\hyperlink{classdetail_1_1serializer}{i}}-\/>second,\ \textcolor{keyword}{false},\ \mbox{\hyperlink{classdetail_1_1serializer_a414071fcc39c97fa8e64455a222d8d08}{ensure\_ascii}},\ \mbox{\hyperlink{classdetail_1_1serializer}{indent\_step}},\ \mbox{\hyperlink{classdetail_1_1serializer}{current\_indent}});}
+\DoxyCodeLine{00181\ }
+\DoxyCodeLine{00182\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_character(\textcolor{charliteral}{'\}'});}
+\DoxyCodeLine{00183\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00184\ }
+\DoxyCodeLine{00185\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00186\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00187\ }
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{classdetail_1_1serializer}{value\_t::array}}:}
+\DoxyCodeLine{00189\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00190\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1serializer}{val}}.m\_data.m\_value.array-\/>empty())}
+\DoxyCodeLine{00191\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00192\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\textcolor{stringliteral}{"{}[]"{}},\ 2);}
+\DoxyCodeLine{00193\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00194\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00195\ }
+\DoxyCodeLine{00196\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1serializer}{pretty\_print}})}
+\DoxyCodeLine{00197\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00198\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\textcolor{stringliteral}{"{}[\(\backslash\)n"{}},\ 2);}
+\DoxyCodeLine{00199\ }
+\DoxyCodeLine{00200\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ variable\ to\ hold\ indentation\ for\ recursive\ calls}}
+\DoxyCodeLine{00201\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{auto}\ \mbox{\hyperlink{classdetail_1_1serializer}{new\_indent}}\ =\ \mbox{\hyperlink{classdetail_1_1serializer}{current\_indent}}\ +\ \mbox{\hyperlink{classdetail_1_1serializer}{indent\_step}};}
+\DoxyCodeLine{00202\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hedley_8hpp_a8df7de76ab3c9445f46f6994ec205bcd}{JSON\_HEDLEY\_UNLIKELY}}(\mbox{\hyperlink{classdetail_1_1serializer_a7f6f1d36859514ab42984deb28d2521e}{indent\_string}}.size()\ <\ \mbox{\hyperlink{classdetail_1_1serializer}{new\_indent}}))}
+\DoxyCodeLine{00203\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00204\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_a7f6f1d36859514ab42984deb28d2521e}{indent\_string}}.resize(\mbox{\hyperlink{classdetail_1_1serializer_a7f6f1d36859514ab42984deb28d2521e}{indent\_string}}.size()\ *\ 2,\ \textcolor{charliteral}{'\ '});}
+\DoxyCodeLine{00205\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00206\ }
+\DoxyCodeLine{00207\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ first\ n-\/1\ elements}}
+\DoxyCodeLine{00208\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \mbox{\hyperlink{classdetail_1_1serializer}{i}}\ =\ \mbox{\hyperlink{classdetail_1_1serializer}{val}}.m\_data.m\_value.array-\/>cbegin();}
+\DoxyCodeLine{00209\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{i}}\ !=\ \mbox{\hyperlink{classdetail_1_1serializer}{val}}.m\_data.m\_value.array-\/>cend()\ -\/\ 1;\ ++\mbox{\hyperlink{classdetail_1_1serializer}{i}})}
+\DoxyCodeLine{00210\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00211\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\mbox{\hyperlink{classdetail_1_1serializer_a7f6f1d36859514ab42984deb28d2521e}{indent\_string}}.c\_str(),\ \mbox{\hyperlink{classdetail_1_1serializer}{new\_indent}});}
+\DoxyCodeLine{00212\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_ae73c1bac64bcc810923b9f1261af8b09}{dump}}(*\mbox{\hyperlink{classdetail_1_1serializer}{i}},\ \textcolor{keyword}{true},\ \mbox{\hyperlink{classdetail_1_1serializer_a414071fcc39c97fa8e64455a222d8d08}{ensure\_ascii}},\ \mbox{\hyperlink{classdetail_1_1serializer}{indent\_step}},\ \mbox{\hyperlink{classdetail_1_1serializer}{new\_indent}});}
+\DoxyCodeLine{00213\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\textcolor{stringliteral}{"{},\(\backslash\)n"{}},\ 2);}
+\DoxyCodeLine{00214\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00215\ }
+\DoxyCodeLine{00216\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ last\ element}}
+\DoxyCodeLine{00217\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{macro__scope_8hpp_a69f131cff49da1989667220173fbeae6}{JSON\_ASSERT}}(!\mbox{\hyperlink{classdetail_1_1serializer}{val}}.m\_data.m\_value.array-\/>empty());}
+\DoxyCodeLine{00218\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\mbox{\hyperlink{classdetail_1_1serializer_a7f6f1d36859514ab42984deb28d2521e}{indent\_string}}.c\_str(),\ \mbox{\hyperlink{classdetail_1_1serializer}{new\_indent}});}
+\DoxyCodeLine{00219\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_ae73c1bac64bcc810923b9f1261af8b09}{dump}}(\mbox{\hyperlink{classdetail_1_1serializer}{val}}.m\_data.m\_value.array-\/>back(),\ \textcolor{keyword}{true},\ \mbox{\hyperlink{classdetail_1_1serializer_a414071fcc39c97fa8e64455a222d8d08}{ensure\_ascii}},\ \mbox{\hyperlink{classdetail_1_1serializer}{indent\_step}},\ \mbox{\hyperlink{classdetail_1_1serializer}{new\_indent}});}
+\DoxyCodeLine{00220\ }
+\DoxyCodeLine{00221\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_character(\textcolor{charliteral}{'\(\backslash\)n'});}
+\DoxyCodeLine{00222\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\mbox{\hyperlink{classdetail_1_1serializer_a7f6f1d36859514ab42984deb28d2521e}{indent\_string}}.c\_str(),\ \mbox{\hyperlink{classdetail_1_1serializer}{current\_indent}});}
+\DoxyCodeLine{00223\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_character(\textcolor{charliteral}{']'});}
+\DoxyCodeLine{00224\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00225\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00226\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00227\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_character(\textcolor{charliteral}{'['});}
+\DoxyCodeLine{00228\ }
+\DoxyCodeLine{00229\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ first\ n-\/1\ elements}}
+\DoxyCodeLine{00230\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \mbox{\hyperlink{classdetail_1_1serializer}{i}}\ =\ \mbox{\hyperlink{classdetail_1_1serializer}{val}}.m\_data.m\_value.array-\/>cbegin();}
+\DoxyCodeLine{00231\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{i}}\ !=\ \mbox{\hyperlink{classdetail_1_1serializer}{val}}.m\_data.m\_value.array-\/>cend()\ -\/\ 1;\ ++\mbox{\hyperlink{classdetail_1_1serializer}{i}})}
+\DoxyCodeLine{00232\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00233\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_ae73c1bac64bcc810923b9f1261af8b09}{dump}}(*\mbox{\hyperlink{classdetail_1_1serializer}{i}},\ \textcolor{keyword}{false},\ \mbox{\hyperlink{classdetail_1_1serializer_a414071fcc39c97fa8e64455a222d8d08}{ensure\_ascii}},\ \mbox{\hyperlink{classdetail_1_1serializer}{indent\_step}},\ \mbox{\hyperlink{classdetail_1_1serializer}{current\_indent}});}
+\DoxyCodeLine{00234\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_character(\textcolor{charliteral}{','});}
+\DoxyCodeLine{00235\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00236\ }
+\DoxyCodeLine{00237\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ last\ element}}
+\DoxyCodeLine{00238\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{macro__scope_8hpp_a69f131cff49da1989667220173fbeae6}{JSON\_ASSERT}}(!\mbox{\hyperlink{classdetail_1_1serializer}{val}}.m\_data.m\_value.array-\/>empty());}
+\DoxyCodeLine{00239\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_ae73c1bac64bcc810923b9f1261af8b09}{dump}}(\mbox{\hyperlink{classdetail_1_1serializer}{val}}.m\_data.m\_value.array-\/>back(),\ \textcolor{keyword}{false},\ \mbox{\hyperlink{classdetail_1_1serializer_a414071fcc39c97fa8e64455a222d8d08}{ensure\_ascii}},\ \mbox{\hyperlink{classdetail_1_1serializer}{indent\_step}},\ \mbox{\hyperlink{classdetail_1_1serializer}{current\_indent}});}
+\DoxyCodeLine{00240\ }
+\DoxyCodeLine{00241\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_character(\textcolor{charliteral}{']'});}
+\DoxyCodeLine{00242\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00243\ }
+\DoxyCodeLine{00244\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00245\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00246\ }
+\DoxyCodeLine{00247\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{classdetail_1_1serializer}{value\_t::string}}:}
+\DoxyCodeLine{00248\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00249\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_character(\textcolor{charliteral}{'\(\backslash\)"{}'});}
+\DoxyCodeLine{00250\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{dump\_escaped}}(*\mbox{\hyperlink{classdetail_1_1serializer}{val}}.m\_data.m\_value.string,\ \mbox{\hyperlink{classdetail_1_1serializer_a414071fcc39c97fa8e64455a222d8d08}{ensure\_ascii}});}
+\DoxyCodeLine{00251\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_character(\textcolor{charliteral}{'\(\backslash\)"{}'});}
+\DoxyCodeLine{00252\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00253\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00254\ }
+\DoxyCodeLine{00255\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{classdetail_1_1serializer}{value\_t::binary}}:}
+\DoxyCodeLine{00256\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00257\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1serializer}{pretty\_print}})}
+\DoxyCodeLine{00258\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00259\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\textcolor{stringliteral}{"{}\{\(\backslash\)n"{}},\ 2);}
+\DoxyCodeLine{00260\ }
+\DoxyCodeLine{00261\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ variable\ to\ hold\ indentation\ for\ recursive\ calls}}
+\DoxyCodeLine{00262\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{auto}\ \mbox{\hyperlink{classdetail_1_1serializer}{new\_indent}}\ =\ \mbox{\hyperlink{classdetail_1_1serializer}{current\_indent}}\ +\ \mbox{\hyperlink{classdetail_1_1serializer}{indent\_step}};}
+\DoxyCodeLine{00263\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hedley_8hpp_a8df7de76ab3c9445f46f6994ec205bcd}{JSON\_HEDLEY\_UNLIKELY}}(\mbox{\hyperlink{classdetail_1_1serializer_a7f6f1d36859514ab42984deb28d2521e}{indent\_string}}.size()\ <\ \mbox{\hyperlink{classdetail_1_1serializer}{new\_indent}}))}
+\DoxyCodeLine{00264\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00265\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_a7f6f1d36859514ab42984deb28d2521e}{indent\_string}}.resize(\mbox{\hyperlink{classdetail_1_1serializer_a7f6f1d36859514ab42984deb28d2521e}{indent\_string}}.size()\ *\ 2,\ \textcolor{charliteral}{'\ '});}
+\DoxyCodeLine{00266\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00267\ }
+\DoxyCodeLine{00268\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\mbox{\hyperlink{classdetail_1_1serializer_a7f6f1d36859514ab42984deb28d2521e}{indent\_string}}.c\_str(),\ \mbox{\hyperlink{classdetail_1_1serializer}{new\_indent}});}
+\DoxyCodeLine{00269\ }
+\DoxyCodeLine{00270\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\textcolor{stringliteral}{"{}\(\backslash\)"{}bytes\(\backslash\)"{}:\ ["{}},\ 10);}
+\DoxyCodeLine{00271\ }
+\DoxyCodeLine{00272\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{classdetail_1_1serializer}{val}}.m\_data.m\_value.binary-\/>empty())}
+\DoxyCodeLine{00273\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00274\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \mbox{\hyperlink{classdetail_1_1serializer}{i}}\ =\ \mbox{\hyperlink{classdetail_1_1serializer}{val}}.m\_data.m\_value.binary-\/>cbegin();}
+\DoxyCodeLine{00275\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{i}}\ !=\ \mbox{\hyperlink{classdetail_1_1serializer}{val}}.m\_data.m\_value.binary-\/>cend()\ -\/\ 1;\ ++\mbox{\hyperlink{classdetail_1_1serializer}{i}})}
+\DoxyCodeLine{00276\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00277\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{dump\_integer}}(*\mbox{\hyperlink{classdetail_1_1serializer}{i}});}
+\DoxyCodeLine{00278\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\textcolor{stringliteral}{"{},\ "{}},\ 2);}
+\DoxyCodeLine{00279\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00280\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{dump\_integer}}(\mbox{\hyperlink{classdetail_1_1serializer}{val}}.m\_data.m\_value.binary-\/>back());}
+\DoxyCodeLine{00281\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00282\ }
+\DoxyCodeLine{00283\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\textcolor{stringliteral}{"{}],\(\backslash\)n"{}},\ 3);}
+\DoxyCodeLine{00284\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\mbox{\hyperlink{classdetail_1_1serializer_a7f6f1d36859514ab42984deb28d2521e}{indent\_string}}.c\_str(),\ \mbox{\hyperlink{classdetail_1_1serializer}{new\_indent}});}
+\DoxyCodeLine{00285\ }
+\DoxyCodeLine{00286\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\textcolor{stringliteral}{"{}\(\backslash\)"{}subtype\(\backslash\)"{}:\ "{}},\ 11);}
+\DoxyCodeLine{00287\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1serializer}{val}}.m\_data.m\_value.binary-\/>has\_subtype())}
+\DoxyCodeLine{00288\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00289\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{dump\_integer}}(\mbox{\hyperlink{classdetail_1_1serializer}{val}}.m\_data.m\_value.binary-\/>subtype());}
+\DoxyCodeLine{00290\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00291\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00292\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00293\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\textcolor{stringliteral}{"{}null"{}},\ 4);}
+\DoxyCodeLine{00294\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00295\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_character(\textcolor{charliteral}{'\(\backslash\)n'});}
+\DoxyCodeLine{00296\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\mbox{\hyperlink{classdetail_1_1serializer_a7f6f1d36859514ab42984deb28d2521e}{indent\_string}}.c\_str(),\ \mbox{\hyperlink{classdetail_1_1serializer}{current\_indent}});}
+\DoxyCodeLine{00297\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_character(\textcolor{charliteral}{'\}'});}
+\DoxyCodeLine{00298\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00299\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00300\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00301\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\textcolor{stringliteral}{"{}\{\(\backslash\)"{}bytes\(\backslash\)"{}:["{}},\ 10);}
+\DoxyCodeLine{00302\ }
+\DoxyCodeLine{00303\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{classdetail_1_1serializer}{val}}.m\_data.m\_value.binary-\/>empty())}
+\DoxyCodeLine{00304\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00305\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \mbox{\hyperlink{classdetail_1_1serializer}{i}}\ =\ \mbox{\hyperlink{classdetail_1_1serializer}{val}}.m\_data.m\_value.binary-\/>cbegin();}
+\DoxyCodeLine{00306\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{i}}\ !=\ \mbox{\hyperlink{classdetail_1_1serializer}{val}}.m\_data.m\_value.binary-\/>cend()\ -\/\ 1;\ ++\mbox{\hyperlink{classdetail_1_1serializer}{i}})}
+\DoxyCodeLine{00307\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00308\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{dump\_integer}}(*\mbox{\hyperlink{classdetail_1_1serializer}{i}});}
+\DoxyCodeLine{00309\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_character(\textcolor{charliteral}{','});}
+\DoxyCodeLine{00310\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00311\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{dump\_integer}}(\mbox{\hyperlink{classdetail_1_1serializer}{val}}.m\_data.m\_value.binary-\/>back());}
+\DoxyCodeLine{00312\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00313\ }
+\DoxyCodeLine{00314\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\textcolor{stringliteral}{"{}],\(\backslash\)"{}subtype\(\backslash\)"{}:"{}},\ 12);}
+\DoxyCodeLine{00315\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1serializer}{val}}.m\_data.m\_value.binary-\/>has\_subtype())}
+\DoxyCodeLine{00316\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00317\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{dump\_integer}}(\mbox{\hyperlink{classdetail_1_1serializer}{val}}.m\_data.m\_value.binary-\/>subtype());}
+\DoxyCodeLine{00318\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_character(\textcolor{charliteral}{'\}'});}
+\DoxyCodeLine{00319\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00320\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00321\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00322\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\textcolor{stringliteral}{"{}null\}"{}},\ 5);}
+\DoxyCodeLine{00323\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00324\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00325\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00326\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00327\ }
+\DoxyCodeLine{00328\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{classdetail_1_1serializer}{value\_t::boolean}}:}
+\DoxyCodeLine{00329\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00330\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1serializer}{val}}.m\_data.m\_value.boolean)}
+\DoxyCodeLine{00331\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00332\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\textcolor{stringliteral}{"{}true"{}},\ 4);}
+\DoxyCodeLine{00333\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00334\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00335\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00336\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\textcolor{stringliteral}{"{}false"{}},\ 5);}
+\DoxyCodeLine{00337\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00338\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00339\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00340\ }
+\DoxyCodeLine{00341\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{classdetail_1_1serializer}{value\_t::number\_integer}}:}
+\DoxyCodeLine{00342\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00343\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{dump\_integer}}(\mbox{\hyperlink{classdetail_1_1serializer}{val}}.m\_data.m\_value.number\_integer);}
+\DoxyCodeLine{00344\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00345\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00346\ }
+\DoxyCodeLine{00347\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{classdetail_1_1serializer}{value\_t::number\_unsigned}}:}
+\DoxyCodeLine{00348\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00349\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{dump\_integer}}(\mbox{\hyperlink{classdetail_1_1serializer}{val}}.m\_data.m\_value.number\_unsigned);}
+\DoxyCodeLine{00350\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00351\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00352\ }
+\DoxyCodeLine{00353\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{classdetail_1_1serializer}{value\_t::number\_float}}:}
+\DoxyCodeLine{00354\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00355\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{dump\_float}}(\mbox{\hyperlink{classdetail_1_1serializer}{val}}.m\_data.m\_value.number\_float);}
+\DoxyCodeLine{00356\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00357\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00358\ }
+\DoxyCodeLine{00359\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{classdetail_1_1serializer}{value\_t::discarded}}:}
+\DoxyCodeLine{00360\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00361\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\textcolor{stringliteral}{"{}<discarded>"{}},\ 11);}
+\DoxyCodeLine{00362\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00363\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00364\ }
+\DoxyCodeLine{00365\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{classdetail_1_1serializer}{value\_t::null}}:}
+\DoxyCodeLine{00366\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00367\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\textcolor{stringliteral}{"{}null"{}},\ 4);}
+\DoxyCodeLine{00368\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00369\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00370\ }
+\DoxyCodeLine{00371\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{default}:\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ LCOV\_EXCL\_LINE}}
+\DoxyCodeLine{00372\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{macro__scope_8hpp_a69f131cff49da1989667220173fbeae6}{JSON\_ASSERT}}(\textcolor{keyword}{false});\ \textcolor{comment}{//\ NOLINT(cert-\/dcl03-\/c,hicpp-\/static-\/assert,misc-\/static-\/assert)\ LCOV\_EXCL\_LINE}}
+\DoxyCodeLine{00373\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00374\ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{classdetail_1_1serializer_a491abc2de2affbc9c3490bde110b7f07}\index{detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}!for@{for}}
+\index{for@{for}!detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}}
+\doxysubsubsection{\texorpdfstring{for()}{for()}}
+{\footnotesize\ttfamily \label{classdetail_1_1serializer_a491abc2de2affbc9c3490bde110b7f07} 
+template$<$typename Basic\+Json\+Type$>$ \\
+\mbox{\hyperlink{classdetail_1_1serializer}{detail\+::serializer}}$<$ Basic\+Json\+Type $>$\+::for (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00402\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00403\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{auto}\ \textcolor{keywordtype}{byte}\ =\ \textcolor{keyword}{static\_cast<}\mbox{\hyperlink{classdetail_1_1serializer}{std::uint8\_t}}\textcolor{keyword}{>}(\mbox{\hyperlink{classdetail_1_1serializer}{s}}[\mbox{\hyperlink{classdetail_1_1serializer}{i}}]);}
+\DoxyCodeLine{00404\ }
+\DoxyCodeLine{00405\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{switch}\ (\mbox{\hyperlink{classdetail_1_1serializer}{decode}}(\mbox{\hyperlink{classdetail_1_1serializer_a2db3d61cfc616f83763b6d4a03d0d772}{state}},\ \mbox{\hyperlink{classdetail_1_1serializer}{codepoint}},\ \textcolor{keywordtype}{byte}))}
+\DoxyCodeLine{00406\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00407\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{classdetail_1_1serializer_ae438db375240b68486babdd41798d0e7}{UTF8\_ACCEPT}}:\ \ \textcolor{comment}{//\ decode\ found\ a\ new\ code\ point}}
+\DoxyCodeLine{00408\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00409\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{switch}\ (\mbox{\hyperlink{classdetail_1_1serializer}{codepoint}})}
+\DoxyCodeLine{00410\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00411\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ 0x08:\ \textcolor{comment}{//\ backspace}}
+\DoxyCodeLine{00412\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00413\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_a27a61728ed0fbc65de009286531a6e70}{string\_buffer}}[\mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}}++]\ =\ \textcolor{charliteral}{'\(\backslash\)\(\backslash\)'};}
+\DoxyCodeLine{00414\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_a27a61728ed0fbc65de009286531a6e70}{string\_buffer}}[\mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}}++]\ =\ \textcolor{charliteral}{'b'};}
+\DoxyCodeLine{00415\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00416\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00417\ }
+\DoxyCodeLine{00418\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ 0x09:\ \textcolor{comment}{//\ horizontal\ tab}}
+\DoxyCodeLine{00419\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00420\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_a27a61728ed0fbc65de009286531a6e70}{string\_buffer}}[\mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}}++]\ =\ \textcolor{charliteral}{'\(\backslash\)\(\backslash\)'};}
+\DoxyCodeLine{00421\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_a27a61728ed0fbc65de009286531a6e70}{string\_buffer}}[\mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}}++]\ =\ \textcolor{charliteral}{'t'};}
+\DoxyCodeLine{00422\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00423\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00424\ }
+\DoxyCodeLine{00425\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ 0x0A:\ \textcolor{comment}{//\ newline}}
+\DoxyCodeLine{00426\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00427\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_a27a61728ed0fbc65de009286531a6e70}{string\_buffer}}[\mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}}++]\ =\ \textcolor{charliteral}{'\(\backslash\)\(\backslash\)'};}
+\DoxyCodeLine{00428\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_a27a61728ed0fbc65de009286531a6e70}{string\_buffer}}[\mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}}++]\ =\ \textcolor{charliteral}{'n'};}
+\DoxyCodeLine{00429\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00430\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00431\ }
+\DoxyCodeLine{00432\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ 0x0C:\ \textcolor{comment}{//\ formfeed}}
+\DoxyCodeLine{00433\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00434\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_a27a61728ed0fbc65de009286531a6e70}{string\_buffer}}[\mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}}++]\ =\ \textcolor{charliteral}{'\(\backslash\)\(\backslash\)'};}
+\DoxyCodeLine{00435\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_a27a61728ed0fbc65de009286531a6e70}{string\_buffer}}[\mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}}++]\ =\ \textcolor{charliteral}{'f'};}
+\DoxyCodeLine{00436\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00437\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00438\ }
+\DoxyCodeLine{00439\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ 0x0D:\ \textcolor{comment}{//\ carriage\ return}}
+\DoxyCodeLine{00440\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00441\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_a27a61728ed0fbc65de009286531a6e70}{string\_buffer}}[\mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}}++]\ =\ \textcolor{charliteral}{'\(\backslash\)\(\backslash\)'};}
+\DoxyCodeLine{00442\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_a27a61728ed0fbc65de009286531a6e70}{string\_buffer}}[\mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}}++]\ =\ \textcolor{charliteral}{'r'};}
+\DoxyCodeLine{00443\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00444\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00445\ }
+\DoxyCodeLine{00446\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ 0x22:\ \textcolor{comment}{//\ quotation\ mark}}
+\DoxyCodeLine{00447\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00448\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_a27a61728ed0fbc65de009286531a6e70}{string\_buffer}}[\mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}}++]\ =\ \textcolor{charliteral}{'\(\backslash\)\(\backslash\)'};}
+\DoxyCodeLine{00449\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_a27a61728ed0fbc65de009286531a6e70}{string\_buffer}}[\mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}}++]\ =\ \textcolor{charliteral}{'\(\backslash\)"{}'};}
+\DoxyCodeLine{00450\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00451\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00452\ }
+\DoxyCodeLine{00453\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ 0x5C:\ \textcolor{comment}{//\ reverse\ solidus}}
+\DoxyCodeLine{00454\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00455\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_a27a61728ed0fbc65de009286531a6e70}{string\_buffer}}[\mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}}++]\ =\ \textcolor{charliteral}{'\(\backslash\)\(\backslash\)'};}
+\DoxyCodeLine{00456\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_a27a61728ed0fbc65de009286531a6e70}{string\_buffer}}[\mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}}++]\ =\ \textcolor{charliteral}{'\(\backslash\)\(\backslash\)'};}
+\DoxyCodeLine{00457\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00458\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00459\ }
+\DoxyCodeLine{00460\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{default}:}
+\DoxyCodeLine{00461\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00462\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ escape\ control\ characters\ (0x00..0x1F)\ or,\ if}}
+\DoxyCodeLine{00463\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ ensure\_ascii\ parameter\ is\ used,\ non-\/ASCII\ characters}}
+\DoxyCodeLine{00464\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((\mbox{\hyperlink{classdetail_1_1serializer}{codepoint}}\ <=\ 0x1F)\ ||\ (\mbox{\hyperlink{classdetail_1_1serializer_a414071fcc39c97fa8e64455a222d8d08}{ensure\_ascii}}\ \&\&\ (\mbox{\hyperlink{classdetail_1_1serializer}{codepoint}}\ >=\ 0x7F)))}
+\DoxyCodeLine{00465\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00466\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1serializer}{codepoint}}\ <=\ 0xFFFF)}
+\DoxyCodeLine{00467\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00468\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ NOLINTNEXTLINE(cppcoreguidelines-\/pro-\/type-\/vararg,hicpp-\/vararg)}}
+\DoxyCodeLine{00469\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{void}\textcolor{keyword}{>}((\mbox{\hyperlink{classdetail_1_1serializer}{std::snprintf}})(\mbox{\hyperlink{classdetail_1_1serializer_a27a61728ed0fbc65de009286531a6e70}{string\_buffer}}.data()\ +\ \mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}},\ 7,\ \textcolor{stringliteral}{"{}\(\backslash\)\(\backslash\)u\%04x"{}},}
+\DoxyCodeLine{00470\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_cast<}\mbox{\hyperlink{classdetail_1_1serializer}{std::uint16\_t}}\textcolor{keyword}{>}(\mbox{\hyperlink{classdetail_1_1serializer}{codepoint}})));}
+\DoxyCodeLine{00471\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}}\ +=\ 6;}
+\DoxyCodeLine{00472\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00473\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00474\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00475\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ NOLINTNEXTLINE(cppcoreguidelines-\/pro-\/type-\/vararg,hicpp-\/vararg)}}
+\DoxyCodeLine{00476\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{void}\textcolor{keyword}{>}((\mbox{\hyperlink{classdetail_1_1serializer}{std::snprintf}})(\mbox{\hyperlink{classdetail_1_1serializer_a27a61728ed0fbc65de009286531a6e70}{string\_buffer}}.data()\ +\ \mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}},\ 13,\ \textcolor{stringliteral}{"{}\(\backslash\)\(\backslash\)u\%04x\(\backslash\)\(\backslash\)u\%04x"{}},}
+\DoxyCodeLine{00477\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_cast<}\mbox{\hyperlink{classdetail_1_1serializer}{std::uint16\_t}}\textcolor{keyword}{>}(0xD7C0u\ +\ (\mbox{\hyperlink{classdetail_1_1serializer}{codepoint}}\ >>\ 10u)),}
+\DoxyCodeLine{00478\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_cast<}\mbox{\hyperlink{classdetail_1_1serializer}{std::uint16\_t}}\textcolor{keyword}{>}(0xDC00u\ +\ (\mbox{\hyperlink{classdetail_1_1serializer}{codepoint}}\ \&\ 0x3FFu))));}
+\DoxyCodeLine{00479\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}}\ +=\ 12;}
+\DoxyCodeLine{00480\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00481\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00482\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00483\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00484\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ copy\ byte\ to\ buffer\ (all\ previous\ bytes}}
+\DoxyCodeLine{00485\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ been\ copied\ have\ in\ default\ case\ above)}}
+\DoxyCodeLine{00486\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_a27a61728ed0fbc65de009286531a6e70}{string\_buffer}}[\mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}}++]\ =\ \mbox{\hyperlink{classdetail_1_1serializer}{s}}[\mbox{\hyperlink{classdetail_1_1serializer}{i}}];}
+\DoxyCodeLine{00487\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00488\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00489\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00490\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00491\ }
+\DoxyCodeLine{00492\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ write\ buffer\ and\ reset\ index;\ there\ must\ be\ 13\ bytes}}
+\DoxyCodeLine{00493\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ left,\ as\ this\ is\ the\ maximal\ number\ of\ bytes\ to\ be}}
+\DoxyCodeLine{00494\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ written\ ("{}\(\backslash\)uxxxx\(\backslash\)uxxxx\(\backslash\)0"{})\ for\ one\ code\ point}}
+\DoxyCodeLine{00495\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1serializer_a27a61728ed0fbc65de009286531a6e70}{string\_buffer}}.size()\ -\/\ \mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}}\ <\ 13)}
+\DoxyCodeLine{00496\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00497\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\mbox{\hyperlink{classdetail_1_1serializer_a27a61728ed0fbc65de009286531a6e70}{string\_buffer}}.data(),\ \mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}});}
+\DoxyCodeLine{00498\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}}\ =\ 0;}
+\DoxyCodeLine{00499\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00500\ }
+\DoxyCodeLine{00501\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ remember\ the\ byte\ position\ of\ this\ accept}}
+\DoxyCodeLine{00502\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_a3c23eca4cc58a835a0a08ff580dcaae0}{bytes\_after\_last\_accept}}\ =\ \mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}};}
+\DoxyCodeLine{00503\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_a44a05646a5ac7caec54f97ba17cb893b}{undumped\_chars}}\ =\ 0;}
+\DoxyCodeLine{00504\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00505\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00506\ }
+\DoxyCodeLine{00507\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{classdetail_1_1serializer_a5d2ff388d1b974d55b4032a6226d5dbe}{UTF8\_REJECT}}:\ \ \textcolor{comment}{//\ decode\ found\ invalid\ UTF-\/8\ byte}}
+\DoxyCodeLine{00508\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00509\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{switch}\ (\mbox{\hyperlink{classdetail_1_1serializer_a79d25c7416dd71a0db8b10988ec360f7}{error\_handler}})}
+\DoxyCodeLine{00510\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00511\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{classdetail_1_1serializer}{error\_handler\_t::strict}}:}
+\DoxyCodeLine{00512\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00513\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{macro__scope_8hpp_a6c274f6db2e65c1b66c7d41b06ad690f}{JSON\_THROW}}(\mbox{\hyperlink{classdetail_1_1serializer}{type\_error::create}}(316,\ \mbox{\hyperlink{namespacedetail_a266fb3d4bf633ad6c506434cc91164da}{concat}}(\textcolor{stringliteral}{"{}invalid\ UTF-\/8\ byte\ at\ index\ "{}},\ \mbox{\hyperlink{classdetail_1_1serializer}{std::to\_string}}(\mbox{\hyperlink{classdetail_1_1serializer}{i}}),\ \textcolor{stringliteral}{"{}:\ 0x"{}},\ \mbox{\hyperlink{classdetail_1_1serializer}{hex\_bytes}}(\textcolor{keywordtype}{byte}\ |\ 0)),\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00514\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00515\ }
+\DoxyCodeLine{00516\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{classdetail_1_1serializer}{error\_handler\_t::ignore}}:}
+\DoxyCodeLine{00517\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{classdetail_1_1serializer}{error\_handler\_t::replace}}:}
+\DoxyCodeLine{00518\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00519\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ in\ case\ we\ saw\ this\ character\ the\ first\ time,\ we}}
+\DoxyCodeLine{00520\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ would\ like\ to\ read\ it\ again,\ because\ the\ byte}}
+\DoxyCodeLine{00521\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ may\ be\ OK\ for\ itself,\ but\ just\ not\ OK\ for\ the}}
+\DoxyCodeLine{00522\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ previous\ sequence}}
+\DoxyCodeLine{00523\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1serializer_a44a05646a5ac7caec54f97ba17cb893b}{undumped\_chars}}\ >\ 0)}
+\DoxyCodeLine{00524\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00525\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/-\/\mbox{\hyperlink{classdetail_1_1serializer}{i}};}
+\DoxyCodeLine{00526\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00527\ }
+\DoxyCodeLine{00528\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ reset\ length\ buffer\ to\ the\ last\ accepted\ index;}}
+\DoxyCodeLine{00529\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ thus\ removing/ignoring\ the\ invalid\ characters}}
+\DoxyCodeLine{00530\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}}\ =\ \mbox{\hyperlink{classdetail_1_1serializer_a3c23eca4cc58a835a0a08ff580dcaae0}{bytes\_after\_last\_accept}};}
+\DoxyCodeLine{00531\ }
+\DoxyCodeLine{00532\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1serializer_a79d25c7416dd71a0db8b10988ec360f7}{error\_handler}}\ ==\ \mbox{\hyperlink{classdetail_1_1serializer}{error\_handler\_t::replace}})}
+\DoxyCodeLine{00533\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00534\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ add\ a\ replacement\ character}}
+\DoxyCodeLine{00535\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1serializer_a414071fcc39c97fa8e64455a222d8d08}{ensure\_ascii}})}
+\DoxyCodeLine{00536\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00537\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_a27a61728ed0fbc65de009286531a6e70}{string\_buffer}}[\mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}}++]\ =\ \textcolor{charliteral}{'\(\backslash\)\(\backslash\)'};}
+\DoxyCodeLine{00538\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_a27a61728ed0fbc65de009286531a6e70}{string\_buffer}}[\mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}}++]\ =\ \textcolor{charliteral}{'u'};}
+\DoxyCodeLine{00539\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_a27a61728ed0fbc65de009286531a6e70}{string\_buffer}}[\mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}}++]\ =\ \textcolor{charliteral}{'f'};}
+\DoxyCodeLine{00540\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_a27a61728ed0fbc65de009286531a6e70}{string\_buffer}}[\mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}}++]\ =\ \textcolor{charliteral}{'f'};}
+\DoxyCodeLine{00541\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_a27a61728ed0fbc65de009286531a6e70}{string\_buffer}}[\mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}}++]\ =\ \textcolor{charliteral}{'f'};}
+\DoxyCodeLine{00542\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_a27a61728ed0fbc65de009286531a6e70}{string\_buffer}}[\mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}}++]\ =\ \textcolor{charliteral}{'d'};}
+\DoxyCodeLine{00543\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00544\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00545\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00546\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_a27a61728ed0fbc65de009286531a6e70}{string\_buffer}}[\mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}}++]\ =\ \mbox{\hyperlink{classdetail_1_1binary__writer_a2822d4a58bbb0dc2198686da430e8906}{detail::binary\_writer<BasicJsonType,\ char>::to\_char\_type}}(\textcolor{stringliteral}{'\(\backslash\)xEF'});}
+\DoxyCodeLine{00547\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_a27a61728ed0fbc65de009286531a6e70}{string\_buffer}}[\mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}}++]\ =\ \mbox{\hyperlink{classdetail_1_1binary__writer_a2822d4a58bbb0dc2198686da430e8906}{detail::binary\_writer<BasicJsonType,\ char>::to\_char\_type}}(\textcolor{stringliteral}{'\(\backslash\)xBF'});}
+\DoxyCodeLine{00548\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_a27a61728ed0fbc65de009286531a6e70}{string\_buffer}}[\mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}}++]\ =\ \mbox{\hyperlink{classdetail_1_1binary__writer_a2822d4a58bbb0dc2198686da430e8906}{detail::binary\_writer<BasicJsonType,\ char>::to\_char\_type}}(\textcolor{stringliteral}{'\(\backslash\)xBD'});}
+\DoxyCodeLine{00549\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00550\ }
+\DoxyCodeLine{00551\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ write\ buffer\ and\ reset\ index;\ there\ must\ be\ 13\ bytes}}
+\DoxyCodeLine{00552\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ left,\ as\ this\ is\ the\ maximal\ number\ of\ bytes\ to\ be}}
+\DoxyCodeLine{00553\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ written\ ("{}\(\backslash\)uxxxx\(\backslash\)uxxxx\(\backslash\)0"{})\ for\ one\ code\ point}}
+\DoxyCodeLine{00554\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1serializer_a27a61728ed0fbc65de009286531a6e70}{string\_buffer}}.size()\ -\/\ \mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}}\ <\ 13)}
+\DoxyCodeLine{00555\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00556\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\mbox{\hyperlink{classdetail_1_1serializer_a27a61728ed0fbc65de009286531a6e70}{string\_buffer}}.data(),\ \mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}});}
+\DoxyCodeLine{00557\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}}\ =\ 0;}
+\DoxyCodeLine{00558\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00559\ }
+\DoxyCodeLine{00560\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_a3c23eca4cc58a835a0a08ff580dcaae0}{bytes\_after\_last\_accept}}\ =\ \mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}};}
+\DoxyCodeLine{00561\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00562\ }
+\DoxyCodeLine{00563\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_a44a05646a5ac7caec54f97ba17cb893b}{undumped\_chars}}\ =\ 0;}
+\DoxyCodeLine{00564\ }
+\DoxyCodeLine{00565\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ continue\ processing\ the\ string}}
+\DoxyCodeLine{00566\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_a2db3d61cfc616f83763b6d4a03d0d772}{state}}\ =\ \mbox{\hyperlink{classdetail_1_1serializer_ae438db375240b68486babdd41798d0e7}{UTF8\_ACCEPT}};}
+\DoxyCodeLine{00567\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00568\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00569\ }
+\DoxyCodeLine{00570\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{default}:\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ LCOV\_EXCL\_LINE}}
+\DoxyCodeLine{00571\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{macro__scope_8hpp_a69f131cff49da1989667220173fbeae6}{JSON\_ASSERT}}(\textcolor{keyword}{false});\ \textcolor{comment}{//\ NOLINT(cert-\/dcl03-\/c,hicpp-\/static-\/assert,misc-\/static-\/assert)\ LCOV\_EXCL\_LINE}}
+\DoxyCodeLine{00572\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00573\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00574\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00575\ }
+\DoxyCodeLine{00576\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{default}:\ \ \textcolor{comment}{//\ decode\ found\ yet\ incomplete\ multibyte\ code\ point}}
+\DoxyCodeLine{00577\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00578\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{classdetail_1_1serializer_a414071fcc39c97fa8e64455a222d8d08}{ensure\_ascii}})}
+\DoxyCodeLine{00579\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00580\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ code\ point\ will\ not\ be\ escaped\ -\/\ copy\ byte\ to\ buffer}}
+\DoxyCodeLine{00581\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer_a27a61728ed0fbc65de009286531a6e70}{string\_buffer}}[\mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}}++]\ =\ \mbox{\hyperlink{classdetail_1_1serializer}{s}}[\mbox{\hyperlink{classdetail_1_1serializer}{i}}];}
+\DoxyCodeLine{00582\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00583\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ++\mbox{\hyperlink{classdetail_1_1serializer_a44a05646a5ac7caec54f97ba17cb893b}{undumped\_chars}};}
+\DoxyCodeLine{00584\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00585\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00586\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00587\ \ \ \ \ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{classdetail_1_1serializer_a167710da81ad08541c61bc5640d15688}\index{detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}!if@{if}}
+\index{if@{if}!detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}}
+\doxysubsubsection{\texorpdfstring{if()}{if()}}
+{\footnotesize\ttfamily \label{classdetail_1_1serializer_a167710da81ad08541c61bc5640d15688} 
+template$<$typename Basic\+Json\+Type$>$ \\
+\mbox{\hyperlink{classdetail_1_1serializer}{detail\+::serializer}}$<$ Basic\+Json\+Type $>$\+::if (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{hedley_8hpp_a355f2770653ff7bdd5c74b204b5a3ad0}{JSON\+\_\+\+HEDLEY\+\_\+\+LIKELY}}(\mbox{\hyperlink{classdetail_1_1serializer_a2db3d61cfc616f83763b6d4a03d0d772}{state}}==\mbox{\hyperlink{classdetail_1_1serializer_ae438db375240b68486babdd41798d0e7}{UTF8\+\_\+\+ACCEPT}})}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00591\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00592\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ write\ buffer}}
+\DoxyCodeLine{00593\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}}\ >\ 0)}
+\DoxyCodeLine{00594\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00595\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\mbox{\hyperlink{classdetail_1_1serializer_a27a61728ed0fbc65de009286531a6e70}{string\_buffer}}.data(),\ \mbox{\hyperlink{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}{bytes}});}
+\DoxyCodeLine{00596\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00597\ \ \ \ \ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{classdetail_1_1serializer_a603e3f19725d9703fe22e74a59be4a33}\index{detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classdetail_1_1serializer_a603e3f19725d9703fe22e74a59be4a33} 
+template$<$typename Basic\+Json\+Type$>$ \\
+\mbox{\hyperlink{classdetail_1_1serializer}{serializer}} \& \mbox{\hyperlink{classdetail_1_1serializer}{detail\+::serializer}}$<$ Basic\+Json\+Type $>$\+::operator= (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classdetail_1_1serializer}{serializer}}$<$ Basic\+Json\+Type $>$ \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+\Hypertarget{classdetail_1_1serializer_a9783d5ef7ff7234162e0253bbac50353}\index{detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classdetail_1_1serializer_a9783d5ef7ff7234162e0253bbac50353} 
+template$<$typename Basic\+Json\+Type$>$ \\
+\mbox{\hyperlink{classdetail_1_1serializer}{serializer}} \& \mbox{\hyperlink{classdetail_1_1serializer}{detail\+::serializer}}$<$ Basic\+Json\+Type $>$\+::operator= (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classdetail_1_1serializer}{serializer}}$<$ Basic\+Json\+Type $>$ \&\&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+
+
+\label{doc-variable-members}
+\Hypertarget{classdetail_1_1serializer_doc-variable-members}
+\doxysubsection{Documentação dos dados membro}
+\Hypertarget{classdetail_1_1serializer_aae0aca92f2f35e72aac9c7d22e01312b}\index{detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}!\_\_pad0\_\_@{\_\_pad0\_\_}}
+\index{\_\_pad0\_\_@{\_\_pad0\_\_}!detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}}
+\doxysubsubsection{\texorpdfstring{\_\_pad0\_\_}{\_\_pad0\_\_}}
+{\footnotesize\ttfamily \label{classdetail_1_1serializer_aae0aca92f2f35e72aac9c7d22e01312b} 
+template$<$typename Basic\+Json\+Type$>$ \\
+\mbox{\hyperlink{macro__scope_8hpp_a2cf645f34610e7f7d6e09ab88a2ab917}{JSON\+\_\+\+PRIVATE\+\_\+\+UNLESS\+\_\+\+TESTED}} \mbox{\hyperlink{classdetail_1_1serializer}{detail\+::serializer}}$<$ Basic\+Json\+Type $>$\+::\+\_\+\+\_\+pad0\+\_\+\+\_\+}
+
+\Hypertarget{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458}\index{detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}!bytes@{bytes}}
+\index{bytes@{bytes}!detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}}
+\doxysubsubsection{\texorpdfstring{bytes}{bytes}}
+{\footnotesize\ttfamily \label{classdetail_1_1serializer_ae08644483db303ce3d1580332ff0a458} 
+template$<$typename Basic\+Json\+Type$>$ \\
+\mbox{\hyperlink{namespacestd_a2a88bc267d8fe2228f9ef18e79d79268}{std\+::size\+\_\+t}} \mbox{\hyperlink{classdetail_1_1serializer}{detail\+::serializer}}$<$ Basic\+Json\+Type $>$\+::bytes = 0}
+
+\Hypertarget{classdetail_1_1serializer_a3c23eca4cc58a835a0a08ff580dcaae0}\index{detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}!bytes\_after\_last\_accept@{bytes\_after\_last\_accept}}
+\index{bytes\_after\_last\_accept@{bytes\_after\_last\_accept}!detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}}
+\doxysubsubsection{\texorpdfstring{bytes\_after\_last\_accept}{bytes\_after\_last\_accept}}
+{\footnotesize\ttfamily \label{classdetail_1_1serializer_a3c23eca4cc58a835a0a08ff580dcaae0} 
+template$<$typename Basic\+Json\+Type$>$ \\
+\mbox{\hyperlink{namespacestd_a2a88bc267d8fe2228f9ef18e79d79268}{std\+::size\+\_\+t}} \mbox{\hyperlink{classdetail_1_1serializer}{detail\+::serializer}}$<$ Basic\+Json\+Type $>$\+::bytes\+\_\+after\+\_\+last\+\_\+accept = 0}
+
+\Hypertarget{classdetail_1_1serializer_a5f01fcbf64cb1e5f36d8853ebcd96412}\index{detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}!decimal\_point@{decimal\_point}}
+\index{decimal\_point@{decimal\_point}!detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}}
+\doxysubsubsection{\texorpdfstring{decimal\_point}{decimal\_point}}
+{\footnotesize\ttfamily \label{classdetail_1_1serializer_a5f01fcbf64cb1e5f36d8853ebcd96412} 
+template$<$typename Basic\+Json\+Type$>$ \\
+const char \mbox{\hyperlink{classdetail_1_1serializer}{detail\+::serializer}}$<$ Basic\+Json\+Type $>$\+::decimal\+\_\+point = \textquotesingle{}\textbackslash{}0\textquotesingle{}}
+
+
+
+the locale\textquotesingle{}s decimal point character 
+
+\Hypertarget{classdetail_1_1serializer_a1cef7f1e504d729887dc828910497cd2}\index{detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}!else@{else}}
+\index{else@{else}!detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}}
+\doxysubsubsection{\texorpdfstring{else}{else}}
+{\footnotesize\ttfamily \label{classdetail_1_1serializer_a1cef7f1e504d729887dc828910497cd2} 
+template$<$typename Basic\+Json\+Type$>$ \\
+\mbox{\hyperlink{classdetail_1_1serializer}{detail\+::serializer}}$<$ Basic\+Json\+Type $>$\+::else}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00599\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00600\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ we\ finish\ reading,\ but\ do\ not\ accept:\ string\ was\ incomplete}}
+\DoxyCodeLine{00601\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{switch}\ (\mbox{\hyperlink{classdetail_1_1serializer_a79d25c7416dd71a0db8b10988ec360f7}{error\_handler}})}
+\DoxyCodeLine{00602\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00603\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{classdetail_1_1serializer}{error\_handler\_t::strict}}:}
+\DoxyCodeLine{00604\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00605\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{macro__scope_8hpp_a6c274f6db2e65c1b66c7d41b06ad690f}{JSON\_THROW}}(\mbox{\hyperlink{classdetail_1_1serializer}{type\_error::create}}(316,\ \mbox{\hyperlink{namespacedetail_a266fb3d4bf633ad6c506434cc91164da}{concat}}(\textcolor{stringliteral}{"{}incomplete\ UTF-\/8\ string;\ last\ byte:\ 0x"{}},\ \mbox{\hyperlink{classdetail_1_1serializer}{hex\_bytes}}(\textcolor{keyword}{static\_cast<}\mbox{\hyperlink{classdetail_1_1serializer}{std::uint8\_t}}\textcolor{keyword}{>}(\mbox{\hyperlink{classdetail_1_1serializer}{s}}.back()\ |\ 0))),\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00606\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00607\ }
+\DoxyCodeLine{00608\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{classdetail_1_1serializer}{error\_handler\_t::ignore}}:}
+\DoxyCodeLine{00609\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00610\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ write\ all\ accepted\ bytes}}
+\DoxyCodeLine{00611\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\mbox{\hyperlink{classdetail_1_1serializer_a27a61728ed0fbc65de009286531a6e70}{string\_buffer}}.data(),\ \mbox{\hyperlink{classdetail_1_1serializer_a3c23eca4cc58a835a0a08ff580dcaae0}{bytes\_after\_last\_accept}});}
+\DoxyCodeLine{00612\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00613\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00614\ }
+\DoxyCodeLine{00615\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{classdetail_1_1serializer}{error\_handler\_t::replace}}:}
+\DoxyCodeLine{00616\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00617\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ write\ all\ accepted\ bytes}}
+\DoxyCodeLine{00618\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\mbox{\hyperlink{classdetail_1_1serializer_a27a61728ed0fbc65de009286531a6e70}{string\_buffer}}.data(),\ \mbox{\hyperlink{classdetail_1_1serializer_a3c23eca4cc58a835a0a08ff580dcaae0}{bytes\_after\_last\_accept}});}
+\DoxyCodeLine{00619\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ add\ a\ replacement\ character}}
+\DoxyCodeLine{00620\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1serializer_a414071fcc39c97fa8e64455a222d8d08}{ensure\_ascii}})}
+\DoxyCodeLine{00621\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00622\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\textcolor{stringliteral}{"{}\(\backslash\)\(\backslash\)ufffd"{}},\ 6);}
+\DoxyCodeLine{00623\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00624\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00625\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00626\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{o}}-\/>write\_characters(\textcolor{stringliteral}{"{}\(\backslash\)xEF\(\backslash\)xBF\(\backslash\)xBD"{}},\ 3);}
+\DoxyCodeLine{00627\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00628\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00629\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00630\ }
+\DoxyCodeLine{00631\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{default}:\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ LCOV\_EXCL\_LINE}}
+\DoxyCodeLine{00632\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{macro__scope_8hpp_a69f131cff49da1989667220173fbeae6}{JSON\_ASSERT}}(\textcolor{keyword}{false});\ \textcolor{comment}{//\ NOLINT(cert-\/dcl03-\/c,hicpp-\/static-\/assert,misc-\/static-\/assert)\ LCOV\_EXCL\_LINE}}
+\DoxyCodeLine{00633\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00634\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00635\ \ \ \ \ \}}
+\DoxyCodeLine{00636\ }
+\DoxyCodeLine{00637\ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00646\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classdetail_1_1serializer}{count\_digits}}(\mbox{\hyperlink{classdetail_1_1serializer_a3a55fb2d953e0e60a673d3db320c2177}{number\_unsigned\_t}}\ \mbox{\hyperlink{classdetail_1_1serializer}{x}})\ \textcolor{keyword}{noexcept}}
+\DoxyCodeLine{00647\ \ \ \ \ \{}
+\DoxyCodeLine{00648\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classdetail_1_1serializer}{n\_digits}}\ =\ 1;}
+\DoxyCodeLine{00649\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (;;)}
+\DoxyCodeLine{00650\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00651\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1serializer}{x}}\ <\ 10)}
+\DoxyCodeLine{00652\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00653\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classdetail_1_1serializer}{n\_digits}};}
+\DoxyCodeLine{00654\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00655\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1serializer}{x}}\ <\ 100)}
+\DoxyCodeLine{00656\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00657\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classdetail_1_1serializer}{n\_digits}}\ +\ 1;}
+\DoxyCodeLine{00658\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00659\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1serializer}{x}}\ <\ 1000)}
+\DoxyCodeLine{00660\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00661\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classdetail_1_1serializer}{n\_digits}}\ +\ 2;}
+\DoxyCodeLine{00662\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00663\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1serializer}{x}}\ <\ 10000)}
+\DoxyCodeLine{00664\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00665\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classdetail_1_1serializer}{n\_digits}}\ +\ 3;}
+\DoxyCodeLine{00666\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00667\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{x}}\ =\ \mbox{\hyperlink{classdetail_1_1serializer}{x}}\ /\ 10000u;}
+\DoxyCodeLine{00668\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{n\_digits}}\ +=\ 4;}
+\DoxyCodeLine{00669\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00670\ \ \ \ \ \}}
+\DoxyCodeLine{00671\ }
+\DoxyCodeLine{00677\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{classdetail_1_1serializer}{std::string}}\ \mbox{\hyperlink{classdetail_1_1serializer}{hex\_bytes}}(\mbox{\hyperlink{classdetail_1_1serializer}{std::uint8\_t}}\ \textcolor{keywordtype}{byte})}
+\DoxyCodeLine{00678\ \ \ \ \ \{}
+\DoxyCodeLine{00679\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{std::string}}\ \mbox{\hyperlink{classdetail_1_1serializer}{result}}\ =\ \textcolor{stringliteral}{"{}FF"{}};}
+\DoxyCodeLine{00680\ \ \ \ \ \ \ \ \ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{classdetail_1_1serializer}{nibble\_to\_hex}}\ =\ \textcolor{stringliteral}{"{}0123456789ABCDEF"{}};}
+\DoxyCodeLine{00681\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{result}}[0]\ =\ \mbox{\hyperlink{classdetail_1_1serializer}{nibble\_to\_hex}}[\textcolor{keywordtype}{byte}\ /\ 16];}
+\DoxyCodeLine{00682\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{result}}[1]\ =\ \mbox{\hyperlink{classdetail_1_1serializer}{nibble\_to\_hex}}[\textcolor{keywordtype}{byte}\ \%\ 16];}
+\DoxyCodeLine{00683\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classdetail_1_1serializer}{result}};}
+\DoxyCodeLine{00684\ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{classdetail_1_1serializer_a77f1e3cc414fd8d40d080463cbec4937}\index{detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}!enable\_if\_t$<$ std::is\_signed$<$ NumberType $>$::value, int $>$@{enable\_if\_t$<$ std::is\_signed$<$ NumberType $>$::value, int $>$}}
+\index{enable\_if\_t$<$ std::is\_signed$<$ NumberType $>$::value, int $>$@{enable\_if\_t$<$ std::is\_signed$<$ NumberType $>$::value, int $>$}!detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}}
+\doxysubsubsection{\texorpdfstring{enable\_if\_t$<$ std::is\_signed$<$ NumberType $>$::value, int $>$}{enable\_if\_t< std::is\_signed< NumberType >::value, int >}}
+{\footnotesize\ttfamily \label{classdetail_1_1serializer_a77f1e3cc414fd8d40d080463cbec4937} 
+template$<$typename Basic\+Json\+Type$>$ \\
+\mbox{\hyperlink{classdetail_1_1serializer}{detail\+::serializer}}$<$ Basic\+Json\+Type $>$\mbox{\hyperlink{namespacedetail_a469b9c0b78404c24509a221801bc4c26}{\+::enable\+\_\+if\+\_\+t}}$<$ std\+::is\+\_\+signed$<$ Number\+Type $>$\mbox{\hyperlink{namespacedetail_a6334559c220a676ac4b953ea342f85ce}{\+::value}}, int $>$}
+
+{\bfseries Valor inicial\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=\ 0>}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordtype}{bool}\ is\_negative\_number(NumberType\ x)}
+\DoxyCodeLine{\ \ \ \ \{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ x\ <\ 0;}
+\DoxyCodeLine{\ \ \ \ \}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \textcolor{keyword}{template}\ <\ \textcolor{keyword}{typename}\ NumberType}
+
+\end{DoxyCode}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00689\ \ \ \ \ \{}
+\DoxyCodeLine{00690\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classdetail_1_1serializer}{x}}\ <\ 0;}
+\DoxyCodeLine{00691\ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{classdetail_1_1serializer_a8cf05f60b14398d7ef350c41d4150349}\index{detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}!enable\_if\_t$<$ std::is\_unsigned$<$ NumberType $>$::value, int $>$@{enable\_if\_t$<$ std::is\_unsigned$<$ NumberType $>$::value, int $>$}}
+\index{enable\_if\_t$<$ std::is\_unsigned$<$ NumberType $>$::value, int $>$@{enable\_if\_t$<$ std::is\_unsigned$<$ NumberType $>$::value, int $>$}!detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}}
+\doxysubsubsection{\texorpdfstring{enable\_if\_t$<$ std::is\_unsigned$<$ NumberType $>$::value, int $>$}{enable\_if\_t< std::is\_unsigned< NumberType >::value, int >}}
+{\footnotesize\ttfamily \label{classdetail_1_1serializer_a8cf05f60b14398d7ef350c41d4150349} 
+template$<$typename Basic\+Json\+Type$>$ \\
+\mbox{\hyperlink{classdetail_1_1serializer}{detail\+::serializer}}$<$ Basic\+Json\+Type $>$\mbox{\hyperlink{namespacedetail_a469b9c0b78404c24509a221801bc4c26}{\+::enable\+\_\+if\+\_\+t}}$<$ std\+::is\+\_\+unsigned$<$ Number\+Type $>$\mbox{\hyperlink{namespacedetail_a6334559c220a676ac4b953ea342f85ce}{\+::value}}, int $>$}
+
+{\bfseries Valor inicial\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=\ 0\ >}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordtype}{bool}\ is\_negative\_number(NumberType\ )}
+\DoxyCodeLine{\ \ \ \ \{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\ \ \ \ \}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ }
+\DoxyCodeLine{\ \ \ \ \textcolor{keyword}{template}\ <\ \textcolor{keyword}{typename}\ NumberType}
+
+\end{DoxyCode}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00695\ \ \ \ \ \{}
+\DoxyCodeLine{00696\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00697\ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{classdetail_1_1serializer_a414071fcc39c97fa8e64455a222d8d08}\index{detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}!ensure\_ascii@{ensure\_ascii}}
+\index{ensure\_ascii@{ensure\_ascii}!detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}}
+\doxysubsubsection{\texorpdfstring{ensure\_ascii}{ensure\_ascii}}
+{\footnotesize\ttfamily \label{classdetail_1_1serializer_a414071fcc39c97fa8e64455a222d8d08} 
+template$<$typename Basic\+Json\+Type$>$ \\
+\mbox{\hyperlink{macro__scope_8hpp_a2cf645f34610e7f7d6e09ab88a2ab917}{JSON\+\_\+\+PRIVATE\+\_\+\+UNLESS\+\_\+\+TESTED}} const bool \mbox{\hyperlink{classdetail_1_1serializer}{detail\+::serializer}}$<$ Basic\+Json\+Type $>$\+::ensure\+\_\+ascii}
+
+{\bfseries Valor inicial\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ std::uint32\_t\ codepoint\{\}}
+
+\end{DoxyCode}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00392\ \ \ \ \ \{}
+\DoxyCodeLine{00393\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1serializer}{std::uint32\_t}}\ \mbox{\hyperlink{classdetail_1_1serializer}{codepoint}}\{\};}
+
+\end{DoxyCode}
+\Hypertarget{classdetail_1_1serializer_a79d25c7416dd71a0db8b10988ec360f7}\index{detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}!error\_handler@{error\_handler}}
+\index{error\_handler@{error\_handler}!detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}}
+\doxysubsubsection{\texorpdfstring{error\_handler}{error\_handler}}
+{\footnotesize\ttfamily \label{classdetail_1_1serializer_a79d25c7416dd71a0db8b10988ec360f7} 
+template$<$typename Basic\+Json\+Type$>$ \\
+const \mbox{\hyperlink{namespacedetail_abe7cfa1fd8fa706ff4392bff9d1a8298}{error\+\_\+handler\+\_\+t}} \mbox{\hyperlink{classdetail_1_1serializer}{detail\+::serializer}}$<$ Basic\+Json\+Type $>$\+::error\+\_\+handler}
+
+
+
+error\+\_\+handler how to react on decoding errors 
+
+\Hypertarget{classdetail_1_1serializer_acf6f783e3299d8b18ce4b5d9746f39f6}\index{detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}!indent\_char@{indent\_char}}
+\index{indent\_char@{indent\_char}!detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}}
+\doxysubsubsection{\texorpdfstring{indent\_char}{indent\_char}}
+{\footnotesize\ttfamily \label{classdetail_1_1serializer_acf6f783e3299d8b18ce4b5d9746f39f6} 
+template$<$typename Basic\+Json\+Type$>$ \\
+const char \mbox{\hyperlink{classdetail_1_1serializer}{detail\+::serializer}}$<$ Basic\+Json\+Type $>$\+::indent\+\_\+char}
+
+
+
+the indentation character 
+
+\Hypertarget{classdetail_1_1serializer_a7f6f1d36859514ab42984deb28d2521e}\index{detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}!indent\_string@{indent\_string}}
+\index{indent\_string@{indent\_string}!detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}}
+\doxysubsubsection{\texorpdfstring{indent\_string}{indent\_string}}
+{\footnotesize\ttfamily \label{classdetail_1_1serializer_a7f6f1d36859514ab42984deb28d2521e} 
+template$<$typename Basic\+Json\+Type$>$ \\
+\mbox{\hyperlink{classdetail_1_1serializer_aac47594d3c641fbde34f97badb149be2}{string\+\_\+t}} \mbox{\hyperlink{classdetail_1_1serializer}{detail\+::serializer}}$<$ Basic\+Json\+Type $>$\+::indent\+\_\+string}
+
+
+
+the indentation string 
+
+\Hypertarget{classdetail_1_1serializer_a80ca90565eec446d377ab65a023297ab}\index{detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}!loc@{loc}}
+\index{loc@{loc}!detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}}
+\doxysubsubsection{\texorpdfstring{loc}{loc}}
+{\footnotesize\ttfamily \label{classdetail_1_1serializer_a80ca90565eec446d377ab65a023297ab} 
+template$<$typename Basic\+Json\+Type$>$ \\
+const std\+::lconv\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classdetail_1_1serializer}{detail\+::serializer}}$<$ Basic\+Json\+Type $>$\+::loc = nullptr}
+
+
+
+the locale 
+
+\Hypertarget{classdetail_1_1serializer_ace18a55b8304310fee309d31e54a3e27}\index{detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}!number\_buffer@{number\_buffer}}
+\index{number\_buffer@{number\_buffer}!detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}}
+\doxysubsubsection{\texorpdfstring{number\_buffer}{number\_buffer}}
+{\footnotesize\ttfamily \label{classdetail_1_1serializer_ace18a55b8304310fee309d31e54a3e27} 
+template$<$typename Basic\+Json\+Type$>$ \\
+std\+::array$<$char, 64$>$ \mbox{\hyperlink{classdetail_1_1serializer}{detail\+::serializer}}$<$ Basic\+Json\+Type $>$\+::number\+\_\+buffer \{\{\}\}}
+
+
+
+a (hopefully) large enough character buffer 
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00966\ \{\{\}\};}
+
+\end{DoxyCode}
+\Hypertarget{classdetail_1_1serializer_a2db3d61cfc616f83763b6d4a03d0d772}\index{detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}!state@{state}}
+\index{state@{state}!detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}}
+\doxysubsubsection{\texorpdfstring{state}{state}}
+{\footnotesize\ttfamily \label{classdetail_1_1serializer_a2db3d61cfc616f83763b6d4a03d0d772} 
+template$<$typename Basic\+Json\+Type$>$ \\
+std\+::uint8\+\_\+t \mbox{\hyperlink{classdetail_1_1serializer}{detail\+::serializer}}$<$ Basic\+Json\+Type $>$\+::state = \mbox{\hyperlink{classdetail_1_1serializer_ae438db375240b68486babdd41798d0e7}{UTF8\+\_\+\+ACCEPT}}}
+
+\Hypertarget{classdetail_1_1serializer_a27a61728ed0fbc65de009286531a6e70}\index{detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}!string\_buffer@{string\_buffer}}
+\index{string\_buffer@{string\_buffer}!detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}}
+\doxysubsubsection{\texorpdfstring{string\_buffer}{string\_buffer}}
+{\footnotesize\ttfamily \label{classdetail_1_1serializer_a27a61728ed0fbc65de009286531a6e70} 
+template$<$typename Basic\+Json\+Type$>$ \\
+std\+::array$<$char, 512$>$ \mbox{\hyperlink{classdetail_1_1serializer}{detail\+::serializer}}$<$ Basic\+Json\+Type $>$\+::string\+\_\+buffer \{\{\}\}}
+
+
+
+string buffer 
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00976\ \{\{\}\};}
+
+\end{DoxyCode}
+\Hypertarget{classdetail_1_1serializer_a5b75b99511362e4e5d011c8a961e96bb}\index{detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}!thousands\_sep@{thousands\_sep}}
+\index{thousands\_sep@{thousands\_sep}!detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}}
+\doxysubsubsection{\texorpdfstring{thousands\_sep}{thousands\_sep}}
+{\footnotesize\ttfamily \label{classdetail_1_1serializer_a5b75b99511362e4e5d011c8a961e96bb} 
+template$<$typename Basic\+Json\+Type$>$ \\
+const char \mbox{\hyperlink{classdetail_1_1serializer}{detail\+::serializer}}$<$ Basic\+Json\+Type $>$\+::thousands\+\_\+sep = \textquotesingle{}\textbackslash{}0\textquotesingle{}}
+
+
+
+the locale\textquotesingle{}s thousand separator character 
+
+\Hypertarget{classdetail_1_1serializer_a44a05646a5ac7caec54f97ba17cb893b}\index{detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}!undumped\_chars@{undumped\_chars}}
+\index{undumped\_chars@{undumped\_chars}!detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}}
+\doxysubsubsection{\texorpdfstring{undumped\_chars}{undumped\_chars}}
+{\footnotesize\ttfamily \label{classdetail_1_1serializer_a44a05646a5ac7caec54f97ba17cb893b} 
+template$<$typename Basic\+Json\+Type$>$ \\
+\mbox{\hyperlink{namespacestd_a2a88bc267d8fe2228f9ef18e79d79268}{std\+::size\+\_\+t}} \mbox{\hyperlink{classdetail_1_1serializer}{detail\+::serializer}}$<$ Basic\+Json\+Type $>$\+::undumped\+\_\+chars = 0}
+
+\Hypertarget{classdetail_1_1serializer_ae438db375240b68486babdd41798d0e7}\index{detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}!UTF8\_ACCEPT@{UTF8\_ACCEPT}}
+\index{UTF8\_ACCEPT@{UTF8\_ACCEPT}!detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}}
+\doxysubsubsection{\texorpdfstring{UTF8\_ACCEPT}{UTF8\_ACCEPT}}
+{\footnotesize\ttfamily \label{classdetail_1_1serializer_ae438db375240b68486babdd41798d0e7} 
+template$<$typename Basic\+Json\+Type$>$ \\
+std\+::uint8\+\_\+t \mbox{\hyperlink{classdetail_1_1serializer}{detail\+::serializer}}$<$ Basic\+Json\+Type $>$\+::\+UTF8\+\_\+\+ACCEPT = 0\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}, {\ttfamily [private]}}
+
+\Hypertarget{classdetail_1_1serializer_a5d2ff388d1b974d55b4032a6226d5dbe}\index{detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}!UTF8\_REJECT@{UTF8\_REJECT}}
+\index{UTF8\_REJECT@{UTF8\_REJECT}!detail::serializer$<$ BasicJsonType $>$@{detail::serializer$<$ BasicJsonType $>$}}
+\doxysubsubsection{\texorpdfstring{UTF8\_REJECT}{UTF8\_REJECT}}
+{\footnotesize\ttfamily \label{classdetail_1_1serializer_a5d2ff388d1b974d55b4032a6226d5dbe} 
+template$<$typename Basic\+Json\+Type$>$ \\
+std\+::uint8\+\_\+t \mbox{\hyperlink{classdetail_1_1serializer}{detail\+::serializer}}$<$ Basic\+Json\+Type $>$\+::\+UTF8\+\_\+\+REJECT = 1\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}, {\ttfamily [private]}}
+
+
+
+A documentação para esta classe foi gerada a partir do seguinte ficheiro\+:\begin{DoxyCompactItemize}
+\item 
+include/nlohmann/detail/output/\mbox{\hyperlink{serializer_8hpp}{serializer.\+hpp}}\end{DoxyCompactItemize}

@@ -1,0 +1,48 @@
+\doxysection{Referência ao namespace detail\+::impl}
+\hypertarget{namespacedetail_1_1impl}{}\label{namespacedetail_1_1impl}\index{detail::impl@{detail::impl}}
+\doxysubsubsection*{Funções}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename T$>$ }\\constexpr bool \mbox{\hyperlink{namespacedetail_1_1impl_ac7d52b8817f5a5d4147a8b39dc31a8f1}{is\+\_\+c\+\_\+string}} ()
+\item 
+{\footnotesize template$<$typename T$>$ }\\constexpr bool \mbox{\hyperlink{namespacedetail_1_1impl_a4d80d22e33fe18699115e86773075879}{is\+\_\+transparent}} ()
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{namespacedetail_1_1impl_doc-func-members}
+\doxysubsection{Documentação das funções}
+\Hypertarget{namespacedetail_1_1impl_ac7d52b8817f5a5d4147a8b39dc31a8f1}\index{detail::impl@{detail::impl}!is\_c\_string@{is\_c\_string}}
+\index{is\_c\_string@{is\_c\_string}!detail::impl@{detail::impl}}
+\doxysubsubsection{\texorpdfstring{is\_c\_string()}{is\_c\_string()}}
+{\footnotesize\ttfamily \label{namespacedetail_1_1impl_ac7d52b8817f5a5d4147a8b39dc31a8f1} 
+template$<$typename T$>$ \\
+bool detail\+::impl\+::is\+\_\+c\+\_\+string (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00795\ \{}
+\DoxyCodeLine{00796\ \ \ \ \ \textcolor{keyword}{using\ }TUnExt\ =\ \textcolor{keyword}{typename}\ std::remove\_extent<T>::type;}
+\DoxyCodeLine{00797\ \ \ \ \ \textcolor{keyword}{using\ }TUnCVExt\ =\ \textcolor{keyword}{typename}\ std::remove\_cv<TUnExt>::type;}
+\DoxyCodeLine{00798\ \ \ \ \ \textcolor{keyword}{using\ }TUnPtr\ =\ \textcolor{keyword}{typename}\ std::remove\_pointer<T>::type;}
+\DoxyCodeLine{00799\ \ \ \ \ \textcolor{keyword}{using\ }TUnCVPtr\ =\ \textcolor{keyword}{typename}\ std::remove\_cv<TUnPtr>::type;}
+\DoxyCodeLine{00800\ \ \ \ \ \textcolor{keywordflow}{return}}
+\DoxyCodeLine{00801\ \ \ \ \ \ \ \ \ (std::is\_array<T>::value\ \&\&\ std::is\_same<TUnCVExt,\ char>::value)}
+\DoxyCodeLine{00802\ \ \ \ \ \ \ \ \ ||\ (std::is\_pointer<T>::value\ \&\&\ std::is\_same<TUnCVPtr,\ char>::value);}
+\DoxyCodeLine{00803\ \}}
+
+\end{DoxyCode}
+\Hypertarget{namespacedetail_1_1impl_a4d80d22e33fe18699115e86773075879}\index{detail::impl@{detail::impl}!is\_transparent@{is\_transparent}}
+\index{is\_transparent@{is\_transparent}!detail::impl@{detail::impl}}
+\doxysubsubsection{\texorpdfstring{is\_transparent()}{is\_transparent()}}
+{\footnotesize\ttfamily \label{namespacedetail_1_1impl_a4d80d22e33fe18699115e86773075879} 
+template$<$typename T$>$ \\
+bool detail\+::impl\+::is\+\_\+transparent (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00823\ \{}
+\DoxyCodeLine{00824\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{namespacedetail_a49d7b031250e4de6b66d0f72771c2073}{is\_detected<detect\_is\_transparent,\ T>::value}};}
+\DoxyCodeLine{00825\ \}}
+
+\end{DoxyCode}

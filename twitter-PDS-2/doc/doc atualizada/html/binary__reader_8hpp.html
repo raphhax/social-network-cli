@@ -1,0 +1,211 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Twitter PDS2: Referência ao ficheiro include/nlohmann/detail/input/binary_reader.hpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Twitter PDS2<span id="projectnumber">&#160;2.0</span>
+   </div>
+   <div id="projectbrief">trabalho pds2</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.14.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Localizar',false);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrada</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li><li class="navelem"><a href="dir_fa316d1ecd71465cbeab17f4208e6946.html">nlohmann</a></li><li class="navelem"><a href="dir_2b6972d6a6c3e784631d329d2725fa49.html">detail</a></li><li class="navelem"><a href="dir_a9a007a32e58d75fcc663c8040a6eae9.html">input</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div id="doc-content">
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Componentes</a> &#124;
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#define-members">Macros</a> &#124;
+<a href="#enum-members">Enumerações</a> &#124;
+<a href="#func-members">Funções</a> &#124;
+<a href="#var-members">Variáveis</a>  </div>
+  <div class="headertitle"><div class="title">Referência ao ficheiro binary_reader.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;array&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;cstddef&gt;</code><br />
+<code>#include &lt;cstdint&gt;</code><br />
+<code>#include &lt;cstdio&gt;</code><br />
+<code>#include &lt;cstring&gt;</code><br />
+<code>#include &lt;iterator&gt;</code><br />
+<code>#include &lt;limits&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;utility&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+<code>#include &lt;<a class="el" href="exceptions_8hpp_source.html">nlohmann/detail/exceptions.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="input__adapters_8hpp_source.html">nlohmann/detail/input/input_adapters.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="json__sax_8hpp_source.html">nlohmann/detail/input/json_sax.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="lexer_8hpp_source.html">nlohmann/detail/input/lexer.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="macro__scope_8hpp_source.html">nlohmann/detail/macro_scope.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="is__sax_8hpp_source.html">nlohmann/detail/meta/is_sax.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="type__traits_8hpp_source.html">nlohmann/detail/meta/type_traits.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="string__concat_8hpp_source.html">nlohmann/detail/string_concat.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="value__t_8hpp_source.html">nlohmann/detail/value_t.hpp</a>&gt;</code><br />
+</div>
+<p><a href="binary__reader_8hpp_source.html">Ir para o código fonte deste ficheiro.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Componentes</h2></td></tr>
+<tr class="memitem:detail_3A_3Abinary_5Freader_3C_20BasicJsonType_2C_20InputAdapterType_2C_20SAX_20_3E" id="r_detail_3A_3Abinary_5Freader_3C_20BasicJsonType_2C_20InputAdapterType_2C_20SAX_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdetail_1_1binary__reader.html">detail::binary_reader&lt; BasicJsonType, InputAdapterType, SAX &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">deserialization of CBOR, MessagePack, and UBJSON values  <a href="classdetail_1_1binary__reader.html#details">Mais...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:detail" id="r_detail"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedetail.html">detail</a></td></tr>
+<tr class="memdesc:namespacedetail"><td class="mdescLeft">&#160;</td><td class="mdescRight">detail namespace with internal helper functions <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:acf48f92e1e7b4be17e32305ee7a54a5d" id="r_acf48f92e1e7b4be17e32305ee7a54a5d"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acf48f92e1e7b4be17e32305ee7a54a5d">JSON_BINARY_READER_MAKE_BJD_OPTIMIZED_TYPE_MARKERS_</a>&#160;&#160;&#160;    make_array&lt;char_int_type&gt;('F', 'H', 'N', 'S', 'T', 'Z', '[', '{')</td></tr>
+<tr class="memitem:a940e58c0554a36eb89b8c12804431700" id="r_a940e58c0554a36eb89b8c12804431700"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a940e58c0554a36eb89b8c12804431700">JSON_BINARY_READER_MAKE_BJD_TYPES_MAP_</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerações</h2></td></tr>
+<tr class="memitem:a7c070b2bf3d61e3d8b8013f6fb18d592" id="r_a7c070b2bf3d61e3d8b8013f6fb18d592"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedetail.html#a7c070b2bf3d61e3d8b8013f6fb18d592">detail::cbor_tag_handler_t</a> { <a class="el" href="namespacedetail.html#a7c070b2bf3d61e3d8b8013f6fb18d592acb5e100e5a9a3e7f6d1fd97512215282">detail::error</a>
+, <a class="el" href="namespacedetail.html#a7c070b2bf3d61e3d8b8013f6fb18d592a567bc1d268f135496de3d5b946b691f3">detail::ignore</a>
+, <a class="el" href="namespacedetail.html#a7c070b2bf3d61e3d8b8013f6fb18d592a8cd892b7b97ef9489ae4479d3f4ef0fc">detail::store</a>
+ }</td></tr>
+<tr class="memdesc:a7c070b2bf3d61e3d8b8013f6fb18d592"><td class="mdescLeft">&#160;</td><td class="mdescRight">how to treat CBOR tags  <a href="namespacedetail.html#a7c070b2bf3d61e3d8b8013f6fb18d592">Mais...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funções</h2></td></tr>
+<tr class="memitem:a7afa6a4fb43d64d557e25cf099d8e20d" id="r_a7afa6a4fb43d64d557e25cf099d8e20d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedetail.html#a7afa6a4fb43d64d557e25cf099d8e20d">detail::little_endianness</a> (int num=1) noexcept</td></tr>
+<tr class="memdesc:a7afa6a4fb43d64d557e25cf099d8e20d"><td class="mdescLeft">&#160;</td><td class="mdescRight">determine system byte order  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variáveis</h2></td></tr>
+<tr class="memitem:a9151e99da8f015f0b1efb9f05e218ea0" id="r_a9151e99da8f015f0b1efb9f05e218ea0"><td class="memTemplParams" colspan="2">template&lt;typename BasicJsonType, typename InputAdapterType, typename SAX&gt; </td></tr>
+<tr class="memitem:a9151e99da8f015f0b1efb9f05e218ea0 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="namespacestd.html#a2a88bc267d8fe2228f9ef18e79d79268">std::size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedetail.html#a9151e99da8f015f0b1efb9f05e218ea0">detail::binary_reader&lt; BasicJsonType, InputAdapterType, SAX &gt;::npos</a></td></tr>
+</table>
+<a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Documentação das macros</h2>
+<a id="acf48f92e1e7b4be17e32305ee7a54a5d" name="acf48f92e1e7b4be17e32305ee7a54a5d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf48f92e1e7b4be17e32305ee7a54a5d">&#9670;&#160;</a></span>JSON_BINARY_READER_MAKE_BJD_OPTIMIZED_TYPE_MARKERS_</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define JSON_BINARY_READER_MAKE_BJD_OPTIMIZED_TYPE_MARKERS_&#160;&#160;&#160;    make_array&lt;char_int_type&gt;('F', 'H', 'N', 'S', 'T', 'Z', '[', '{')</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="fragment"><div class="line"><span class="lineno"> 3042</span><span class="preprocessor">#define JSON_BINARY_READER_MAKE_BJD_OPTIMIZED_TYPE_MARKERS_ \</span></div>
+<div class="line"><span class="lineno"> 3043</span><span class="preprocessor">    make_array&lt;char_int_type&gt;(&#39;F&#39;, &#39;H&#39;, &#39;N&#39;, &#39;S&#39;, &#39;T&#39;, &#39;Z&#39;, &#39;[&#39;, &#39;{&#39;)</span></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a940e58c0554a36eb89b8c12804431700" name="a940e58c0554a36eb89b8c12804431700"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a940e58c0554a36eb89b8c12804431700">&#9670;&#160;</a></span>JSON_BINARY_READER_MAKE_BJD_TYPES_MAP_</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define JSON_BINARY_READER_MAKE_BJD_TYPES_MAP_</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valor:</b><div class="fragment"><div class="line">    make_array&lt;bjd_type&gt;(                      \</div>
+<div class="line">    bjd_type{<span class="charliteral">&#39;B&#39;</span>, <span class="stringliteral">&quot;byte&quot;</span>},                     \</div>
+<div class="line">    bjd_type{<span class="charliteral">&#39;C&#39;</span>, <span class="stringliteral">&quot;char&quot;</span>},                     \</div>
+<div class="line">    bjd_type{<span class="charliteral">&#39;D&#39;</span>, <span class="stringliteral">&quot;double&quot;</span>},                   \</div>
+<div class="line">    bjd_type{<span class="charliteral">&#39;I&#39;</span>, <span class="stringliteral">&quot;int16&quot;</span>},                    \</div>
+<div class="line">    bjd_type{<span class="charliteral">&#39;L&#39;</span>, <span class="stringliteral">&quot;int64&quot;</span>},                    \</div>
+<div class="line">    bjd_type{<span class="charliteral">&#39;M&#39;</span>, <span class="stringliteral">&quot;uint64&quot;</span>},                   \</div>
+<div class="line">    bjd_type{<span class="charliteral">&#39;U&#39;</span>, <span class="stringliteral">&quot;uint8&quot;</span>},                    \</div>
+<div class="line">    bjd_type{<span class="charliteral">&#39;d&#39;</span>, <span class="stringliteral">&quot;single&quot;</span>},                   \</div>
+<div class="line">    bjd_type{<span class="charliteral">&#39;i&#39;</span>, <span class="stringliteral">&quot;int8&quot;</span>},                     \</div>
+<div class="line">    bjd_type{<span class="charliteral">&#39;l&#39;</span>, <span class="stringliteral">&quot;int32&quot;</span>},                    \</div>
+<div class="line">    bjd_type{<span class="charliteral">&#39;m&#39;</span>, <span class="stringliteral">&quot;uint32&quot;</span>},                   \</div>
+<div class="line">    bjd_type{<span class="charliteral">&#39;u&#39;</span>, <span class="stringliteral">&quot;uint16&quot;</span>})</div>
+</div><!-- fragment --><div class="fragment"><div class="line"><span class="lineno"> 3045</span><span class="preprocessor">#define JSON_BINARY_READER_MAKE_BJD_TYPES_MAP_ \</span></div>
+<div class="line"><span class="lineno"> 3046</span><span class="preprocessor">    make_array&lt;bjd_type&gt;(                      \</span></div>
+<div class="line"><span class="lineno"> 3047</span><span class="preprocessor">    bjd_type{&#39;B&#39;, &quot;byte&quot;},                     \</span></div>
+<div class="line"><span class="lineno"> 3048</span><span class="preprocessor">    bjd_type{&#39;C&#39;, &quot;char&quot;},                     \</span></div>
+<div class="line"><span class="lineno"> 3049</span><span class="preprocessor">    bjd_type{&#39;D&#39;, &quot;double&quot;},                   \</span></div>
+<div class="line"><span class="lineno"> 3050</span><span class="preprocessor">    bjd_type{&#39;I&#39;, &quot;int16&quot;},                    \</span></div>
+<div class="line"><span class="lineno"> 3051</span><span class="preprocessor">    bjd_type{&#39;L&#39;, &quot;int64&quot;},                    \</span></div>
+<div class="line"><span class="lineno"> 3052</span><span class="preprocessor">    bjd_type{&#39;M&#39;, &quot;uint64&quot;},                   \</span></div>
+<div class="line"><span class="lineno"> 3053</span><span class="preprocessor">    bjd_type{&#39;U&#39;, &quot;uint8&quot;},                    \</span></div>
+<div class="line"><span class="lineno"> 3054</span><span class="preprocessor">    bjd_type{&#39;d&#39;, &quot;single&quot;},                   \</span></div>
+<div class="line"><span class="lineno"> 3055</span><span class="preprocessor">    bjd_type{&#39;i&#39;, &quot;int8&quot;},                     \</span></div>
+<div class="line"><span class="lineno"> 3056</span><span class="preprocessor">    bjd_type{&#39;l&#39;, &quot;int32&quot;},                    \</span></div>
+<div class="line"><span class="lineno"> 3057</span><span class="preprocessor">    bjd_type{&#39;m&#39;, &quot;uint32&quot;},                   \</span></div>
+<div class="line"><span class="lineno"> 3058</span><span class="preprocessor">    bjd_type{&#39;u&#39;, &quot;uint16&quot;})</span></div>
+</div><!-- fragment -->
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Gerado por&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>

@@ -1,0 +1,95 @@
+\doxysection{Referência ao ficheiro test/teste\+\_\+gerenciador\+De\+Dados.cpp}
+\hypertarget{teste__gerenciador_de_dados_8cpp}{}\label{teste__gerenciador_de_dados_8cpp}\index{test/teste\_gerenciadorDeDados.cpp@{test/teste\_gerenciadorDeDados.cpp}}
+{\ttfamily \#include "{}doctest.\+h"{}}\newline
+{\ttfamily \#include "{}gerenciador\+De\+Dados.\+hpp"{}}\newline
+{\ttfamily \#include "{}usuario.\+hpp"{}}\newline
+{\ttfamily \#include "{}usuario\+Comum.\+hpp"{}}\newline
+{\ttfamily \#include "{}post.\+hpp"{}}\newline
+{\ttfamily \#include $<$vector$>$}\newline
+{\ttfamily \#include $<$fstream$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$memory$>$}\newline
+\doxysubsubsection*{Funções}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{teste__gerenciador_de_dados_8cpp_add4da9280d7e5af0593a29d07dd4b073}{TEST\+\_\+\+CASE}} ("{}Testes da Classe Gerenciador\+Dados"{})
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{teste__gerenciador_de_dados_8cpp_doc-func-members}
+\doxysubsection{Documentação das funções}
+\Hypertarget{teste__gerenciador_de_dados_8cpp_add4da9280d7e5af0593a29d07dd4b073}\index{teste\_gerenciadorDeDados.cpp@{teste\_gerenciadorDeDados.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!teste\_gerenciadorDeDados.cpp@{teste\_gerenciadorDeDados.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}}
+{\footnotesize\ttfamily \label{teste__gerenciador_de_dados_8cpp_add4da9280d7e5af0593a29d07dd4b073} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}Testes da Classe Gerenciador\+Dados"{}}]{}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00011\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00012\ \ \ \ \ \textcolor{keyword}{const}\ std::string\ caminhoUsuarios\ =\ \textcolor{stringliteral}{"{}data/test\_usuarios.csv"{}};}
+\DoxyCodeLine{00013\ \ \ \ \ \textcolor{keyword}{const}\ std::string\ caminhoPosts\ =\ \textcolor{stringliteral}{"{}data/test\_posts.csv"{}};}
+\DoxyCodeLine{00014\ \ \ \ \ \mbox{\hyperlink{class_gerenciador_dados}{GerenciadorDados}}\ g(caminhoUsuarios,\ caminhoPosts);}
+\DoxyCodeLine{00015\ \ \ \ \ }
+\DoxyCodeLine{00016\ \ \ \ \ \mbox{\hyperlink{doctest_8h_a4147381e5cb6f68c1a315a852c63bf70}{SUBCASE}}(\textcolor{stringliteral}{"{}1.\ Criação\ do\ objeto\ e\ caminhos\ válidos"{}})\ \{}
+\DoxyCodeLine{00017\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{doctest_8h_a78e70f011f20c4ade1d1ac2b8fd33626}{CHECK\_NOTHROW}}(\mbox{\hyperlink{class_gerenciador_dados}{GerenciadorDados}}(caminhoUsuarios,\ caminhoPosts));}
+\DoxyCodeLine{00018\ \ \ \ \ \}}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \ \ \ \ \mbox{\hyperlink{doctest_8h_a4147381e5cb6f68c1a315a852c63bf70}{SUBCASE}}(\textcolor{stringliteral}{"{}2.\ Salvamento\ de\ listas\ vazias"{}})\ \{}
+\DoxyCodeLine{00021\ \ \ \ \ \ \ \ \ std::vector<std::shared\_ptr<Usuario>>\ usuarios;}
+\DoxyCodeLine{00022\ \ \ \ \ \ \ \ \ std::vector<std::shared\_ptr<Post>>\ posts;}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{doctest_8h_a78e70f011f20c4ade1d1ac2b8fd33626}{CHECK\_NOTHROW}}(g.salvarUsuarios(usuarios));}
+\DoxyCodeLine{00025\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{doctest_8h_a78e70f011f20c4ade1d1ac2b8fd33626}{CHECK\_NOTHROW}}(g.salvarPosts(posts));}
+\DoxyCodeLine{00026\ \ \ \ \ \}}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \ \ \ \ \mbox{\hyperlink{doctest_8h_a4147381e5cb6f68c1a315a852c63bf70}{SUBCASE}}(\textcolor{stringliteral}{"{}3.\ Salvamento\ e\ carregamento\ de\ usuários"{}})\ \{}
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ std::vector<std::shared\_ptr<Usuario>>\ usuarios;}
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ user1\ =\ std::make\_shared<UsuarioComum>(\textcolor{stringliteral}{"{}Pedro"{}},\ \textcolor{stringliteral}{"{}pedro@ufmg.br"{}});}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ user1-\/>setId(1);\ }
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ user1-\/>setSenha(\textcolor{stringliteral}{"{}senha123"{}});}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ usuarios.push\_back(user1);}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ user2\ =\ std::make\_shared<UsuarioComum>(\textcolor{stringliteral}{"{}Maria"{}},\ \textcolor{stringliteral}{"{}maria@ufmg.br"{}});}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ user2-\/>setId(2);}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ user2-\/>setSenha(\textcolor{stringliteral}{"{}senha321"{}});}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ usuarios.push\_back(user2);}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{doctest_8h_a78e70f011f20c4ade1d1ac2b8fd33626}{CHECK\_NOTHROW}}(g.salvarUsuarios(usuarios));}
+\DoxyCodeLine{00043\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{doctest_8h_a78e70f011f20c4ade1d1ac2b8fd33626}{CHECK\_NOTHROW}}(g.carregarUsuarios());}
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ std::ifstream\ arquivoUsuarios(caminhoUsuarios);}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{doctest_8h_a836cca6b6ed3a1706353f6d1bca0935f}{CHECK}}(arquivoUsuarios.good());}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ arquivoUsuarios.close();}
+\DoxyCodeLine{00048\ \ \ \ \ \}}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \ \ \ \ \mbox{\hyperlink{doctest_8h_a4147381e5cb6f68c1a315a852c63bf70}{SUBCASE}}(\textcolor{stringliteral}{"{}4.\ Salvamento\ e\ carregamento\ de\ posts"{}})\ \{}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ std::vector<std::shared\_ptr<Post>>\ posts;}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Post\ parece\ aceitar\ 3\ argumentos,\ então\ mantemos\ assim:}}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ posts.push\_back(std::make\_shared<Post>(10,\ 1,\ \textcolor{stringliteral}{"{}Primeiro\ post\ do\ Pedro"{}}));}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ posts.push\_back(std::make\_shared<Post>(11,\ 2,\ \textcolor{stringliteral}{"{}Post\ da\ Maria"{}}));}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{doctest_8h_a78e70f011f20c4ade1d1ac2b8fd33626}{CHECK\_NOTHROW}}(g.salvarPosts(posts));}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{doctest_8h_a78e70f011f20c4ade1d1ac2b8fd33626}{CHECK\_NOTHROW}}(g.carregarPosts());}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ std::ifstream\ arquivoPosts(caminhoPosts);}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{doctest_8h_a836cca6b6ed3a1706353f6d1bca0935f}{CHECK}}(arquivoPosts.good());}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ arquivoPosts.close();}
+\DoxyCodeLine{00063\ \ \ \ \ \}}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \ \ \ \ \mbox{\hyperlink{doctest_8h_a4147381e5cb6f68c1a315a852c63bf70}{SUBCASE}}(\textcolor{stringliteral}{"{}5.\ Chamada\ sequencial\ dos\ métodos\ principais"{}})\ \{}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ std::vector<std::shared\_ptr<Usuario>>\ usuarios;}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ std::vector<std::shared\_ptr<Post>>\ posts;}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{doctest_8h_a78e70f011f20c4ade1d1ac2b8fd33626}{CHECK\_NOTHROW}}(g.salvarUsuarios(usuarios));}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{doctest_8h_a78e70f011f20c4ade1d1ac2b8fd33626}{CHECK\_NOTHROW}}(g.carregarUsuarios());}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{doctest_8h_a78e70f011f20c4ade1d1ac2b8fd33626}{CHECK\_NOTHROW}}(g.salvarPosts(posts));}
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{doctest_8h_a78e70f011f20c4ade1d1ac2b8fd33626}{CHECK\_NOTHROW}}(g.carregarPosts());}
+\DoxyCodeLine{00073\ \ \ \ \ \}}
+\DoxyCodeLine{00074\ \}}
+
+\end{DoxyCode}

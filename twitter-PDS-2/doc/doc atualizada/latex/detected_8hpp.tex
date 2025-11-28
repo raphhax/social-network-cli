@@ -1,0 +1,35 @@
+\doxysection{Referência ao ficheiro include/nlohmann/detail/meta/detected.hpp}
+\hypertarget{detected_8hpp}{}\label{detected_8hpp}\index{include/nlohmann/detail/meta/detected.hpp@{include/nlohmann/detail/meta/detected.hpp}}
+{\ttfamily \#include $<$type\+\_\+traits$>$}\newline
+{\ttfamily \#include $<$nlohmann/detail/meta/void\+\_\+t.\+hpp$>$}\newline
+\doxysubsubsection*{Componentes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structdetail_1_1nonesuch}{detail\+::nonesuch}}
+\item 
+struct \mbox{\hyperlink{structdetail_1_1detector}{detail\+::detector$<$ Default, Always\+Void, Op, Args $>$}}
+\item 
+struct \mbox{\hyperlink{structdetail_1_1detector_3_01_default_00_01void__t_3_01_op_3_01_args_8_8_8_01_4_01_4_00_01_op_00_01_args_8_8_8_01_4}{detail\+::detector$<$ Default, void\+\_\+t$<$ Op$<$ Args... $>$ $>$, Op, Args... $>$}}
+\item 
+struct \mbox{\hyperlink{structdetail_1_1is__detected__lazy}{detail\+::is\+\_\+detected\+\_\+lazy$<$ Op, Args $>$}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespacedetail}{detail}}
+\begin{DoxyCompactList}\small\item\em detail namespace with internal helper functions \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Definições de tipos}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$template$<$ class... $>$ class Op, class... Args$>$ }\\using \mbox{\hyperlink{namespacedetail_a49d7b031250e4de6b66d0f72771c2073}{detail\+::is\+\_\+detected}} = typename \mbox{\hyperlink{structdetail_1_1detector}{detector}}$<$\mbox{\hyperlink{structdetail_1_1nonesuch}{nonesuch}}, void, Op, Args...$>$\mbox{\hyperlink{namespacedetail_a917c3efabea8a20dc72d9ae2c673d632}{\+::value\+\_\+t}}
+\item 
+{\footnotesize template$<$template$<$ class... $>$ class Op, class... Args$>$ }\\using \mbox{\hyperlink{namespacedetail_a0d2738c93c46d6a838ffe68933aabd95}{detail\+::detected\+\_\+t}} = typename \mbox{\hyperlink{structdetail_1_1detector}{detector}}$<$\mbox{\hyperlink{structdetail_1_1nonesuch}{nonesuch}}, void, Op, Args...$>$\+::type
+\item 
+{\footnotesize template$<$class Default, template$<$ class... $>$ class Op, class... Args$>$ }\\using \mbox{\hyperlink{namespacedetail_a12e693f0d72794475f84917b6a575957}{detail\+::detected\+\_\+or}} = \mbox{\hyperlink{structdetail_1_1detector}{detector}}$<$Default, void, Op, Args...$>$
+\item 
+{\footnotesize template$<$class Default, template$<$ class... $>$ class Op, class... Args$>$ }\\using \mbox{\hyperlink{namespacedetail_a564d9f2b91fbca4ea8f38c107b7dda35}{detail\+::detected\+\_\+or\+\_\+t}} = typename \mbox{\hyperlink{namespacedetail_a12e693f0d72794475f84917b6a575957}{detected\+\_\+or}}$<$Default, Op, Args...$>$\+::type
+\item 
+{\footnotesize template$<$class Expected, template$<$ class... $>$ class Op, class... Args$>$ }\\using \mbox{\hyperlink{namespacedetail_a41e28f61731099e2ab777c3d001906dd}{detail\+::is\+\_\+detected\+\_\+exact}} = std\+::is\+\_\+same$<$Expected, \mbox{\hyperlink{namespacedetail_a0d2738c93c46d6a838ffe68933aabd95}{detected\+\_\+t}}$<$Op, Args...$>$$>$
+\item 
+{\footnotesize template$<$class To, template$<$ class... $>$ class Op, class... Args$>$ }\\using \mbox{\hyperlink{namespacedetail_ad5b6d62bc83a4495e86e2814067c68d2}{detail\+::is\+\_\+detected\+\_\+convertible}}
+\end{DoxyCompactItemize}

@@ -1,0 +1,26 @@
+var searchData=
+[
+  ['rbegin_0',['rbegin',['../classbasic__json.html#a11da8db436685032e97563cbb7490ff5',1,'basic_json::rbegin() noexcept'],['../classbasic__json.html#a4ef4aee2259af5183267f6e8f774d0eb',1,'basic_json::rbegin() const noexcept']]],
+  ['react_1',['react',['../structdoctest_1_1detail_1_1_result_builder.html#a03686f862471728c2980d72e02980213',1,'doctest::detail::ResultBuilder::react()'],['../structdoctest_1_1detail_1_1_message_builder.html#a3a65c5e39a0c04ae8e2a7c34997a2e4d',1,'doctest::detail::MessageBuilder::react()']]],
+  ['realizarlogin_2',['realizarLogin',['../class_autenticador.html#a6fba715699f44cbf037ec069c2fcad90',1,'Autenticador']]],
+  ['registerexceptiontranslator_3',['registerExceptionTranslator',['../namespacedoctest.html#a8e23e6bb4c6982688652060dbe41385d',1,'doctest']]],
+  ['registerexceptiontranslatorimpl_4',['registerExceptionTranslatorImpl',['../namespacedoctest_1_1detail.html#a3887426da16e0d12e6f0e270a767a6a5',1,'doctest::detail']]],
+  ['registerreporter_5',['registerReporter',['../namespacedoctest.html#a9e878a811f7bf0a615b3a39de3004673',1,'doctest']]],
+  ['registerreporterimpl_6',['registerReporterImpl',['../namespacedoctest_1_1detail.html#a828e011bb6028ab94eb14a3c7d8bd2c4',1,'doctest::detail']]],
+  ['registrarusuario_7',['registrarUsuario',['../class_sistema.html#a413c22bb821b20d9257d0da31dc1fa90',1,'Sistema']]],
+  ['regtest_8',['regTest',['../namespacedoctest_1_1detail.html#a00f99edefb8490a8e2602d58c96431f4',1,'doctest::detail']]],
+  ['reinterpret_5fbits_9',['reinterpret_bits',['../namespacedetail_1_1dtoa__impl.html#a3c879bf97b806cacbcbb2da07a5ff5c8',1,'detail::dtoa_impl']]],
+  ['removepost_10',['removePost',['../class_timeline.html#aec53d6241a333c8464f96de1107d6bdb',1,'Timeline']]],
+  ['removercomentario_11',['removerComentario',['../class_post.html#af3b523c51ee221109487a949049a1393',1,'Post']]],
+  ['removercurtida_12',['removerCurtida',['../class_post.html#a2bce7f11d8bcd0af22935e229970f3d6',1,'Post']]],
+  ['removerseguidor_13',['removerSeguidor',['../class_usuario.html#a5a6df8fafae0d0e3a2ef4abbe2924650',1,'Usuario']]],
+  ['rend_14',['rend',['../classbasic__json.html#a8d8855a8c04ee7986ae8bab283c4f0de',1,'basic_json::rend() noexcept'],['../classbasic__json.html#ae81c3b38089a63d988a1efefe3ebc4bf',1,'basic_json::rend() const noexcept']]],
+  ['replace_5fsubstring_15',['replace_substring',['../namespacedetail.html#a6fd295e53b1dd4f46e235e6afee26d5e',1,'detail']]],
+  ['report_5fquery_16',['report_query',['../structdoctest_1_1_i_reporter.html#ae7e30d1c2cd332094c66d39bf3a85e52',1,'doctest::IReporter']]],
+  ['reportercreator_17',['reporterCreator',['../namespacedoctest_1_1detail.html#ac78a52271e895d8485356c4516a18685',1,'doctest::detail']]],
+  ['reset_18',['reset',['../classdetail_1_1lexer.html#a049f7268496ebdbb16573a5ef1bc96b7',1,'detail::lexer']]],
+  ['result_19',['Result',['../structdoctest_1_1detail_1_1_result.html#ae38382da1a2d2f8e33aebc7da15febc9',1,'doctest::detail::Result::Result()=default'],['../structdoctest_1_1detail_1_1_result.html#ae4d2e8633aedaffa31f5c8b8530f522c',1,'doctest::detail::Result::Result(bool passed, const String &amp;decomposition=String())']]],
+  ['resultbuilder_20',['ResultBuilder',['../structdoctest_1_1detail_1_1_result_builder.html#a135e00690002d376f3d050700a635680',1,'doctest::detail::ResultBuilder::ResultBuilder(assertType::Enum at, const char *file, int line, const char *expr, const char *exception_type=&quot;&quot;, const String &amp;exception_string=&quot;&quot;)'],['../structdoctest_1_1detail_1_1_result_builder.html#ab55660e3aaa5d8fccbe19360f65bb1f3',1,'doctest::detail::ResultBuilder::ResultBuilder(assertType::Enum at, const char *file, int line, const char *expr, const char *exception_type, const Contains &amp;exception_string)']]],
+  ['rfind_21',['rfind',['../classdoctest_1_1_string.html#a6e22f4f3820de5ffdf82e0acc6646759',1,'doctest::String']]],
+  ['run_22',['run',['../classdoctest_1_1_context.html#a8059b137ef41cbe6c5d8160806a3cc63',1,'doctest::Context']]]
+];

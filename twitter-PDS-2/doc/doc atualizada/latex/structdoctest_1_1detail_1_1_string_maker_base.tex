@@ -1,0 +1,39 @@
+\doxysection{Referência à estrutura Template doctest\+::detail\+::String\+Maker\+Base\texorpdfstring{$<$}{<} C \texorpdfstring{$>$}{>}}
+\hypertarget{structdoctest_1_1detail_1_1_string_maker_base}{}\label{structdoctest_1_1detail_1_1_string_maker_base}\index{doctest::detail::StringMakerBase$<$ C $>$@{doctest::detail::StringMakerBase$<$ C $>$}}
+
+
+{\ttfamily \#include $<$doctest.\+h$>$}
+
+\doxysubsubsection*{Membros públicos estáticos}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename T$>$ }\\static \mbox{\hyperlink{classdoctest_1_1_string}{String}} \mbox{\hyperlink{structdoctest_1_1detail_1_1_string_maker_base_a67d29f2a5de9a522d8e8607c1a39db9b}{convert}} (const \mbox{\hyperlink{doctest_8h_af2901cafb023c57fb672ccb1bf14f2eb}{DOCTEST\+\_\+\+REF\+\_\+\+WRAP}}(T))
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{structdoctest_1_1detail_1_1_string_maker_base_doc-func-members}
+\doxysubsection{Documentação das funções}
+\Hypertarget{structdoctest_1_1detail_1_1_string_maker_base_a67d29f2a5de9a522d8e8607c1a39db9b}\index{doctest::detail::StringMakerBase$<$ C $>$@{doctest::detail::StringMakerBase$<$ C $>$}!convert@{convert}}
+\index{convert@{convert}!doctest::detail::StringMakerBase$<$ C $>$@{doctest::detail::StringMakerBase$<$ C $>$}}
+\doxysubsubsection{\texorpdfstring{convert()}{convert()}}
+{\footnotesize\ttfamily \label{structdoctest_1_1detail_1_1_string_maker_base_a67d29f2a5de9a522d8e8607c1a39db9b} 
+template$<$bool C$>$ \\
+template$<$typename T$>$ \\
+\mbox{\hyperlink{classdoctest_1_1_string}{String}} \mbox{\hyperlink{structdoctest_1_1detail_1_1_string_maker_base}{doctest\+::detail\+::\+String\+Maker\+Base}}$<$ C $>$\+::convert (\begin{DoxyParamCaption}\item[{const }]{DOCTEST\+\_\+\+REF\+\_\+\+WRAP}{T}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{01041\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{01042\ \textcolor{preprocessor}{\#ifdef\ DOCTEST\_CONFIG\_REQUIRE\_STRINGIFICATION\_FOR\_ALL\_USED\_TYPES}}
+\DoxyCodeLine{01043\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_assert}(\mbox{\hyperlink{structdoctest_1_1detail_1_1_string_maker_base}{deferred\_false<T>::value}},\ \textcolor{stringliteral}{"{}No\ stringification\ detected\ for\ type\ T.\ See\ string\ conversion\ manual"{}});}
+\DoxyCodeLine{01044\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01045\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}\{?\}"{}};}
+\DoxyCodeLine{01046\ \ \ \ \ \ \ \ \ \}}
+
+\end{DoxyCode}
+
+
+A documentação para esta estrutura foi gerada a partir do seguinte ficheiro\+:\begin{DoxyCompactItemize}
+\item 
+include/\mbox{\hyperlink{doctest_8h}{doctest.\+h}}\end{DoxyCompactItemize}

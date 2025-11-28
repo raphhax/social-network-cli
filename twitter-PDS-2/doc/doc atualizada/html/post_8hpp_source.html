@@ -1,0 +1,159 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Twitter PDS2: Código-Fonte de include/post.hpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Twitter PDS2<span id="projectnumber">&#160;2.0</span>
+   </div>
+   <div id="projectbrief">trabalho pds2</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.14.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Localizar',false);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrada</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div id="doc-content">
+<div class="header">
+  <div class="headertitle"><div class="title">post.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="post_8hpp.html">Ir para a documentação deste ficheiro.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef POST_HPP</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define POST_HPP</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;stdexcept&gt;</span> </div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;algorithm&gt;</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;<a class="code" href="comentario_8hpp.html">comentario.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="json_8hpp.html">nlohmann/json.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="foldopen" id="foldopen00011" data-start="{" data-end="};">
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno"><a class="line" href="class_post.html">   11</a></span><span class="keyword">class </span><a class="code hl_function" href="class_post.html#a1327e448954d596eda1868d3badb5892">Post</a> {</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno"><a class="line" href="class_post.html#aafa50b170bbe10c9bbe3ce77ce8c79e6">   13</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="class_post.html#aafa50b170bbe10c9bbe3ce77ce8c79e6">id</a>;</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="class_post.html#ac5978ee455495382069d34dd619d6de6">   14</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="class_post.html#ac5978ee455495382069d34dd619d6de6">idAutor</a>;</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="class_post.html#a4bd313691453150a35de31f7850d4b96">   15</a></span>    std::string <a class="code hl_variable" href="class_post.html#a4bd313691453150a35de31f7850d4b96">conteudo</a>;</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="class_post.html#aed65f2cf31d068813018dd48165acf4e">   16</a></span>    std::vector&lt;int&gt; <a class="code hl_variable" href="class_post.html#aed65f2cf31d068813018dd48165acf4e">curtidas</a>;</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="class_post.html#a51233702ae2275ef17a6f39642b9aed2">   17</a></span>    std::vector&lt;Comentario&gt; <a class="code hl_variable" href="class_post.html#a51233702ae2275ef17a6f39642b9aed2">comentarios</a>;</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="class_post.html#a66fc428679635ebe80c6920b9336555d">   18</a></span>    std::string <a class="code hl_variable" href="class_post.html#a66fc428679635ebe80c6920b9336555d">dataHora</a>;</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    std::string <a class="code hl_function" href="class_post.html#a2b6106359c4f1c6868fefe168153a5cb">censurar</a>(<span class="keyword">const</span> std::string&amp; textoOriginal); </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <span class="keyword">friend</span> <span class="keywordtype">void</span> <a class="code hl_friend" href="class_post.html#a3ea667848fac1186c110217cbf1c52c0">to_json</a>(nlohmann::json&amp; j, <span class="keyword">const</span> <a class="code hl_function" href="class_post.html#a1327e448954d596eda1868d3badb5892">Post</a>&amp; p);</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <span class="keyword">friend</span> <span class="keywordtype">void</span> <a class="code hl_friend" href="class_post.html#ae8a080131ccc1e3e58478ec06b87bc1c">from_json</a>(<span class="keyword">const</span> nlohmann::json&amp; j, <a class="code hl_function" href="class_post.html#a1327e448954d596eda1868d3badb5892">Post</a>&amp; p);</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <a class="code hl_function" href="class_post.html#a1327e448954d596eda1868d3badb5892">Post</a>();</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <a class="code hl_function" href="class_post.html#a1327e448954d596eda1868d3badb5892">Post</a>(<span class="keywordtype">int</span> <span class="keywordtype">id</span>, <span class="keywordtype">int</span> <a class="code hl_variable" href="class_post.html#ac5978ee455495382069d34dd619d6de6">idAutor</a>, <span class="keyword">const</span> std::string&amp; <a class="code hl_variable" href="class_post.html#a4bd313691453150a35de31f7850d4b96">conteudo</a>);</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="keywordtype">int</span> <a class="code hl_function" href="class_post.html#acd7388d6cb8c8788f908853ceba82d86">getId</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="keywordtype">int</span> <a class="code hl_function" href="class_post.html#a0d1f17d7b2559da2dfdaddf3599ba585">getAutorId</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    std::string <a class="code hl_function" href="class_post.html#af0bd9ced8e896828e8672ee70b0572dc">getConteudo</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    std::vector&lt;int&gt; <a class="code hl_function" href="class_post.html#a5b1c375896886dc05f4f741edb27fdd3">getCurtidas</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    std::vector&lt;Comentario&gt; <a class="code hl_function" href="class_post.html#af6e51607ed618a9a65dcc93be2e9973b">getComentarios</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    std::string <a class="code hl_function" href="class_post.html#a1c55b14638d6e0defb366caf562e421c">getData</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keywordtype">int</span> <a class="code hl_function" href="class_post.html#af3840dab39e103786d269cea9d14d99f">getContagemComentarios</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_post.html#ac0b34ef646947328c2157a61da9262ab">adicionarCurtida</a>(<span class="keywordtype">int</span> idUsuario);</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_post.html#a2bce7f11d8bcd0af22935e229970f3d6">removerCurtida</a>(<span class="keywordtype">int</span> idUsuario);</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_post.html#a5bc4081b63d5f5aa6e37592d33739062">adicionarComentario</a>(<span class="keyword">const</span> <a class="code hl_class" href="class_comentario.html">Comentario</a>&amp; comentario);</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_post.html#af3b523c51ee221109487a949049a1393">removerComentario</a>(<span class="keywordtype">int</span> idComentario);</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <span class="keywordtype">int</span> <a class="code hl_function" href="class_post.html#a08fd0b420d56e5f4a08e3a628328e8e4">contarCurtidas</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>};</div>
+</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aclass_comentario_html"><div class="ttname"><a href="class_comentario.html">Comentario</a></div><div class="ttdef"><b>Definição</b> comentario.hpp:8</div></div>
+<div class="ttc" id="aclass_post_html_a08fd0b420d56e5f4a08e3a628328e8e4"><div class="ttname"><a href="class_post.html#a08fd0b420d56e5f4a08e3a628328e8e4">Post::contarCurtidas</a></div><div class="ttdeci">int contarCurtidas() const</div><div class="ttdef"><b>Definição</b> post.cpp:78</div></div>
+<div class="ttc" id="aclass_post_html_a0d1f17d7b2559da2dfdaddf3599ba585"><div class="ttname"><a href="class_post.html#a0d1f17d7b2559da2dfdaddf3599ba585">Post::getAutorId</a></div><div class="ttdeci">int getAutorId() const</div><div class="ttdef"><b>Definição</b> post.cpp:70</div></div>
+<div class="ttc" id="aclass_post_html_a1327e448954d596eda1868d3badb5892"><div class="ttname"><a href="class_post.html#a1327e448954d596eda1868d3badb5892">Post::Post</a></div><div class="ttdeci">Post()</div><div class="ttdef"><b>Definição</b> post.cpp:48</div></div>
+<div class="ttc" id="aclass_post_html_a1c55b14638d6e0defb366caf562e421c"><div class="ttname"><a href="class_post.html#a1c55b14638d6e0defb366caf562e421c">Post::getData</a></div><div class="ttdeci">std::string getData() const</div><div class="ttdef"><b>Definição</b> post.cpp:126</div></div>
+<div class="ttc" id="aclass_post_html_a2b6106359c4f1c6868fefe168153a5cb"><div class="ttname"><a href="class_post.html#a2b6106359c4f1c6868fefe168153a5cb">Post::censurar</a></div><div class="ttdeci">std::string censurar(const std::string &amp;textoOriginal)</div><div class="ttdef"><b>Definição</b> post.cpp:36</div></div>
+<div class="ttc" id="aclass_post_html_a2bce7f11d8bcd0af22935e229970f3d6"><div class="ttname"><a href="class_post.html#a2bce7f11d8bcd0af22935e229970f3d6">Post::removerCurtida</a></div><div class="ttdeci">void removerCurtida(int idUsuario)</div><div class="ttdef"><b>Definição</b> post.cpp:90</div></div>
+<div class="ttc" id="aclass_post_html_a3ea667848fac1186c110217cbf1c52c0"><div class="ttname"><a href="class_post.html#a3ea667848fac1186c110217cbf1c52c0">Post::to_json</a></div><div class="ttdeci">friend void to_json(nlohmann::json &amp;j, const Post &amp;p)</div><div class="ttdef"><b>Definição</b> post.cpp:130</div></div>
+<div class="ttc" id="aclass_post_html_a4bd313691453150a35de31f7850d4b96"><div class="ttname"><a href="class_post.html#a4bd313691453150a35de31f7850d4b96">Post::conteudo</a></div><div class="ttdeci">std::string conteudo</div><div class="ttdef"><b>Definição</b> post.hpp:15</div></div>
+<div class="ttc" id="aclass_post_html_a51233702ae2275ef17a6f39642b9aed2"><div class="ttname"><a href="class_post.html#a51233702ae2275ef17a6f39642b9aed2">Post::comentarios</a></div><div class="ttdeci">std::vector&lt; Comentario &gt; comentarios</div><div class="ttdef"><b>Definição</b> post.hpp:17</div></div>
+<div class="ttc" id="aclass_post_html_a5b1c375896886dc05f4f741edb27fdd3"><div class="ttname"><a href="class_post.html#a5b1c375896886dc05f4f741edb27fdd3">Post::getCurtidas</a></div><div class="ttdeci">std::vector&lt; int &gt; getCurtidas() const</div><div class="ttdef"><b>Definição</b> post.cpp:118</div></div>
+<div class="ttc" id="aclass_post_html_a5bc4081b63d5f5aa6e37592d33739062"><div class="ttname"><a href="class_post.html#a5bc4081b63d5f5aa6e37592d33739062">Post::adicionarComentario</a></div><div class="ttdeci">void adicionarComentario(const Comentario &amp;comentario)</div><div class="ttdef"><b>Definição</b> post.cpp:98</div></div>
+<div class="ttc" id="aclass_post_html_a66fc428679635ebe80c6920b9336555d"><div class="ttname"><a href="class_post.html#a66fc428679635ebe80c6920b9336555d">Post::dataHora</a></div><div class="ttdeci">std::string dataHora</div><div class="ttdef"><b>Definição</b> post.hpp:18</div></div>
+<div class="ttc" id="aclass_post_html_aafa50b170bbe10c9bbe3ce77ce8c79e6"><div class="ttname"><a href="class_post.html#aafa50b170bbe10c9bbe3ce77ce8c79e6">Post::id</a></div><div class="ttdeci">int id</div><div class="ttdef"><b>Definição</b> post.hpp:13</div></div>
+<div class="ttc" id="aclass_post_html_ac0b34ef646947328c2157a61da9262ab"><div class="ttname"><a href="class_post.html#ac0b34ef646947328c2157a61da9262ab">Post::adicionarCurtida</a></div><div class="ttdeci">void adicionarCurtida(int idUsuario)</div><div class="ttdef"><b>Definição</b> post.cpp:82</div></div>
+<div class="ttc" id="aclass_post_html_ac5978ee455495382069d34dd619d6de6"><div class="ttname"><a href="class_post.html#ac5978ee455495382069d34dd619d6de6">Post::idAutor</a></div><div class="ttdeci">int idAutor</div><div class="ttdef"><b>Definição</b> post.hpp:14</div></div>
+<div class="ttc" id="aclass_post_html_acd7388d6cb8c8788f908853ceba82d86"><div class="ttname"><a href="class_post.html#acd7388d6cb8c8788f908853ceba82d86">Post::getId</a></div><div class="ttdeci">int getId() const</div><div class="ttdef"><b>Definição</b> post.cpp:66</div></div>
+<div class="ttc" id="aclass_post_html_ae8a080131ccc1e3e58478ec06b87bc1c"><div class="ttname"><a href="class_post.html#ae8a080131ccc1e3e58478ec06b87bc1c">Post::from_json</a></div><div class="ttdeci">friend void from_json(const nlohmann::json &amp;j, Post &amp;p)</div><div class="ttdef"><b>Definição</b> post.cpp:141</div></div>
+<div class="ttc" id="aclass_post_html_aed65f2cf31d068813018dd48165acf4e"><div class="ttname"><a href="class_post.html#aed65f2cf31d068813018dd48165acf4e">Post::curtidas</a></div><div class="ttdeci">std::vector&lt; int &gt; curtidas</div><div class="ttdef"><b>Definição</b> post.hpp:16</div></div>
+<div class="ttc" id="aclass_post_html_af0bd9ced8e896828e8672ee70b0572dc"><div class="ttname"><a href="class_post.html#af0bd9ced8e896828e8672ee70b0572dc">Post::getConteudo</a></div><div class="ttdeci">std::string getConteudo() const</div><div class="ttdef"><b>Definição</b> post.cpp:74</div></div>
+<div class="ttc" id="aclass_post_html_af3840dab39e103786d269cea9d14d99f"><div class="ttname"><a href="class_post.html#af3840dab39e103786d269cea9d14d99f">Post::getContagemComentarios</a></div><div class="ttdeci">int getContagemComentarios() const</div><div class="ttdef"><b>Definição</b> post.cpp:114</div></div>
+<div class="ttc" id="aclass_post_html_af3b523c51ee221109487a949049a1393"><div class="ttname"><a href="class_post.html#af3b523c51ee221109487a949049a1393">Post::removerComentario</a></div><div class="ttdeci">void removerComentario(int idComentario)</div><div class="ttdef"><b>Definição</b> post.cpp:102</div></div>
+<div class="ttc" id="aclass_post_html_af6e51607ed618a9a65dcc93be2e9973b"><div class="ttname"><a href="class_post.html#af6e51607ed618a9a65dcc93be2e9973b">Post::getComentarios</a></div><div class="ttdeci">std::vector&lt; Comentario &gt; getComentarios() const</div><div class="ttdef"><b>Definição</b> post.cpp:122</div></div>
+<div class="ttc" id="acomentario_8hpp_html"><div class="ttname"><a href="comentario_8hpp.html">comentario.hpp</a></div></div>
+<div class="ttc" id="ajson_8hpp_html"><div class="ttname"><a href="json_8hpp.html">json.hpp</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Gerado por&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>

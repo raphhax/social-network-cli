@@ -1,0 +1,34 @@
+\doxysection{Referência ao ficheiro include/nlohmann/detail/output/output\+\_\+adapters.hpp}
+\hypertarget{output__adapters_8hpp}{}\label{output__adapters_8hpp}\index{include/nlohmann/detail/output/output\_adapters.hpp@{include/nlohmann/detail/output/output\_adapters.hpp}}
+{\ttfamily \#include $<$algorithm$>$}\newline
+{\ttfamily \#include $<$cstddef$>$}\newline
+{\ttfamily \#include $<$iterator$>$}\newline
+{\ttfamily \#include $<$memory$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$vector$>$}\newline
+{\ttfamily \#include $<$ios$>$}\newline
+{\ttfamily \#include $<$ostream$>$}\newline
+{\ttfamily \#include $<$nlohmann/detail/macro\+\_\+scope.\+hpp$>$}\newline
+\doxysubsubsection*{Componentes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structdetail_1_1output__adapter__protocol}{detail\+::output\+\_\+adapter\+\_\+protocol$<$ Char\+Type $>$}}
+\begin{DoxyCompactList}\small\item\em abstract output adapter interface \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{classdetail_1_1output__vector__adapter}{detail\+::output\+\_\+vector\+\_\+adapter$<$ Char\+Type, Allocator\+Type $>$}}
+\begin{DoxyCompactList}\small\item\em output adapter for byte vectors \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{classdetail_1_1output__stream__adapter}{detail\+::output\+\_\+stream\+\_\+adapter$<$ Char\+Type $>$}}
+\begin{DoxyCompactList}\small\item\em output adapter for output streams \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{classdetail_1_1output__string__adapter}{detail\+::output\+\_\+string\+\_\+adapter$<$ Char\+Type, String\+Type $>$}}
+\begin{DoxyCompactList}\small\item\em output adapter for basic\+\_\+string \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{classdetail_1_1output__adapter}{detail\+::output\+\_\+adapter$<$ Char\+Type, String\+Type $>$}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespacedetail}{detail}}
+\begin{DoxyCompactList}\small\item\em detail namespace with internal helper functions \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Definições de tipos}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename Char\+Type$>$ }\\using \mbox{\hyperlink{namespacedetail_a558c0470e929e42aad8be2527da6c033}{detail\+::output\+\_\+adapter\+\_\+t}} = std\+::shared\+\_\+ptr$<$\mbox{\hyperlink{structdetail_1_1output__adapter__protocol}{output\+\_\+adapter\+\_\+protocol}}$<$Char\+Type$>$$>$
+\begin{DoxyCompactList}\small\item\em a type to simplify interfaces \end{DoxyCompactList}\end{DoxyCompactItemize}

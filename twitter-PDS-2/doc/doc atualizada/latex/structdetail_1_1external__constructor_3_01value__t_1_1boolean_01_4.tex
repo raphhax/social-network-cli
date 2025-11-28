@@ -1,0 +1,38 @@
+\doxysection{Referência à estrutura detail\+::external\+\_\+constructor\texorpdfstring{$<$}{<} value\+\_\+t\+::boolean \texorpdfstring{$>$}{>}}
+\hypertarget{structdetail_1_1external__constructor_3_01value__t_1_1boolean_01_4}{}\label{structdetail_1_1external__constructor_3_01value__t_1_1boolean_01_4}\index{detail::external\_constructor$<$ value\_t::boolean $>$@{detail::external\_constructor$<$ value\_t::boolean $>$}}
+
+
+{\ttfamily \#include $<$to\+\_\+json.\+hpp$>$}
+
+\doxysubsubsection*{Membros públicos estáticos}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename Basic\+Json\+Type$>$ }\\static void \mbox{\hyperlink{structdetail_1_1external__constructor_3_01value__t_1_1boolean_01_4_aa30a4100f03832963c72c64cb02b3eb5}{construct}} (Basic\+Json\+Type \&j, typename Basic\+Json\+Type\+::boolean\+\_\+t b) noexcept
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{structdetail_1_1external__constructor_3_01value__t_1_1boolean_01_4_doc-func-members}
+\doxysubsection{Documentação das funções}
+\Hypertarget{structdetail_1_1external__constructor_3_01value__t_1_1boolean_01_4_aa30a4100f03832963c72c64cb02b3eb5}\index{detail::external\_constructor$<$ value\_t::boolean $>$@{detail::external\_constructor$<$ value\_t::boolean $>$}!construct@{construct}}
+\index{construct@{construct}!detail::external\_constructor$<$ value\_t::boolean $>$@{detail::external\_constructor$<$ value\_t::boolean $>$}}
+\doxysubsubsection{\texorpdfstring{construct()}{construct()}}
+{\footnotesize\ttfamily \label{structdetail_1_1external__constructor_3_01value__t_1_1boolean_01_4_aa30a4100f03832963c72c64cb02b3eb5} 
+template$<$typename Basic\+Json\+Type$>$ \\
+void \mbox{\hyperlink{structdetail_1_1external__constructor}{detail\+::external\+\_\+constructor}}$<$ \mbox{\hyperlink{namespacedetail_a917c3efabea8a20dc72d9ae2c673d632a84e2c64f38f78ba3ea5c905ab5a2da27}{value\+\_\+t\+::boolean}} $>$\+::construct (\begin{DoxyParamCaption}\item[{Basic\+Json\+Type \&}]{j}{, }\item[{typename Basic\+Json\+Type\+::boolean\+\_\+t}]{b}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}, {\ttfamily [noexcept]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00054\ \ \ \ \ \{}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structdetail_1_1external__constructor}{j}}.m\_data.m\_value.destroy(\mbox{\hyperlink{structdetail_1_1external__constructor}{j}}.m\_data.m\_type);}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structdetail_1_1external__constructor}{j}}.m\_data.m\_type\ =\ \mbox{\hyperlink{structdetail_1_1external__constructor}{value\_t::boolean}};}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structdetail_1_1external__constructor}{j}}.m\_data.m\_value\ =\ \mbox{\hyperlink{structdetail_1_1external__constructor}{b}};}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structdetail_1_1external__constructor}{j}}.assert\_invariant();}
+\DoxyCodeLine{00059\ \ \ \ \ \}}
+
+\end{DoxyCode}
+
+
+A documentação para esta estrutura foi gerada a partir do seguinte ficheiro\+:\begin{DoxyCompactItemize}
+\item 
+include/nlohmann/detail/conversions/\mbox{\hyperlink{to__json_8hpp}{to\+\_\+json.\+hpp}}\end{DoxyCompactItemize}

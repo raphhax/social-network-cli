@@ -1,0 +1,47 @@
+\doxysection{Referência ao ficheiro test/teste\+\_\+comentario.cpp}
+\hypertarget{teste__comentario_8cpp}{}\label{teste__comentario_8cpp}\index{test/teste\_comentario.cpp@{test/teste\_comentario.cpp}}
+{\ttfamily \#include "{}doctest.\+h"{}}\newline
+{\ttfamily \#include "{}comentario.\+hpp"{}}\newline
+\doxysubsubsection*{Funções}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{teste__comentario_8cpp_a1a6636f0298835038cefc3857b321cec}{TEST\+\_\+\+CASE}} ("{}Teste da Classe Comentario"{})
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{teste__comentario_8cpp_doc-func-members}
+\doxysubsection{Documentação das funções}
+\Hypertarget{teste__comentario_8cpp_a1a6636f0298835038cefc3857b321cec}\index{teste\_comentario.cpp@{teste\_comentario.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!teste\_comentario.cpp@{teste\_comentario.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}}
+{\footnotesize\ttfamily \label{teste__comentario_8cpp_a1a6636f0298835038cefc3857b321cec} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}Teste da Classe Comentario"{}}]{}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00004\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00005\ \ \ \ \ }
+\DoxyCodeLine{00006\ \ \ \ \ \mbox{\hyperlink{doctest_8h_a4147381e5cb6f68c1a315a852c63bf70}{SUBCASE}}(\textcolor{stringliteral}{"{}Getters\ Basicos\ (ID,\ Autor,\ Conteudo)"{}})\{}
+\DoxyCodeLine{00007\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_comentario}{Comentario}}\ c(1,\ 15,\ \textcolor{stringliteral}{"{}Isso\ eh\ um\ comentario"{}});}
+\DoxyCodeLine{00008\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{doctest_8h_a836cca6b6ed3a1706353f6d1bca0935f}{CHECK}}(c.getId()\ ==\ 1);}
+\DoxyCodeLine{00009\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{doctest_8h_a836cca6b6ed3a1706353f6d1bca0935f}{CHECK}}(c.getAutorId()\ ==\ 15);}
+\DoxyCodeLine{00010\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{doctest_8h_a836cca6b6ed3a1706353f6d1bca0935f}{CHECK}}(c.getTexto()\ ==\ \textcolor{stringliteral}{"{}Isso\ eh\ um\ comentario"{}});}
+\DoxyCodeLine{00011\ \ \ \ \ \}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \ \ \ \ \mbox{\hyperlink{doctest_8h_a4147381e5cb6f68c1a315a852c63bf70}{SUBCASE}}(\textcolor{stringliteral}{"{}Mensagem\ Vazia"{}})\{}
+\DoxyCodeLine{00014\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{doctest_8h_aabaaa591d46f29cf307dbed1a5abba83}{CHECK\_THROWS\_AS}}(\mbox{\hyperlink{class_comentario}{Comentario}}(2,\ 12,\ \textcolor{stringliteral}{"{}"{}}),\ std::invalid\_argument);}
+\DoxyCodeLine{00015\ \ \ \ \ \}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \ \ \ \ \mbox{\hyperlink{doctest_8h_a4147381e5cb6f68c1a315a852c63bf70}{SUBCASE}}(\textcolor{stringliteral}{"{}Censura\ de\ Palavrao"{}})\{}
+\DoxyCodeLine{00018\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_comentario}{Comentario}}\ c(4,\ 20,\ \textcolor{stringliteral}{"{}Que\ comentario\ do\ caralho"{}});}
+\DoxyCodeLine{00019\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{doctest_8h_a836cca6b6ed3a1706353f6d1bca0935f}{CHECK}}(c.getTexto()\ ==\ \textcolor{stringliteral}{"{}Que\ comentario\ do\ *******"{}});}
+\DoxyCodeLine{00020\ \ \ \ \ \}}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \ \ \ \ \mbox{\hyperlink{doctest_8h_a4147381e5cb6f68c1a315a852c63bf70}{SUBCASE}}(\textcolor{stringliteral}{"{}Censura\ Multiplos\ Palavroes"{}})\{}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_comentario}{Comentario}}\ c(4,\ 20,\ \textcolor{stringliteral}{"{}porra,\ que\ comentario\ do\ caralho"{}});}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{doctest_8h_a836cca6b6ed3a1706353f6d1bca0935f}{CHECK}}(c.getTexto()\ ==\ \textcolor{stringliteral}{"{}*****,\ que\ comentario\ do\ *******"{}});}
+\DoxyCodeLine{00025\ \ \ \ \ \}}
+\DoxyCodeLine{00026\ \}}
+
+\end{DoxyCode}

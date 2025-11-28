@@ -1,0 +1,625 @@
+\doxysection{Referência à classe Template detail\+::json\+\_\+sax\+\_\+dom\+\_\+parser\texorpdfstring{$<$}{<} Basic\+Json\+Type, Input\+Adapter\+Type \texorpdfstring{$>$}{>}}
+\hypertarget{classdetail_1_1json__sax__dom__parser}{}\label{classdetail_1_1json__sax__dom__parser}\index{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}}
+
+
+SAX implementation to create a JSON value from SAX events.  
+
+
+
+
+{\ttfamily \#include $<$json\+\_\+sax.\+hpp$>$}
+
+\doxysubsubsection*{Tipos Públicos}
+\begin{DoxyCompactItemize}
+\item 
+using \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a67fb98ac139bc25c42a2d34d1a3931a8}{number\+\_\+integer\+\_\+t}} = typename Basic\+Json\+Type\+::number\+\_\+integer\+\_\+t
+\item 
+using \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a8ed9bfb1db3dc5188bf3cc59fb1cd4e1}{number\+\_\+unsigned\+\_\+t}} = typename Basic\+Json\+Type\+::number\+\_\+unsigned\+\_\+t
+\item 
+using \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_ab57933dbe364e72e7df474f366e9f8ac}{number\+\_\+float\+\_\+t}} = typename Basic\+Json\+Type\+::number\+\_\+float\+\_\+t
+\item 
+using \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a74627140f406a413f4fc0bae2369ad60}{string\+\_\+t}} = typename Basic\+Json\+Type\+::string\+\_\+t
+\item 
+using \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a596e9e0fe721e62e84e6de2d610419d9}{binary\+\_\+t}} = typename Basic\+Json\+Type\+::binary\+\_\+t
+\item 
+using \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_aaa3f9f2e99ee783e5790c069e4138c02}{lexer\+\_\+t}} = \mbox{\hyperlink{classdetail_1_1lexer}{lexer}}$<$Basic\+Json\+Type, Input\+Adapter\+Type$>$
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Membros públicos}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a633810d42d3c5de215598f0e3009ba5c}{json\+\_\+sax\+\_\+dom\+\_\+parser}} (Basic\+Json\+Type \&r, const bool allow\+\_\+exceptions\+\_\+=true, \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_aaa3f9f2e99ee783e5790c069e4138c02}{lexer\+\_\+t}} \texorpdfstring{$\ast$}{*}lexer\+\_\+=nullptr)
+\item 
+\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a34ca560890d1126e7a57683f3c9296c8}{json\+\_\+sax\+\_\+dom\+\_\+parser}} (const \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{json\+\_\+sax\+\_\+dom\+\_\+parser}} \&)=delete
+\item 
+\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_ad00e9f38b0a249aaf0ea09ee2a69c8c7}{json\+\_\+sax\+\_\+dom\+\_\+parser}} (\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{json\+\_\+sax\+\_\+dom\+\_\+parser}} \&\&)=default
+\item 
+\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{json\+\_\+sax\+\_\+dom\+\_\+parser}} \& \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a4af2b7ba4bc3f5bfad700e5c5c6d9b1d}{operator=}} (const \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{json\+\_\+sax\+\_\+dom\+\_\+parser}} \&)=delete
+\item 
+\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{json\+\_\+sax\+\_\+dom\+\_\+parser}} \& \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_afa4acacedffa23e3ec3372405a56ed5e}{operator=}} (\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{json\+\_\+sax\+\_\+dom\+\_\+parser}} \&\&)=default
+\item 
+\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a822f8331da4ed76150d6af109fc83782}{\texorpdfstring{$\sim$}{\string~}json\+\_\+sax\+\_\+dom\+\_\+parser}} ()=default
+\item 
+bool \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_aed582a4634500ffbcbb14700065c495f}{null}} ()
+\item 
+bool \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_aade357014847160c7504b959cfa529e6}{boolean}} (bool val)
+\item 
+bool \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_aff0a7042f9b30315b9a60e5e607d367f}{number\+\_\+integer}} (\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a67fb98ac139bc25c42a2d34d1a3931a8}{number\+\_\+integer\+\_\+t}} val)
+\item 
+bool \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a32ea55c68ef713bbec26c9cf6723ee14}{number\+\_\+unsigned}} (\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a8ed9bfb1db3dc5188bf3cc59fb1cd4e1}{number\+\_\+unsigned\+\_\+t}} val)
+\item 
+bool \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a31a6dd249ce0640bfd738b5bf44b46a1}{number\+\_\+float}} (\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_ab57933dbe364e72e7df474f366e9f8ac}{number\+\_\+float\+\_\+t}} val, const \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a74627140f406a413f4fc0bae2369ad60}{string\+\_\+t}} \&)
+\item 
+bool \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_aeea528b61bffcae34d8a93560ac2b7c7}{string}} (\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a74627140f406a413f4fc0bae2369ad60}{string\+\_\+t}} \&val)
+\item 
+bool \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a4e64a47a56527417ce976a9a14688be2}{binary}} (\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a596e9e0fe721e62e84e6de2d610419d9}{binary\+\_\+t}} \&val)
+\item 
+bool \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a65c9afecd60c3774278a37efe4f34518}{start\+\_\+object}} (\mbox{\hyperlink{namespacestd_a2a88bc267d8fe2228f9ef18e79d79268}{std\+::size\+\_\+t}} len)
+\item 
+bool \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a6a8ecf215c3259c980ba025c42e56268}{key}} (\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a74627140f406a413f4fc0bae2369ad60}{string\+\_\+t}} \&val)
+\item 
+bool \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a711aab65ea615f5f8fa97ce2db9f876d}{end\+\_\+object}} ()
+\item 
+bool \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_ab47560ea9aebc6a25c0e2939bc8c95d0}{start\+\_\+array}} (\mbox{\hyperlink{namespacestd_a2a88bc267d8fe2228f9ef18e79d79268}{std\+::size\+\_\+t}} len)
+\item 
+bool \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_ac231a6daa1ea84f5d21cc1c6855dd3b5}{end\+\_\+array}} ()
+\item 
+{\footnotesize template$<$class Exception$>$ }\\bool \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a9227facf2424614f060607ed83f96a7d}{parse\+\_\+error}} (\mbox{\hyperlink{namespacestd_a2a88bc267d8fe2228f9ef18e79d79268}{std\+::size\+\_\+t}}, const std\+::string \&, const Exception \&ex)
+\item 
+constexpr bool \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_ae259ef999328a5342198d364676b1cbf}{is\+\_\+errored}} () const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Membros privados}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename Value$>$ }\\\mbox{\hyperlink{hedley_8hpp_a5f2aaec3b681d0a72f7d6e90b70cdcd1}{JSON\+\_\+\+HEDLEY\+\_\+\+RETURNS\+\_\+\+NON\+\_\+\+NULL}} Basic\+Json\+Type \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_abac209029dfdb96ae076e5c906f133c7}{handle\+\_\+value}} (Value \&\&v)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Atributos Privados}
+\begin{DoxyCompactItemize}
+\item 
+Basic\+Json\+Type \& \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_abbbef419c8633ddc2cc68c2fe3282e94}{root}}
+\begin{DoxyCompactList}\small\item\em the parsed JSON value \end{DoxyCompactList}\item 
+std\+::vector$<$ Basic\+Json\+Type \texorpdfstring{$\ast$}{*} $>$ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a32351b333b3ca419577d58e8d7504ef8}{ref\+\_\+stack}} \{\}
+\begin{DoxyCompactList}\small\item\em stack to model hierarchy of values \end{DoxyCompactList}\item 
+Basic\+Json\+Type \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a577d27768125cbc32147a9f749ac3596}{object\+\_\+element}} = nullptr
+\begin{DoxyCompactList}\small\item\em helper to hold the reference for the next object element \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_ad91ca3e908cd9e1556881ab931568515}{errored}} = false
+\begin{DoxyCompactList}\small\item\em whether a syntax error occurred \end{DoxyCompactList}\item 
+const bool \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_aaf695b67e6f8499bd358c240ce89f3ad}{allow\+\_\+exceptions}} = true
+\begin{DoxyCompactList}\small\item\em whether to throw exceptions in case of errors \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_aaa3f9f2e99ee783e5790c069e4138c02}{lexer\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a29701e8eb372adf7a7fc46c346691ccb}{m\+\_\+lexer\+\_\+ref}} = nullptr
+\begin{DoxyCompactList}\small\item\em the lexer reference to obtain the current position \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrição detalhada}
+\subsubsection*{template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$\newline
+class detail\+::json\+\_\+sax\+\_\+dom\+\_\+parser$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$}
+SAX implementation to create a JSON value from SAX events. 
+
+This class implements the \doxylink{structjson__sax}{json\+\_\+sax} interface and processes the SAX events to create a JSON value which makes it basically a DOM parser. The structure or hierarchy of the JSON value is managed by the stack {\ttfamily ref\+\_\+stack} which contains a pointer to the respective array or object for each recursion depth.
+
+After successful parsing, the value that is passed by reference to the constructor contains the parsed value.
+
+
+\begin{DoxyTemplParams}{Parâmetros de template}
+{\em Basic\+Json\+Type} & the JSON type \\
+\hline
+\end{DoxyTemplParams}
+
+
+\label{doc-typedef-members}
+\Hypertarget{classdetail_1_1json__sax__dom__parser_doc-typedef-members}
+\doxysubsection{Documentação das definições de tipo}
+\Hypertarget{classdetail_1_1json__sax__dom__parser_a596e9e0fe721e62e84e6de2d610419d9}\index{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}!binary\_t@{binary\_t}}
+\index{binary\_t@{binary\_t}!detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{binary\_t}{binary\_t}}
+{\footnotesize\ttfamily \label{classdetail_1_1json__sax__dom__parser_a596e9e0fe721e62e84e6de2d610419d9} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+using \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{detail\+::json\+\_\+sax\+\_\+dom\+\_\+parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::binary\+\_\+t = typename Basic\+Json\+Type\+::binary\+\_\+t}
+
+\Hypertarget{classdetail_1_1json__sax__dom__parser_aaa3f9f2e99ee783e5790c069e4138c02}\index{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}!lexer\_t@{lexer\_t}}
+\index{lexer\_t@{lexer\_t}!detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{lexer\_t}{lexer\_t}}
+{\footnotesize\ttfamily \label{classdetail_1_1json__sax__dom__parser_aaa3f9f2e99ee783e5790c069e4138c02} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+using \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{detail\+::json\+\_\+sax\+\_\+dom\+\_\+parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::lexer\+\_\+t = \mbox{\hyperlink{classdetail_1_1lexer}{lexer}}$<$Basic\+Json\+Type, Input\+Adapter\+Type$>$}
+
+\Hypertarget{classdetail_1_1json__sax__dom__parser_ab57933dbe364e72e7df474f366e9f8ac}\index{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}!number\_float\_t@{number\_float\_t}}
+\index{number\_float\_t@{number\_float\_t}!detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{number\_float\_t}{number\_float\_t}}
+{\footnotesize\ttfamily \label{classdetail_1_1json__sax__dom__parser_ab57933dbe364e72e7df474f366e9f8ac} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+using \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{detail\+::json\+\_\+sax\+\_\+dom\+\_\+parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::number\+\_\+float\+\_\+t = typename Basic\+Json\+Type\+::number\+\_\+float\+\_\+t}
+
+\Hypertarget{classdetail_1_1json__sax__dom__parser_a67fb98ac139bc25c42a2d34d1a3931a8}\index{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}!number\_integer\_t@{number\_integer\_t}}
+\index{number\_integer\_t@{number\_integer\_t}!detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{number\_integer\_t}{number\_integer\_t}}
+{\footnotesize\ttfamily \label{classdetail_1_1json__sax__dom__parser_a67fb98ac139bc25c42a2d34d1a3931a8} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+using \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{detail\+::json\+\_\+sax\+\_\+dom\+\_\+parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::number\+\_\+integer\+\_\+t = typename Basic\+Json\+Type\+::number\+\_\+integer\+\_\+t}
+
+\Hypertarget{classdetail_1_1json__sax__dom__parser_a8ed9bfb1db3dc5188bf3cc59fb1cd4e1}\index{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}!number\_unsigned\_t@{number\_unsigned\_t}}
+\index{number\_unsigned\_t@{number\_unsigned\_t}!detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{number\_unsigned\_t}{number\_unsigned\_t}}
+{\footnotesize\ttfamily \label{classdetail_1_1json__sax__dom__parser_a8ed9bfb1db3dc5188bf3cc59fb1cd4e1} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+using \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{detail\+::json\+\_\+sax\+\_\+dom\+\_\+parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::number\+\_\+unsigned\+\_\+t = typename Basic\+Json\+Type\+::number\+\_\+unsigned\+\_\+t}
+
+\Hypertarget{classdetail_1_1json__sax__dom__parser_a74627140f406a413f4fc0bae2369ad60}\index{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}!string\_t@{string\_t}}
+\index{string\_t@{string\_t}!detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{string\_t}{string\_t}}
+{\footnotesize\ttfamily \label{classdetail_1_1json__sax__dom__parser_a74627140f406a413f4fc0bae2369ad60} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+using \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{detail\+::json\+\_\+sax\+\_\+dom\+\_\+parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::string\+\_\+t = typename Basic\+Json\+Type\+::string\+\_\+t}
+
+
+
+\label{doc-constructors}
+\Hypertarget{classdetail_1_1json__sax__dom__parser_doc-constructors}
+\doxysubsection{Documentação dos Construtores \& Destrutor}
+\Hypertarget{classdetail_1_1json__sax__dom__parser_a633810d42d3c5de215598f0e3009ba5c}\index{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}!json\_sax\_dom\_parser@{json\_sax\_dom\_parser}}
+\index{json\_sax\_dom\_parser@{json\_sax\_dom\_parser}!detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{json\_sax\_dom\_parser()}{json\_sax\_dom\_parser()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
+{\footnotesize\ttfamily \label{classdetail_1_1json__sax__dom__parser_a633810d42d3c5de215598f0e3009ba5c} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{detail\+::json\+\_\+sax\+\_\+dom\+\_\+parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::json\+\_\+sax\+\_\+dom\+\_\+parser (\begin{DoxyParamCaption}\item[{Basic\+Json\+Type \&}]{r}{, }\item[{const bool}]{allow\+\_\+exceptions\+\_\+}{ = {\ttfamily true}, }\item[{\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_aaa3f9f2e99ee783e5790c069e4138c02}{lexer\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{lexer\+\_\+}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+
+\begin{DoxyParams}[1]{Parâmetros}
+\mbox{\texttt{in,out}}  & {\em r} & reference to a JSON value that is manipulated while parsing \\
+\hline
+\mbox{\texttt{in}}  & {\em allow\+\_\+exceptions\+\_\+} & whether parse errors yield exceptions \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00183\ \ \ \ \ \ \ \ \ :\ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_abbbef419c8633ddc2cc68c2fe3282e94}{root}}(\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{r}}),\ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_aaf695b67e6f8499bd358c240ce89f3ad}{allow\_exceptions}}(\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{allow\_exceptions\_}}),\ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a29701e8eb372adf7a7fc46c346691ccb}{m\_lexer\_ref}}(\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{lexer\_}})}
+\DoxyCodeLine{00184\ \ \ \ \ \{\}}
+
+\end{DoxyCode}
+\Hypertarget{classdetail_1_1json__sax__dom__parser_a34ca560890d1126e7a57683f3c9296c8}\index{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}!json\_sax\_dom\_parser@{json\_sax\_dom\_parser}}
+\index{json\_sax\_dom\_parser@{json\_sax\_dom\_parser}!detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{json\_sax\_dom\_parser()}{json\_sax\_dom\_parser()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+{\footnotesize\ttfamily \label{classdetail_1_1json__sax__dom__parser_a34ca560890d1126e7a57683f3c9296c8} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{detail\+::json\+\_\+sax\+\_\+dom\+\_\+parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::json\+\_\+sax\+\_\+dom\+\_\+parser (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{json\+\_\+sax\+\_\+dom\+\_\+parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$ \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+\Hypertarget{classdetail_1_1json__sax__dom__parser_ad00e9f38b0a249aaf0ea09ee2a69c8c7}\index{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}!json\_sax\_dom\_parser@{json\_sax\_dom\_parser}}
+\index{json\_sax\_dom\_parser@{json\_sax\_dom\_parser}!detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{json\_sax\_dom\_parser()}{json\_sax\_dom\_parser()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily \label{classdetail_1_1json__sax__dom__parser_ad00e9f38b0a249aaf0ea09ee2a69c8c7} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{detail\+::json\+\_\+sax\+\_\+dom\+\_\+parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::json\+\_\+sax\+\_\+dom\+\_\+parser (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{json\+\_\+sax\+\_\+dom\+\_\+parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$ \&\&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+\Hypertarget{classdetail_1_1json__sax__dom__parser_a822f8331da4ed76150d6af109fc83782}\index{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}!````~json\_sax\_dom\_parser@{\texorpdfstring{$\sim$}{\string~}json\_sax\_dom\_parser}}
+\index{````~json\_sax\_dom\_parser@{\texorpdfstring{$\sim$}{\string~}json\_sax\_dom\_parser}!detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}json\_sax\_dom\_parser()}{\string~json\_sax\_dom\_parser()}}
+{\footnotesize\ttfamily \label{classdetail_1_1json__sax__dom__parser_a822f8331da4ed76150d6af109fc83782} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{detail\+::json\+\_\+sax\+\_\+dom\+\_\+parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::\texorpdfstring{$\sim$}{\string~}\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{json\+\_\+sax\+\_\+dom\+\_\+parser}} (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+\label{doc-func-members}
+\Hypertarget{classdetail_1_1json__sax__dom__parser_doc-func-members}
+\doxysubsection{Documentação das funções}
+\Hypertarget{classdetail_1_1json__sax__dom__parser_a4e64a47a56527417ce976a9a14688be2}\index{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}!binary@{binary}}
+\index{binary@{binary}!detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{binary()}{binary()}}
+{\footnotesize\ttfamily \label{classdetail_1_1json__sax__dom__parser_a4e64a47a56527417ce976a9a14688be2} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+bool \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{detail\+::json\+\_\+sax\+\_\+dom\+\_\+parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::binary (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a596e9e0fe721e62e84e6de2d610419d9}{binary\+\_\+t}} \&}]{val}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00230\ \ \ \ \ \{}
+\DoxyCodeLine{00231\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_abac209029dfdb96ae076e5c906f133c7}{handle\_value}}(\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{std::move}}(\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{val}}));}
+\DoxyCodeLine{00232\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00233\ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{classdetail_1_1json__sax__dom__parser_aade357014847160c7504b959cfa529e6}\index{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}!boolean@{boolean}}
+\index{boolean@{boolean}!detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{boolean()}{boolean()}}
+{\footnotesize\ttfamily \label{classdetail_1_1json__sax__dom__parser_aade357014847160c7504b959cfa529e6} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+bool \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{detail\+::json\+\_\+sax\+\_\+dom\+\_\+parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::boolean (\begin{DoxyParamCaption}\item[{bool}]{val}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00200\ \ \ \ \ \{}
+\DoxyCodeLine{00201\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_abac209029dfdb96ae076e5c906f133c7}{handle\_value}}(\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{val}});}
+\DoxyCodeLine{00202\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00203\ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{classdetail_1_1json__sax__dom__parser_ac231a6daa1ea84f5d21cc1c6855dd3b5}\index{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}!end\_array@{end\_array}}
+\index{end\_array@{end\_array}!detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{end\_array()}{end\_array()}}
+{\footnotesize\ttfamily \label{classdetail_1_1json__sax__dom__parser_ac231a6daa1ea84f5d21cc1c6855dd3b5} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+bool \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{detail\+::json\+\_\+sax\+\_\+dom\+\_\+parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::end\+\_\+array (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00308\ \ \ \ \ \{}
+\DoxyCodeLine{00309\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{macro__scope_8hpp_a69f131cff49da1989667220173fbeae6}{JSON\_ASSERT}}(!\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a32351b333b3ca419577d58e8d7504ef8}{ref\_stack}}.empty());}
+\DoxyCodeLine{00310\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{macro__scope_8hpp_a69f131cff49da1989667220173fbeae6}{JSON\_ASSERT}}(\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a32351b333b3ca419577d58e8d7504ef8}{ref\_stack}}.back()-\/>is\_array());}
+\DoxyCodeLine{00311\ }
+\DoxyCodeLine{00312\ \textcolor{preprocessor}{\#if\ JSON\_DIAGNOSTIC\_POSITIONS}}
+\DoxyCodeLine{00313\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a29701e8eb372adf7a7fc46c346691ccb}{m\_lexer\_ref}})}
+\DoxyCodeLine{00314\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00315\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Lexer's\ position\ is\ past\ the\ closing\ bracket,\ so\ set\ that\ as\ the\ end\ position.}}
+\DoxyCodeLine{00316\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a32351b333b3ca419577d58e8d7504ef8}{ref\_stack}}.back()-\/>end\_position\ =\ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a29701e8eb372adf7a7fc46c346691ccb}{m\_lexer\_ref}}-\/>get\_position();}
+\DoxyCodeLine{00317\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00318\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00319\ }
+\DoxyCodeLine{00320\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a32351b333b3ca419577d58e8d7504ef8}{ref\_stack}}.back()-\/>set\_parents();}
+\DoxyCodeLine{00321\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a32351b333b3ca419577d58e8d7504ef8}{ref\_stack}}.pop\_back();}
+\DoxyCodeLine{00322\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00323\ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{classdetail_1_1json__sax__dom__parser_a711aab65ea615f5f8fa97ce2db9f876d}\index{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}!end\_object@{end\_object}}
+\index{end\_object@{end\_object}!detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{end\_object()}{end\_object()}}
+{\footnotesize\ttfamily \label{classdetail_1_1json__sax__dom__parser_a711aab65ea615f5f8fa97ce2db9f876d} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+bool \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{detail\+::json\+\_\+sax\+\_\+dom\+\_\+parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::end\+\_\+object (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00269\ \ \ \ \ \{}
+\DoxyCodeLine{00270\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{macro__scope_8hpp_a69f131cff49da1989667220173fbeae6}{JSON\_ASSERT}}(!\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a32351b333b3ca419577d58e8d7504ef8}{ref\_stack}}.empty());}
+\DoxyCodeLine{00271\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{macro__scope_8hpp_a69f131cff49da1989667220173fbeae6}{JSON\_ASSERT}}(\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a32351b333b3ca419577d58e8d7504ef8}{ref\_stack}}.back()-\/>is\_object());}
+\DoxyCodeLine{00272\ }
+\DoxyCodeLine{00273\ \textcolor{preprocessor}{\#if\ JSON\_DIAGNOSTIC\_POSITIONS}}
+\DoxyCodeLine{00274\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a29701e8eb372adf7a7fc46c346691ccb}{m\_lexer\_ref}})}
+\DoxyCodeLine{00275\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00276\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Lexer's\ position\ is\ past\ the\ closing\ brace,\ so\ set\ that\ as\ the\ end\ position.}}
+\DoxyCodeLine{00277\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a32351b333b3ca419577d58e8d7504ef8}{ref\_stack}}.back()-\/>end\_position\ =\ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a29701e8eb372adf7a7fc46c346691ccb}{m\_lexer\_ref}}-\/>get\_position();}
+\DoxyCodeLine{00278\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00279\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00280\ }
+\DoxyCodeLine{00281\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a32351b333b3ca419577d58e8d7504ef8}{ref\_stack}}.back()-\/>set\_parents();}
+\DoxyCodeLine{00282\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a32351b333b3ca419577d58e8d7504ef8}{ref\_stack}}.pop\_back();}
+\DoxyCodeLine{00283\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00284\ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{classdetail_1_1json__sax__dom__parser_abac209029dfdb96ae076e5c906f133c7}\index{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}!handle\_value@{handle\_value}}
+\index{handle\_value@{handle\_value}!detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{handle\_value()}{handle\_value()}}
+{\footnotesize\ttfamily \label{classdetail_1_1json__sax__dom__parser_abac209029dfdb96ae076e5c906f133c7} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+template$<$typename Value$>$ \\
+\mbox{\hyperlink{hedley_8hpp_a5f2aaec3b681d0a72f7d6e90b70cdcd1}{JSON\+\_\+\+HEDLEY\+\_\+\+RETURNS\+\_\+\+NON\+\_\+\+NULL}} Basic\+Json\+Type \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{detail\+::json\+\_\+sax\+\_\+dom\+\_\+parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::handle\+\_\+value (\begin{DoxyParamCaption}\item[{Value \&\&}]{v}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+\begin{DoxyInvariant}{Invariante}
+If the ref stack is empty, then the passed value will be the new root. 
+
+If the ref stack contains a value, then it is an array or an object to which we can add elements 
+\end{DoxyInvariant}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00422\ \ \ \ \ \{}
+\DoxyCodeLine{00423\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a32351b333b3ca419577d58e8d7504ef8}{ref\_stack}}.empty())}
+\DoxyCodeLine{00424\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00425\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_abbbef419c8633ddc2cc68c2fe3282e94}{root}}\ =\ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{BasicJsonType}}(\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{std::forward<Value>}}(\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{v}}));}
+\DoxyCodeLine{00426\ }
+\DoxyCodeLine{00427\ \textcolor{preprocessor}{\#if\ JSON\_DIAGNOSTIC\_POSITIONS}}
+\DoxyCodeLine{00428\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{handle\_diagnostic\_positions\_for\_json\_value}}(\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_abbbef419c8633ddc2cc68c2fe3282e94}{root}});}
+\DoxyCodeLine{00429\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00430\ }
+\DoxyCodeLine{00431\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \&\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_abbbef419c8633ddc2cc68c2fe3282e94}{root}};}
+\DoxyCodeLine{00432\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00433\ }
+\DoxyCodeLine{00434\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{macro__scope_8hpp_a69f131cff49da1989667220173fbeae6}{JSON\_ASSERT}}(\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a32351b333b3ca419577d58e8d7504ef8}{ref\_stack}}.back()-\/>is\_array()\ ||\ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a32351b333b3ca419577d58e8d7504ef8}{ref\_stack}}.back()-\/>is\_object());}
+\DoxyCodeLine{00435\ }
+\DoxyCodeLine{00436\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a32351b333b3ca419577d58e8d7504ef8}{ref\_stack}}.back()-\/>is\_array())}
+\DoxyCodeLine{00437\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00438\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a32351b333b3ca419577d58e8d7504ef8}{ref\_stack}}.back()-\/>m\_data.m\_value.array-\/>emplace\_back(\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{std::forward<Value>}}(\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{v}}));}
+\DoxyCodeLine{00439\ }
+\DoxyCodeLine{00440\ \textcolor{preprocessor}{\#if\ JSON\_DIAGNOSTIC\_POSITIONS}}
+\DoxyCodeLine{00441\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{handle\_diagnostic\_positions\_for\_json\_value}}(\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a32351b333b3ca419577d58e8d7504ef8}{ref\_stack}}.back()-\/>m\_data.m\_value.array-\/>back());}
+\DoxyCodeLine{00442\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00443\ }
+\DoxyCodeLine{00444\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \&(\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a32351b333b3ca419577d58e8d7504ef8}{ref\_stack}}.back()-\/>\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{m\_data}}.m\_value.array-\/>back());}
+\DoxyCodeLine{00445\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00446\ }
+\DoxyCodeLine{00447\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{macro__scope_8hpp_a69f131cff49da1989667220173fbeae6}{JSON\_ASSERT}}(\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a32351b333b3ca419577d58e8d7504ef8}{ref\_stack}}.back()-\/>is\_object());}
+\DoxyCodeLine{00448\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{macro__scope_8hpp_a69f131cff49da1989667220173fbeae6}{JSON\_ASSERT}}(\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a577d27768125cbc32147a9f749ac3596}{object\_element}});}
+\DoxyCodeLine{00449\ \ \ \ \ \ \ \ \ *\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a577d27768125cbc32147a9f749ac3596}{object\_element}}\ =\ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{BasicJsonType}}(\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{std::forward<Value>}}(\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{v}}));}
+\DoxyCodeLine{00450\ }
+\DoxyCodeLine{00451\ \textcolor{preprocessor}{\#if\ JSON\_DIAGNOSTIC\_POSITIONS}}
+\DoxyCodeLine{00452\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{handle\_diagnostic\_positions\_for\_json\_value}}(*\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a577d27768125cbc32147a9f749ac3596}{object\_element}});}
+\DoxyCodeLine{00453\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00454\ }
+\DoxyCodeLine{00455\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a577d27768125cbc32147a9f749ac3596}{object\_element}};}
+\DoxyCodeLine{00456\ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{classdetail_1_1json__sax__dom__parser_ae259ef999328a5342198d364676b1cbf}\index{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}!is\_errored@{is\_errored}}
+\index{is\_errored@{is\_errored}!detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{is\_errored()}{is\_errored()}}
+{\footnotesize\ttfamily \label{classdetail_1_1json__sax__dom__parser_ae259ef999328a5342198d364676b1cbf} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+bool \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{detail\+::json\+\_\+sax\+\_\+dom\+\_\+parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::is\+\_\+errored (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [constexpr]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00339\ \ \ \ \ \{}
+\DoxyCodeLine{00340\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_ad91ca3e908cd9e1556881ab931568515}{errored}};}
+\DoxyCodeLine{00341\ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{classdetail_1_1json__sax__dom__parser_a6a8ecf215c3259c980ba025c42e56268}\index{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}!key@{key}}
+\index{key@{key}!detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{key()}{key()}}
+{\footnotesize\ttfamily \label{classdetail_1_1json__sax__dom__parser_a6a8ecf215c3259c980ba025c42e56268} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+bool \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{detail\+::json\+\_\+sax\+\_\+dom\+\_\+parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::key (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a74627140f406a413f4fc0bae2369ad60}{string\+\_\+t}} \&}]{val}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00259\ \ \ \ \ \{}
+\DoxyCodeLine{00260\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{macro__scope_8hpp_a69f131cff49da1989667220173fbeae6}{JSON\_ASSERT}}(!\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a32351b333b3ca419577d58e8d7504ef8}{ref\_stack}}.empty());}
+\DoxyCodeLine{00261\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{macro__scope_8hpp_a69f131cff49da1989667220173fbeae6}{JSON\_ASSERT}}(\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a32351b333b3ca419577d58e8d7504ef8}{ref\_stack}}.back()-\/>is\_object());}
+\DoxyCodeLine{00262\ }
+\DoxyCodeLine{00263\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ add\ null\ at\ the\ given\ key\ and\ store\ the\ reference\ for\ later}}
+\DoxyCodeLine{00264\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a577d27768125cbc32147a9f749ac3596}{object\_element}}\ =\ \&(\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a32351b333b3ca419577d58e8d7504ef8}{ref\_stack}}.back()-\/>\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{m\_data}}.m\_value.object-\/>operator[](\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{val}}));}
+\DoxyCodeLine{00265\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00266\ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{classdetail_1_1json__sax__dom__parser_aed582a4634500ffbcbb14700065c495f}\index{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}!null@{null}}
+\index{null@{null}!detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{null()}{null()}}
+{\footnotesize\ttfamily \label{classdetail_1_1json__sax__dom__parser_aed582a4634500ffbcbb14700065c495f} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+bool \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{detail\+::json\+\_\+sax\+\_\+dom\+\_\+parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::null (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00194\ \ \ \ \ \{}
+\DoxyCodeLine{00195\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_abac209029dfdb96ae076e5c906f133c7}{handle\_value}}(\textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00196\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00197\ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{classdetail_1_1json__sax__dom__parser_a31a6dd249ce0640bfd738b5bf44b46a1}\index{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}!number\_float@{number\_float}}
+\index{number\_float@{number\_float}!detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{number\_float()}{number\_float()}}
+{\footnotesize\ttfamily \label{classdetail_1_1json__sax__dom__parser_a31a6dd249ce0640bfd738b5bf44b46a1} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+bool \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{detail\+::json\+\_\+sax\+\_\+dom\+\_\+parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::number\+\_\+float (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_ab57933dbe364e72e7df474f366e9f8ac}{number\+\_\+float\+\_\+t}}}]{val}{, }\item[{const \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a74627140f406a413f4fc0bae2369ad60}{string\+\_\+t}} \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00218\ \ \ \ \ \{}
+\DoxyCodeLine{00219\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_abac209029dfdb96ae076e5c906f133c7}{handle\_value}}(\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{val}});}
+\DoxyCodeLine{00220\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00221\ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{classdetail_1_1json__sax__dom__parser_aff0a7042f9b30315b9a60e5e607d367f}\index{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}!number\_integer@{number\_integer}}
+\index{number\_integer@{number\_integer}!detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{number\_integer()}{number\_integer()}}
+{\footnotesize\ttfamily \label{classdetail_1_1json__sax__dom__parser_aff0a7042f9b30315b9a60e5e607d367f} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+bool \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{detail\+::json\+\_\+sax\+\_\+dom\+\_\+parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::number\+\_\+integer (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a67fb98ac139bc25c42a2d34d1a3931a8}{number\+\_\+integer\+\_\+t}}}]{val}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00206\ \ \ \ \ \{}
+\DoxyCodeLine{00207\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_abac209029dfdb96ae076e5c906f133c7}{handle\_value}}(\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{val}});}
+\DoxyCodeLine{00208\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00209\ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{classdetail_1_1json__sax__dom__parser_a32ea55c68ef713bbec26c9cf6723ee14}\index{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}!number\_unsigned@{number\_unsigned}}
+\index{number\_unsigned@{number\_unsigned}!detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{number\_unsigned()}{number\_unsigned()}}
+{\footnotesize\ttfamily \label{classdetail_1_1json__sax__dom__parser_a32ea55c68ef713bbec26c9cf6723ee14} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+bool \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{detail\+::json\+\_\+sax\+\_\+dom\+\_\+parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::number\+\_\+unsigned (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a8ed9bfb1db3dc5188bf3cc59fb1cd4e1}{number\+\_\+unsigned\+\_\+t}}}]{val}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00212\ \ \ \ \ \{}
+\DoxyCodeLine{00213\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_abac209029dfdb96ae076e5c906f133c7}{handle\_value}}(\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{val}});}
+\DoxyCodeLine{00214\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00215\ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{classdetail_1_1json__sax__dom__parser_a4af2b7ba4bc3f5bfad700e5c5c6d9b1d}\index{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classdetail_1_1json__sax__dom__parser_a4af2b7ba4bc3f5bfad700e5c5c6d9b1d} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{json\+\_\+sax\+\_\+dom\+\_\+parser}} \& \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{detail\+::json\+\_\+sax\+\_\+dom\+\_\+parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::operator= (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{json\+\_\+sax\+\_\+dom\+\_\+parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$ \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+\Hypertarget{classdetail_1_1json__sax__dom__parser_afa4acacedffa23e3ec3372405a56ed5e}\index{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classdetail_1_1json__sax__dom__parser_afa4acacedffa23e3ec3372405a56ed5e} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{json\+\_\+sax\+\_\+dom\+\_\+parser}} \& \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{detail\+::json\+\_\+sax\+\_\+dom\+\_\+parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::operator= (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{json\+\_\+sax\+\_\+dom\+\_\+parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$ \&\&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+\Hypertarget{classdetail_1_1json__sax__dom__parser_a9227facf2424614f060607ed83f96a7d}\index{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}!parse\_error@{parse\_error}}
+\index{parse\_error@{parse\_error}!detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{parse\_error()}{parse\_error()}}
+{\footnotesize\ttfamily \label{classdetail_1_1json__sax__dom__parser_a9227facf2424614f060607ed83f96a7d} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+template$<$class Exception$>$ \\
+bool \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{detail\+::json\+\_\+sax\+\_\+dom\+\_\+parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::parse\+\_\+error (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacestd_a2a88bc267d8fe2228f9ef18e79d79268}{std\+::size\+\_\+t}}}]{}{, }\item[{const std\+::string \&}]{}{, }\item[{const Exception \&}]{ex}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00328\ \ \ \ \ \{}
+\DoxyCodeLine{00329\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_ad91ca3e908cd9e1556881ab931568515}{errored}}\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00330\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{void}\textcolor{keyword}{>}(\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{ex}});}
+\DoxyCodeLine{00331\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_aaf695b67e6f8499bd358c240ce89f3ad}{allow\_exceptions}})}
+\DoxyCodeLine{00332\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00333\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{macro__scope_8hpp_a6c274f6db2e65c1b66c7d41b06ad690f}{JSON\_THROW}}(\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{ex}});}
+\DoxyCodeLine{00334\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00335\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00336\ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{classdetail_1_1json__sax__dom__parser_ab47560ea9aebc6a25c0e2939bc8c95d0}\index{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}!start\_array@{start\_array}}
+\index{start\_array@{start\_array}!detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{start\_array()}{start\_array()}}
+{\footnotesize\ttfamily \label{classdetail_1_1json__sax__dom__parser_ab47560ea9aebc6a25c0e2939bc8c95d0} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+bool \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{detail\+::json\+\_\+sax\+\_\+dom\+\_\+parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::start\+\_\+array (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacestd_a2a88bc267d8fe2228f9ef18e79d79268}{std\+::size\+\_\+t}}}]{len}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00287\ \ \ \ \ \{}
+\DoxyCodeLine{00288\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a32351b333b3ca419577d58e8d7504ef8}{ref\_stack}}.push\_back(\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_abac209029dfdb96ae076e5c906f133c7}{handle\_value}}(\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{BasicJsonType::value\_t::array}}));}
+\DoxyCodeLine{00289\ }
+\DoxyCodeLine{00290\ \textcolor{preprocessor}{\#if\ JSON\_DIAGNOSTIC\_POSITIONS}}
+\DoxyCodeLine{00291\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Manually\ set\ the\ start\ position\ of\ the\ array\ here.}}
+\DoxyCodeLine{00292\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Ensure\ this\ is\ after\ the\ call\ to\ handle\_value\ to\ ensure\ correct\ start\ position.}}
+\DoxyCodeLine{00293\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a29701e8eb372adf7a7fc46c346691ccb}{m\_lexer\_ref}})}
+\DoxyCodeLine{00294\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00295\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a32351b333b3ca419577d58e8d7504ef8}{ref\_stack}}.back()-\/>start\_position\ =\ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a29701e8eb372adf7a7fc46c346691ccb}{m\_lexer\_ref}}-\/>get\_position()\ -\/\ 1;}
+\DoxyCodeLine{00296\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00297\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00298\ }
+\DoxyCodeLine{00299\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hedley_8hpp_a8df7de76ab3c9445f46f6994ec205bcd}{JSON\_HEDLEY\_UNLIKELY}}(\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{len}}\ !=\ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{detail::unknown\_size}}()\ \&\&\ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{len}}\ >\ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a32351b333b3ca419577d58e8d7504ef8}{ref\_stack}}.back()-\/>max\_size()))}
+\DoxyCodeLine{00300\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00301\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{macro__scope_8hpp_a6c274f6db2e65c1b66c7d41b06ad690f}{JSON\_THROW}}(\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{out\_of\_range::create}}(408,\ \mbox{\hyperlink{namespacedetail_a266fb3d4bf633ad6c506434cc91164da}{concat}}(\textcolor{stringliteral}{"{}excessive\ array\ size:\ "{}},\ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{std::to\_string}}(\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{len}})),\ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a32351b333b3ca419577d58e8d7504ef8}{ref\_stack}}.back()));}
+\DoxyCodeLine{00302\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00303\ }
+\DoxyCodeLine{00304\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00305\ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{classdetail_1_1json__sax__dom__parser_a65c9afecd60c3774278a37efe4f34518}\index{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}!start\_object@{start\_object}}
+\index{start\_object@{start\_object}!detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{start\_object()}{start\_object()}}
+{\footnotesize\ttfamily \label{classdetail_1_1json__sax__dom__parser_a65c9afecd60c3774278a37efe4f34518} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+bool \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{detail\+::json\+\_\+sax\+\_\+dom\+\_\+parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::start\+\_\+object (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacestd_a2a88bc267d8fe2228f9ef18e79d79268}{std\+::size\+\_\+t}}}]{len}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00236\ \ \ \ \ \{}
+\DoxyCodeLine{00237\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a32351b333b3ca419577d58e8d7504ef8}{ref\_stack}}.push\_back(\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_abac209029dfdb96ae076e5c906f133c7}{handle\_value}}(\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{BasicJsonType::value\_t::object}}));}
+\DoxyCodeLine{00238\ }
+\DoxyCodeLine{00239\ \textcolor{preprocessor}{\#if\ JSON\_DIAGNOSTIC\_POSITIONS}}
+\DoxyCodeLine{00240\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Manually\ set\ the\ start\ position\ of\ the\ object\ here.}}
+\DoxyCodeLine{00241\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Ensure\ this\ is\ after\ the\ call\ to\ handle\_value\ to\ ensure\ correct\ start\ position.}}
+\DoxyCodeLine{00242\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a29701e8eb372adf7a7fc46c346691ccb}{m\_lexer\_ref}})}
+\DoxyCodeLine{00243\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00244\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Lexer\ has\ read\ the\ first\ character\ of\ the\ object,\ so}}
+\DoxyCodeLine{00245\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ subtract\ 1\ from\ the\ position\ to\ get\ the\ correct\ start\ position.}}
+\DoxyCodeLine{00246\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a32351b333b3ca419577d58e8d7504ef8}{ref\_stack}}.back()-\/>start\_position\ =\ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a29701e8eb372adf7a7fc46c346691ccb}{m\_lexer\_ref}}-\/>get\_position()\ -\/\ 1;}
+\DoxyCodeLine{00247\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00248\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00249\ }
+\DoxyCodeLine{00250\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hedley_8hpp_a8df7de76ab3c9445f46f6994ec205bcd}{JSON\_HEDLEY\_UNLIKELY}}(\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{len}}\ !=\ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{detail::unknown\_size}}()\ \&\&\ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{len}}\ >\ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a32351b333b3ca419577d58e8d7504ef8}{ref\_stack}}.back()-\/>max\_size()))}
+\DoxyCodeLine{00251\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00252\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{macro__scope_8hpp_a6c274f6db2e65c1b66c7d41b06ad690f}{JSON\_THROW}}(\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{out\_of\_range::create}}(408,\ \mbox{\hyperlink{namespacedetail_a266fb3d4bf633ad6c506434cc91164da}{concat}}(\textcolor{stringliteral}{"{}excessive\ object\ size:\ "{}},\ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{std::to\_string}}(\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{len}})),\ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a32351b333b3ca419577d58e8d7504ef8}{ref\_stack}}.back()));}
+\DoxyCodeLine{00253\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00254\ }
+\DoxyCodeLine{00255\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00256\ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{classdetail_1_1json__sax__dom__parser_aeea528b61bffcae34d8a93560ac2b7c7}\index{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}!string@{string}}
+\index{string@{string}!detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{string()}{string()}}
+{\footnotesize\ttfamily \label{classdetail_1_1json__sax__dom__parser_aeea528b61bffcae34d8a93560ac2b7c7} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+bool \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{detail\+::json\+\_\+sax\+\_\+dom\+\_\+parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::string (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_a74627140f406a413f4fc0bae2369ad60}{string\+\_\+t}} \&}]{val}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00224\ \ \ \ \ \{}
+\DoxyCodeLine{00225\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_abac209029dfdb96ae076e5c906f133c7}{handle\_value}}(\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{val}});}
+\DoxyCodeLine{00226\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00227\ \ \ \ \ \}}
+
+\end{DoxyCode}
+
+
+\label{doc-variable-members}
+\Hypertarget{classdetail_1_1json__sax__dom__parser_doc-variable-members}
+\doxysubsection{Documentação dos dados membro}
+\Hypertarget{classdetail_1_1json__sax__dom__parser_aaf695b67e6f8499bd358c240ce89f3ad}\index{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}!allow\_exceptions@{allow\_exceptions}}
+\index{allow\_exceptions@{allow\_exceptions}!detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{allow\_exceptions}{allow\_exceptions}}
+{\footnotesize\ttfamily \label{classdetail_1_1json__sax__dom__parser_aaf695b67e6f8499bd358c240ce89f3ad} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+const bool \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{detail\+::json\+\_\+sax\+\_\+dom\+\_\+parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::allow\+\_\+exceptions = true\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+whether to throw exceptions in case of errors 
+
+\Hypertarget{classdetail_1_1json__sax__dom__parser_ad91ca3e908cd9e1556881ab931568515}\index{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}!errored@{errored}}
+\index{errored@{errored}!detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{errored}{errored}}
+{\footnotesize\ttfamily \label{classdetail_1_1json__sax__dom__parser_ad91ca3e908cd9e1556881ab931568515} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+bool \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{detail\+::json\+\_\+sax\+\_\+dom\+\_\+parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::errored = false\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+whether a syntax error occurred 
+
+\Hypertarget{classdetail_1_1json__sax__dom__parser_a29701e8eb372adf7a7fc46c346691ccb}\index{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}!m\_lexer\_ref@{m\_lexer\_ref}}
+\index{m\_lexer\_ref@{m\_lexer\_ref}!detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{m\_lexer\_ref}{m\_lexer\_ref}}
+{\footnotesize\ttfamily \label{classdetail_1_1json__sax__dom__parser_a29701e8eb372adf7a7fc46c346691ccb} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+\mbox{\hyperlink{classdetail_1_1json__sax__dom__parser_aaa3f9f2e99ee783e5790c069e4138c02}{lexer\+\_\+t}}\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{detail\+::json\+\_\+sax\+\_\+dom\+\_\+parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::m\+\_\+lexer\+\_\+ref = nullptr\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+the lexer reference to obtain the current position 
+
+\Hypertarget{classdetail_1_1json__sax__dom__parser_a577d27768125cbc32147a9f749ac3596}\index{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}!object\_element@{object\_element}}
+\index{object\_element@{object\_element}!detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{object\_element}{object\_element}}
+{\footnotesize\ttfamily \label{classdetail_1_1json__sax__dom__parser_a577d27768125cbc32147a9f749ac3596} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+Basic\+Json\+Type\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{detail\+::json\+\_\+sax\+\_\+dom\+\_\+parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::object\+\_\+element = nullptr\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+helper to hold the reference for the next object element 
+
+\Hypertarget{classdetail_1_1json__sax__dom__parser_a32351b333b3ca419577d58e8d7504ef8}\index{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}!ref\_stack@{ref\_stack}}
+\index{ref\_stack@{ref\_stack}!detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{ref\_stack}{ref\_stack}}
+{\footnotesize\ttfamily \label{classdetail_1_1json__sax__dom__parser_a32351b333b3ca419577d58e8d7504ef8} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+std\+::vector$<$Basic\+Json\+Type\texorpdfstring{$\ast$}{*}$>$ \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{detail\+::json\+\_\+sax\+\_\+dom\+\_\+parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::ref\+\_\+stack \{\}\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+stack to model hierarchy of values 
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00461\ \{\};}
+
+\end{DoxyCode}
+\Hypertarget{classdetail_1_1json__sax__dom__parser_abbbef419c8633ddc2cc68c2fe3282e94}\index{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}!root@{root}}
+\index{root@{root}!detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$@{detail::json\_sax\_dom\_parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{root}{root}}
+{\footnotesize\ttfamily \label{classdetail_1_1json__sax__dom__parser_abbbef419c8633ddc2cc68c2fe3282e94} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+Basic\+Json\+Type\& \mbox{\hyperlink{classdetail_1_1json__sax__dom__parser}{detail\+::json\+\_\+sax\+\_\+dom\+\_\+parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::root\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+the parsed JSON value 
+
+
+
+A documentação para esta classe foi gerada a partir do seguinte ficheiro\+:\begin{DoxyCompactItemize}
+\item 
+include/nlohmann/detail/input/\mbox{\hyperlink{json__sax_8hpp}{json\+\_\+sax.\+hpp}}\end{DoxyCompactItemize}

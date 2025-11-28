@@ -1,0 +1,434 @@
+\doxysection{Referência à classe Usuario}
+\hypertarget{class_usuario}{}\label{class_usuario}\index{Usuario@{Usuario}}
+
+
+{\ttfamily \#include $<$usuario.\+hpp$>$}
+
+Diagrama de heranças da classe Usuario\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_usuario}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membros públicos}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{class_usuario_af194ae382c089232b5d91bf5c93eee09}{set\+Id}} (int novo\+Id)
+\item 
+void \mbox{\hyperlink{class_usuario_a918a8afbab5ca37af4939ce34289fc64}{set\+Senha}} (const std\+::string \&nova\+Senha)
+\item 
+\mbox{\hyperlink{class_usuario_aa85a5371a098dfba5449140d9b8a472f}{Usuario}} ()
+\item 
+\mbox{\hyperlink{class_usuario_a6fed2a0c17e91a5c7287688088d65b08}{Usuario}} (std\+::string \mbox{\hyperlink{class_usuario_a6fb4c3a94f863e6d7e12821cb2362e28}{nome}}, std\+::string \mbox{\hyperlink{class_usuario_aa068d5dd3ec8f4cb1f45147d6ee74f1b}{email}})
+\item 
+virtual \mbox{\hyperlink{class_usuario_a57ecd165d8c489ebf5f10ab95350a5f9}{\texorpdfstring{$\sim$}{\string~}\+Usuario}} ()=default
+\item 
+virtual void \mbox{\hyperlink{class_usuario_a7b25161d45738b07d5bb9b42c6982647}{to\+\_\+json}} (nlohmann\+::json \&j) const
+\item 
+virtual void \mbox{\hyperlink{class_usuario_af46ed09a2be67ff6a26f3343784c4809}{from\+\_\+json}} (const nlohmann\+::json \&j)
+\item 
+int \mbox{\hyperlink{class_usuario_a654c2014a73c6361cbcf40af60098229}{get\+Id}} () const
+\item 
+std\+::string \mbox{\hyperlink{class_usuario_a7ecc74b7950190ce12e3cd6cc551238b}{get\+Nome}} () const
+\item 
+std\+::string \mbox{\hyperlink{class_usuario_ab2539a1ac5c44f6d59271ed641243b56}{get\+Email}} () const
+\item 
+const std\+::vector$<$ int $>$ \& \mbox{\hyperlink{class_usuario_ae2851a4e947ade91303d6f6c97f70e79}{get\+Seguidores}} () const
+\item 
+const std\+::vector$<$ int $>$ \& \mbox{\hyperlink{class_usuario_ab658c65463ca1ea1a645e46b454e1706}{get\+Seguindo}} () const
+\item 
+int \mbox{\hyperlink{class_usuario_a9e2bd7c1812b293b2a2d1ca778a3fede}{get\+Num\+Seguindo}} () const
+\item 
+void \mbox{\hyperlink{class_usuario_a7d3b5791486a2a5df41f2ca3ba7b3509}{editar\+Perfil}} (const std\+::string \&novo\+Nome, const std\+::string \&novo\+Email)
+\item 
+void \mbox{\hyperlink{class_usuario_a8fe382695581723c2d6eba76ce896fa8}{seguir\+Usuario}} (int id\+Usuario)
+\item 
+void \mbox{\hyperlink{class_usuario_ac460b61d7f2c8254de547b081149e5ea}{deixar\+De\+Seguir}} (int id\+Usuario)
+\item 
+void \mbox{\hyperlink{class_usuario_a9c4c5799af57ed3f34969e1b2bc635f1}{adicionar\+Seguidor}} (int id\+Seguidor)
+\item 
+void \mbox{\hyperlink{class_usuario_a5a6df8fafae0d0e3a2ef4abbe2924650}{remover\+Seguidor}} (int id\+Seguidor)
+\item 
+virtual bool \mbox{\hyperlink{class_usuario_a4f919f3c0912032607413af8fbba0861}{acessar\+Dados\+Users}} () const =0
+\item 
+virtual bool \mbox{\hyperlink{class_usuario_a74ab71b81ca942677dcb4a9e89e90855}{acessar\+Seguranca\+Digital}} () const =0
+\item 
+virtual std\+::string \mbox{\hyperlink{class_usuario_a91d028adcb27c16f85cf9fb6c84435a8}{nivel\+Acesso}} () const =0
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Membros públicos estáticos}
+\begin{DoxyCompactItemize}
+\item 
+static void \mbox{\hyperlink{class_usuario_a1c1bd0bcb99ed3f616fe52b87a94a9a1}{atualizar\+Proximo\+Id}} (int novo\+Id)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Atributos Públicos}
+\begin{DoxyCompactItemize}
+\item 
+std\+::string \mbox{\hyperlink{class_usuario_a5f324af32e988e55160d5f3651b5d2b1}{senha}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Atributos Protegidos}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{class_usuario_aacd3685a7ff662db5c57e3e4433187ae}{id}}
+\item 
+std\+::string \mbox{\hyperlink{class_usuario_a6fb4c3a94f863e6d7e12821cb2362e28}{nome}}
+\item 
+std\+::string \mbox{\hyperlink{class_usuario_aa068d5dd3ec8f4cb1f45147d6ee74f1b}{email}}
+\item 
+std\+::vector$<$ int $>$ \mbox{\hyperlink{class_usuario_a429a55ee7ed374c60e91c45b6bdb91b0}{seguidores}}
+\item 
+std\+::vector$<$ int $>$ \mbox{\hyperlink{class_usuario_afa435960f7ab7c53903e456f6363d67a}{seguindo}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Atributos Protegidos Estáticos}
+\begin{DoxyCompactItemize}
+\item 
+static int \mbox{\hyperlink{class_usuario_a527ecb434d9d3b8f4abc6a098b08c282}{proximo\+Id}} = 1
+\end{DoxyCompactItemize}
+
+
+\label{doc-constructors}
+\Hypertarget{class_usuario_doc-constructors}
+\doxysubsection{Documentação dos Construtores \& Destrutor}
+\Hypertarget{class_usuario_aa85a5371a098dfba5449140d9b8a472f}\index{Usuario@{Usuario}!Usuario@{Usuario}}
+\index{Usuario@{Usuario}!Usuario@{Usuario}}
+\doxysubsubsection{\texorpdfstring{Usuario()}{Usuario()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{class_usuario_aa85a5371a098dfba5449140d9b8a472f} 
+Usuario\+::\+Usuario (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00031\ :\ \mbox{\hyperlink{class_usuario_aacd3685a7ff662db5c57e3e4433187ae}{id}}(\mbox{\hyperlink{class_usuario_a527ecb434d9d3b8f4abc6a098b08c282}{proximoId}}++)\ \{\}}
+
+\end{DoxyCode}
+\Hypertarget{class_usuario_a6fed2a0c17e91a5c7287688088d65b08}\index{Usuario@{Usuario}!Usuario@{Usuario}}
+\index{Usuario@{Usuario}!Usuario@{Usuario}}
+\doxysubsubsection{\texorpdfstring{Usuario()}{Usuario()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{class_usuario_a6fed2a0c17e91a5c7287688088d65b08} 
+Usuario\+::\+Usuario (\begin{DoxyParamCaption}\item[{std\+::string}]{nome}{, }\item[{std\+::string}]{email}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00005\ :\ \mbox{\hyperlink{class_usuario_aacd3685a7ff662db5c57e3e4433187ae}{id}}(\mbox{\hyperlink{class_usuario_a527ecb434d9d3b8f4abc6a098b08c282}{proximoId}}++),\ \mbox{\hyperlink{class_usuario_a6fb4c3a94f863e6d7e12821cb2362e28}{nome}}(\mbox{\hyperlink{class_usuario_a6fb4c3a94f863e6d7e12821cb2362e28}{nome}}),\ \mbox{\hyperlink{class_usuario_aa068d5dd3ec8f4cb1f45147d6ee74f1b}{email}}(\mbox{\hyperlink{class_usuario_aa068d5dd3ec8f4cb1f45147d6ee74f1b}{email}})\{\}}
+
+\end{DoxyCode}
+\Hypertarget{class_usuario_a57ecd165d8c489ebf5f10ab95350a5f9}\index{Usuario@{Usuario}!````~Usuario@{\texorpdfstring{$\sim$}{\string~}Usuario}}
+\index{````~Usuario@{\texorpdfstring{$\sim$}{\string~}Usuario}!Usuario@{Usuario}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}Usuario()}{\string~Usuario()}}
+{\footnotesize\ttfamily \label{class_usuario_a57ecd165d8c489ebf5f10ab95350a5f9} 
+virtual Usuario\+::\texorpdfstring{$\sim$}{\string~}\+Usuario (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}, {\ttfamily [default]}}
+
+
+
+\label{doc-func-members}
+\Hypertarget{class_usuario_doc-func-members}
+\doxysubsection{Documentação das funções}
+\Hypertarget{class_usuario_a4f919f3c0912032607413af8fbba0861}\index{Usuario@{Usuario}!acessarDadosUsers@{acessarDadosUsers}}
+\index{acessarDadosUsers@{acessarDadosUsers}!Usuario@{Usuario}}
+\doxysubsubsection{\texorpdfstring{acessarDadosUsers()}{acessarDadosUsers()}}
+{\footnotesize\ttfamily \label{class_usuario_a4f919f3c0912032607413af8fbba0861} 
+virtual bool Usuario\+::acessar\+Dados\+Users (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Implementado em \mbox{\hyperlink{class_usuario_adm_a58aa3ec5de7f818e2449274dd01ebb2a}{Usuario\+Adm}}, \mbox{\hyperlink{class_usuario_comum_a875bf7c4f683741800bd51db76b3ab52}{Usuario\+Comum}} e \mbox{\hyperlink{class_usuario_seguranca_a0ef5199b97b9aacd0b24d80026c9166c}{Usuario\+Seguranca}}.
+
+\Hypertarget{class_usuario_a74ab71b81ca942677dcb4a9e89e90855}\index{Usuario@{Usuario}!acessarSegurancaDigital@{acessarSegurancaDigital}}
+\index{acessarSegurancaDigital@{acessarSegurancaDigital}!Usuario@{Usuario}}
+\doxysubsubsection{\texorpdfstring{acessarSegurancaDigital()}{acessarSegurancaDigital()}}
+{\footnotesize\ttfamily \label{class_usuario_a74ab71b81ca942677dcb4a9e89e90855} 
+virtual bool Usuario\+::acessar\+Seguranca\+Digital (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Implementado em \mbox{\hyperlink{class_usuario_adm_a2029fd2c2e49a8c88e1c54ac476633b2}{Usuario\+Adm}}, \mbox{\hyperlink{class_usuario_comum_afc3c18654820bc57ecd37d6ca6bcd465}{Usuario\+Comum}} e \mbox{\hyperlink{class_usuario_seguranca_a9d11aab26fec8bc293c8240b28d9c300}{Usuario\+Seguranca}}.
+
+\Hypertarget{class_usuario_a9c4c5799af57ed3f34969e1b2bc635f1}\index{Usuario@{Usuario}!adicionarSeguidor@{adicionarSeguidor}}
+\index{adicionarSeguidor@{adicionarSeguidor}!Usuario@{Usuario}}
+\doxysubsubsection{\texorpdfstring{adicionarSeguidor()}{adicionarSeguidor()}}
+{\footnotesize\ttfamily \label{class_usuario_a9c4c5799af57ed3f34969e1b2bc635f1} 
+void Usuario\+::adicionar\+Seguidor (\begin{DoxyParamCaption}\item[{int}]{id\+Seguidor}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordflow}{if}\ (std::find(\mbox{\hyperlink{class_usuario_a429a55ee7ed374c60e91c45b6bdb91b0}{seguidores}}.begin(),\ \mbox{\hyperlink{class_usuario_a429a55ee7ed374c60e91c45b6bdb91b0}{seguidores}}.end(),\ idSeguidor)\ ==\ \mbox{\hyperlink{class_usuario_a429a55ee7ed374c60e91c45b6bdb91b0}{seguidores}}.end())\ \{}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_usuario_a429a55ee7ed374c60e91c45b6bdb91b0}{seguidores}}.push\_back(idSeguidor);}
+\DoxyCodeLine{00052\ \ \ \ \ \}}
+\DoxyCodeLine{00053\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_usuario_a1c1bd0bcb99ed3f616fe52b87a94a9a1}\index{Usuario@{Usuario}!atualizarProximoId@{atualizarProximoId}}
+\index{atualizarProximoId@{atualizarProximoId}!Usuario@{Usuario}}
+\doxysubsubsection{\texorpdfstring{atualizarProximoId()}{atualizarProximoId()}}
+{\footnotesize\ttfamily \label{class_usuario_a1c1bd0bcb99ed3f616fe52b87a94a9a1} 
+void Usuario\+::atualizar\+Proximo\+Id (\begin{DoxyParamCaption}\item[{int}]{novo\+Id}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00025\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (novoId\ >=\ \mbox{\hyperlink{class_usuario_a527ecb434d9d3b8f4abc6a098b08c282}{proximoId}})\ \{}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_usuario_a527ecb434d9d3b8f4abc6a098b08c282}{proximoId}}\ =\ novoId\ +\ 1;}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00029\ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_usuario_ac460b61d7f2c8254de547b081149e5ea}\index{Usuario@{Usuario}!deixarDeSeguir@{deixarDeSeguir}}
+\index{deixarDeSeguir@{deixarDeSeguir}!Usuario@{Usuario}}
+\doxysubsubsection{\texorpdfstring{deixarDeSeguir()}{deixarDeSeguir()}}
+{\footnotesize\ttfamily \label{class_usuario_ac460b61d7f2c8254de547b081149e5ea} 
+void Usuario\+::deixar\+De\+Seguir (\begin{DoxyParamCaption}\item[{int}]{id\+Usuario}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00046\ \ \ \ \ \mbox{\hyperlink{class_usuario_afa435960f7ab7c53903e456f6363d67a}{seguindo}}.erase(std::remove(\mbox{\hyperlink{class_usuario_afa435960f7ab7c53903e456f6363d67a}{seguindo}}.begin(),\ \mbox{\hyperlink{class_usuario_afa435960f7ab7c53903e456f6363d67a}{seguindo}}.end(),\ idUsuario),\ \mbox{\hyperlink{class_usuario_afa435960f7ab7c53903e456f6363d67a}{seguindo}}.end());}
+\DoxyCodeLine{00047\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_usuario_a7d3b5791486a2a5df41f2ca3ba7b3509}\index{Usuario@{Usuario}!editarPerfil@{editarPerfil}}
+\index{editarPerfil@{editarPerfil}!Usuario@{Usuario}}
+\doxysubsubsection{\texorpdfstring{editarPerfil()}{editarPerfil()}}
+{\footnotesize\ttfamily \label{class_usuario_a7d3b5791486a2a5df41f2ca3ba7b3509} 
+void Usuario\+::editar\+Perfil (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{novo\+Nome}{, }\item[{const std\+::string \&}]{novo\+Email}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00034\ \ \ \ \ \mbox{\hyperlink{class_usuario_a6fb4c3a94f863e6d7e12821cb2362e28}{nome}}\ =\ novoNome;}
+\DoxyCodeLine{00035\ \ \ \ \ \mbox{\hyperlink{class_usuario_aa068d5dd3ec8f4cb1f45147d6ee74f1b}{email}}\ =\ novoEmail;}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_usuario_af46ed09a2be67ff6a26f3343784c4809}\index{Usuario@{Usuario}!from\_json@{from\_json}}
+\index{from\_json@{from\_json}!Usuario@{Usuario}}
+\doxysubsubsection{\texorpdfstring{from\_json()}{from\_json()}}
+{\footnotesize\ttfamily \label{class_usuario_af46ed09a2be67ff6a26f3343784c4809} 
+void Usuario\+::from\+\_\+json (\begin{DoxyParamCaption}\item[{const nlohmann\+::json \&}]{j}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Reimplementado em \mbox{\hyperlink{class_usuario_adm_ac75849c89b8bacd3cd6a61f443493c39}{Usuario\+Adm}}, \mbox{\hyperlink{class_usuario_comum_a70f9a207d2e0a8e08a9d3ff174937aee}{Usuario\+Comum}} e \mbox{\hyperlink{class_usuario_seguranca_a3c2e581c9e7fe059428f7c947f19af29}{Usuario\+Seguranca}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00070\ \ \ \ \ j.at(\textcolor{stringliteral}{"{}id"{}}).get\_to(this-\/>\textcolor{keywordtype}{id});}
+\DoxyCodeLine{00071\ \ \ \ \ j.at(\textcolor{stringliteral}{"{}nome"{}}).get\_to(this-\/>\mbox{\hyperlink{class_usuario_a6fb4c3a94f863e6d7e12821cb2362e28}{nome}});}
+\DoxyCodeLine{00072\ \ \ \ \ j.at(\textcolor{stringliteral}{"{}email"{}}).get\_to(this-\/>\mbox{\hyperlink{class_usuario_aa068d5dd3ec8f4cb1f45147d6ee74f1b}{email}});}
+\DoxyCodeLine{00073\ \ \ \ \ j.at(\textcolor{stringliteral}{"{}seguidores"{}}).get\_to(this-\/>\mbox{\hyperlink{class_usuario_a429a55ee7ed374c60e91c45b6bdb91b0}{seguidores}});}
+\DoxyCodeLine{00074\ \ \ \ \ j.at(\textcolor{stringliteral}{"{}seguindo"{}}).get\_to(this-\/>\mbox{\hyperlink{class_usuario_afa435960f7ab7c53903e456f6363d67a}{seguindo}});}
+\DoxyCodeLine{00075\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_usuario_ab2539a1ac5c44f6d59271ed641243b56}\index{Usuario@{Usuario}!getEmail@{getEmail}}
+\index{getEmail@{getEmail}!Usuario@{Usuario}}
+\doxysubsubsection{\texorpdfstring{getEmail()}{getEmail()}}
+{\footnotesize\ttfamily \label{class_usuario_ab2539a1ac5c44f6d59271ed641243b56} 
+std\+::string Usuario\+::get\+Email (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00011\ \{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_usuario_aa068d5dd3ec8f4cb1f45147d6ee74f1b}{email}};\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_usuario_a654c2014a73c6361cbcf40af60098229}\index{Usuario@{Usuario}!getId@{getId}}
+\index{getId@{getId}!Usuario@{Usuario}}
+\doxysubsubsection{\texorpdfstring{getId()}{getId()}}
+{\footnotesize\ttfamily \label{class_usuario_a654c2014a73c6361cbcf40af60098229} 
+int Usuario\+::get\+Id (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00007\ \{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_usuario_aacd3685a7ff662db5c57e3e4433187ae}{id}};\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_usuario_a7ecc74b7950190ce12e3cd6cc551238b}\index{Usuario@{Usuario}!getNome@{getNome}}
+\index{getNome@{getNome}!Usuario@{Usuario}}
+\doxysubsubsection{\texorpdfstring{getNome()}{getNome()}}
+{\footnotesize\ttfamily \label{class_usuario_a7ecc74b7950190ce12e3cd6cc551238b} 
+std\+::string Usuario\+::get\+Nome (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00009\ \{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_usuario_a6fb4c3a94f863e6d7e12821cb2362e28}{nome}};\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_usuario_a9e2bd7c1812b293b2a2d1ca778a3fede}\index{Usuario@{Usuario}!getNumSeguindo@{getNumSeguindo}}
+\index{getNumSeguindo@{getNumSeguindo}!Usuario@{Usuario}}
+\doxysubsubsection{\texorpdfstring{getNumSeguindo()}{getNumSeguindo()}}
+{\footnotesize\ttfamily \label{class_usuario_a9e2bd7c1812b293b2a2d1ca778a3fede} 
+int Usuario\+::get\+Num\+Seguindo (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_usuario_afa435960f7ab7c53903e456f6363d67a}{seguindo}}.size();}
+\DoxyCodeLine{00031\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_usuario_ae2851a4e947ade91303d6f6c97f70e79}\index{Usuario@{Usuario}!getSeguidores@{getSeguidores}}
+\index{getSeguidores@{getSeguidores}!Usuario@{Usuario}}
+\doxysubsubsection{\texorpdfstring{getSeguidores()}{getSeguidores()}}
+{\footnotesize\ttfamily \label{class_usuario_ae2851a4e947ade91303d6f6c97f70e79} 
+const std\+::vector$<$ int $>$ \& Usuario\+::get\+Seguidores (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00021\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_usuario_a429a55ee7ed374c60e91c45b6bdb91b0}{seguidores}};}
+\DoxyCodeLine{00023\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_usuario_ab658c65463ca1ea1a645e46b454e1706}\index{Usuario@{Usuario}!getSeguindo@{getSeguindo}}
+\index{getSeguindo@{getSeguindo}!Usuario@{Usuario}}
+\doxysubsubsection{\texorpdfstring{getSeguindo()}{getSeguindo()}}
+{\footnotesize\ttfamily \label{class_usuario_ab658c65463ca1ea1a645e46b454e1706} 
+const std\+::vector$<$ int $>$ \& Usuario\+::get\+Seguindo (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00025\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_usuario_afa435960f7ab7c53903e456f6363d67a}{seguindo}};}
+\DoxyCodeLine{00027\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_usuario_a91d028adcb27c16f85cf9fb6c84435a8}\index{Usuario@{Usuario}!nivelAcesso@{nivelAcesso}}
+\index{nivelAcesso@{nivelAcesso}!Usuario@{Usuario}}
+\doxysubsubsection{\texorpdfstring{nivelAcesso()}{nivelAcesso()}}
+{\footnotesize\ttfamily \label{class_usuario_a91d028adcb27c16f85cf9fb6c84435a8} 
+virtual std\+::string Usuario\+::nivel\+Acesso (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Implementado em \mbox{\hyperlink{class_usuario_adm_a61ccfe051687677d66db418cb59aa9e3}{Usuario\+Adm}}, \mbox{\hyperlink{class_usuario_comum_aaea44ef25e368c37ed98f543f80a90c6}{Usuario\+Comum}} e \mbox{\hyperlink{class_usuario_seguranca_a3ca4dffa3e41883ff6e474541621a11c}{Usuario\+Seguranca}}.
+
+\Hypertarget{class_usuario_a5a6df8fafae0d0e3a2ef4abbe2924650}\index{Usuario@{Usuario}!removerSeguidor@{removerSeguidor}}
+\index{removerSeguidor@{removerSeguidor}!Usuario@{Usuario}}
+\doxysubsubsection{\texorpdfstring{removerSeguidor()}{removerSeguidor()}}
+{\footnotesize\ttfamily \label{class_usuario_a5a6df8fafae0d0e3a2ef4abbe2924650} 
+void Usuario\+::remover\+Seguidor (\begin{DoxyParamCaption}\item[{int}]{id\+Seguidor}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00056\ \ \ \ \ \mbox{\hyperlink{class_usuario_a429a55ee7ed374c60e91c45b6bdb91b0}{seguidores}}.erase(std::remove(\mbox{\hyperlink{class_usuario_a429a55ee7ed374c60e91c45b6bdb91b0}{seguidores}}.begin(),\ \mbox{\hyperlink{class_usuario_a429a55ee7ed374c60e91c45b6bdb91b0}{seguidores}}.end(),\ idSeguidor),\ \mbox{\hyperlink{class_usuario_a429a55ee7ed374c60e91c45b6bdb91b0}{seguidores}}.end());}
+\DoxyCodeLine{00057\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_usuario_a8fe382695581723c2d6eba76ce896fa8}\index{Usuario@{Usuario}!seguirUsuario@{seguirUsuario}}
+\index{seguirUsuario@{seguirUsuario}!Usuario@{Usuario}}
+\doxysubsubsection{\texorpdfstring{seguirUsuario()}{seguirUsuario()}}
+{\footnotesize\ttfamily \label{class_usuario_a8fe382695581723c2d6eba76ce896fa8} 
+void Usuario\+::seguir\+Usuario (\begin{DoxyParamCaption}\item[{int}]{id\+Usuario}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keywordflow}{if}\ (std::find(\mbox{\hyperlink{class_usuario_afa435960f7ab7c53903e456f6363d67a}{seguindo}}.begin(),\ \mbox{\hyperlink{class_usuario_afa435960f7ab7c53903e456f6363d67a}{seguindo}}.end(),\ idUsuario)\ ==\ \mbox{\hyperlink{class_usuario_afa435960f7ab7c53903e456f6363d67a}{seguindo}}.end())\ \{}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_usuario_afa435960f7ab7c53903e456f6363d67a}{seguindo}}.push\_back(idUsuario);}
+\DoxyCodeLine{00042\ \ \ \ \ \}}
+\DoxyCodeLine{00043\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_usuario_af194ae382c089232b5d91bf5c93eee09}\index{Usuario@{Usuario}!setId@{setId}}
+\index{setId@{setId}!Usuario@{Usuario}}
+\doxysubsubsection{\texorpdfstring{setId()}{setId()}}
+{\footnotesize\ttfamily \label{class_usuario_af194ae382c089232b5d91bf5c93eee09} 
+void Usuario\+::set\+Id (\begin{DoxyParamCaption}\item[{int}]{novo\+Id}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00013\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00014\ \ \ \ \ this-\/>\textcolor{keywordtype}{id}\ =\ novoId;\ }
+\DoxyCodeLine{00015\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_usuario_a918a8afbab5ca37af4939ce34289fc64}\index{Usuario@{Usuario}!setSenha@{setSenha}}
+\index{setSenha@{setSenha}!Usuario@{Usuario}}
+\doxysubsubsection{\texorpdfstring{setSenha()}{setSenha()}}
+{\footnotesize\ttfamily \label{class_usuario_a918a8afbab5ca37af4939ce34289fc64} 
+void Usuario\+::set\+Senha (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{nova\+Senha}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00017\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00018\ \ \ \ \ this-\/>\mbox{\hyperlink{class_usuario_a5f324af32e988e55160d5f3651b5d2b1}{senha}}\ =\ novaSenha;}
+\DoxyCodeLine{00019\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_usuario_a7b25161d45738b07d5bb9b42c6982647}\index{Usuario@{Usuario}!to\_json@{to\_json}}
+\index{to\_json@{to\_json}!Usuario@{Usuario}}
+\doxysubsubsection{\texorpdfstring{to\_json()}{to\_json()}}
+{\footnotesize\ttfamily \label{class_usuario_a7b25161d45738b07d5bb9b42c6982647} 
+void Usuario\+::to\+\_\+json (\begin{DoxyParamCaption}\item[{nlohmann\+::json \&}]{j}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Reimplementado em \mbox{\hyperlink{class_usuario_adm_a77cd03385bd76d52313733f870a36c62}{Usuario\+Adm}}, \mbox{\hyperlink{class_usuario_comum_aa206321c85060f75f329a57cb99ac6c6}{Usuario\+Comum}} e \mbox{\hyperlink{class_usuario_seguranca_a9b889d6523631c6a5155997569aa8e52}{Usuario\+Seguranca}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00060\ \ \ \ \ j\ =\ nlohmann::json\{}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}id"{}},\ this-\/>\textcolor{keywordtype}{id}\},}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}nome"{}},\ this-\/>\mbox{\hyperlink{class_usuario_a6fb4c3a94f863e6d7e12821cb2362e28}{nome}}\},}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}email"{}},\ this-\/>\mbox{\hyperlink{class_usuario_aa068d5dd3ec8f4cb1f45147d6ee74f1b}{email}}\},}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}seguidores"{}},\ this-\/>\mbox{\hyperlink{class_usuario_a429a55ee7ed374c60e91c45b6bdb91b0}{seguidores}}\},}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}seguindo"{}},\ this-\/>\mbox{\hyperlink{class_usuario_afa435960f7ab7c53903e456f6363d67a}{seguindo}}\}}
+\DoxyCodeLine{00066\ \ \ \ \ \};}
+\DoxyCodeLine{00067\ \}}
+
+\end{DoxyCode}
+
+
+\label{doc-variable-members}
+\Hypertarget{class_usuario_doc-variable-members}
+\doxysubsection{Documentação dos dados membro}
+\Hypertarget{class_usuario_aa068d5dd3ec8f4cb1f45147d6ee74f1b}\index{Usuario@{Usuario}!email@{email}}
+\index{email@{email}!Usuario@{Usuario}}
+\doxysubsubsection{\texorpdfstring{email}{email}}
+{\footnotesize\ttfamily \label{class_usuario_aa068d5dd3ec8f4cb1f45147d6ee74f1b} 
+std\+::string Usuario\+::email\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_usuario_aacd3685a7ff662db5c57e3e4433187ae}\index{Usuario@{Usuario}!id@{id}}
+\index{id@{id}!Usuario@{Usuario}}
+\doxysubsubsection{\texorpdfstring{id}{id}}
+{\footnotesize\ttfamily \label{class_usuario_aacd3685a7ff662db5c57e3e4433187ae} 
+int Usuario\+::id\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_usuario_a6fb4c3a94f863e6d7e12821cb2362e28}\index{Usuario@{Usuario}!nome@{nome}}
+\index{nome@{nome}!Usuario@{Usuario}}
+\doxysubsubsection{\texorpdfstring{nome}{nome}}
+{\footnotesize\ttfamily \label{class_usuario_a6fb4c3a94f863e6d7e12821cb2362e28} 
+std\+::string Usuario\+::nome\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_usuario_a527ecb434d9d3b8f4abc6a098b08c282}\index{Usuario@{Usuario}!proximoId@{proximoId}}
+\index{proximoId@{proximoId}!Usuario@{Usuario}}
+\doxysubsubsection{\texorpdfstring{proximoId}{proximoId}}
+{\footnotesize\ttfamily \label{class_usuario_a527ecb434d9d3b8f4abc6a098b08c282} 
+int Usuario\+::proximo\+Id = 1\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [protected]}}
+
+\Hypertarget{class_usuario_a429a55ee7ed374c60e91c45b6bdb91b0}\index{Usuario@{Usuario}!seguidores@{seguidores}}
+\index{seguidores@{seguidores}!Usuario@{Usuario}}
+\doxysubsubsection{\texorpdfstring{seguidores}{seguidores}}
+{\footnotesize\ttfamily \label{class_usuario_a429a55ee7ed374c60e91c45b6bdb91b0} 
+std\+::vector$<$int$>$ Usuario\+::seguidores\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_usuario_afa435960f7ab7c53903e456f6363d67a}\index{Usuario@{Usuario}!seguindo@{seguindo}}
+\index{seguindo@{seguindo}!Usuario@{Usuario}}
+\doxysubsubsection{\texorpdfstring{seguindo}{seguindo}}
+{\footnotesize\ttfamily \label{class_usuario_afa435960f7ab7c53903e456f6363d67a} 
+std\+::vector$<$int$>$ Usuario\+::seguindo\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_usuario_a5f324af32e988e55160d5f3651b5d2b1}\index{Usuario@{Usuario}!senha@{senha}}
+\index{senha@{senha}!Usuario@{Usuario}}
+\doxysubsubsection{\texorpdfstring{senha}{senha}}
+{\footnotesize\ttfamily \label{class_usuario_a5f324af32e988e55160d5f3651b5d2b1} 
+std\+::string Usuario\+::senha}
+
+
+
+A documentação para esta classe foi gerada a partir dos seguintes ficheiros\+:\begin{DoxyCompactItemize}
+\item 
+include/\mbox{\hyperlink{usuario_8hpp}{usuario.\+hpp}}\item 
+src/\mbox{\hyperlink{usuario_8cpp}{usuario.\+cpp}}\end{DoxyCompactItemize}

@@ -1,0 +1,19 @@
+var searchData=
+[
+  ['sax_0',['sax',['../classdetail_1_1binary__reader.html#a012edbf7ba414b1646c7ccc30bae342c',1,'detail::binary_reader']]],
+  ['sb_1',['sb',['../classdetail_1_1input__stream__adapter.html#a8d4a4b398f26963b08d0c021dc77c1ba',1,'detail::input_stream_adapter']]],
+  ['seconds_2',['seconds',['../structdoctest_1_1_current_test_case_stats.html#a29b1963f1d624d9f939f404726298f48',1,'doctest::CurrentTestCaseStats']]],
+  ['seguidores_3',['seguidores',['../class_usuario.html#a429a55ee7ed374c60e91c45b6bdb91b0',1,'Usuario']]],
+  ['seguindo_4',['seguindo',['../class_usuario.html#afa435960f7ab7c53903e456f6363d67a',1,'Usuario']]],
+  ['senha_5',['senha',['../class_usuario.html#a5f324af32e988e55160d5f3651b5d2b1',1,'Usuario']]],
+  ['size_6',['size',['../structdoctest_1_1_string_1_1view.html#ab2ec6ca2c53190109565fa5bace8ebd2',1,'doctest::String::view']]],
+  ['state_7',['state',['../classdetail_1_1serializer.html#a2db3d61cfc616f83763b6d4a03d0d772',1,'detail::serializer']]],
+  ['static_5fconst_3c_20t_20_3e_3a_3avalue_8',['value',['../namespacedetail.html#a6334559c220a676ac4b953ea342f85ce',1,'detail']]],
+  ['str_9',['str',['../classdetail_1_1output__string__adapter.html#a7f5d78b9cb6cdaa747c418e2672608ea',1,'detail::output_string_adapter']]],
+  ['stream_10',['stream',['../classdetail_1_1output__stream__adapter.html#a9ba28bcd682f7807a6dc93fd39bb9b1b',1,'detail::output_stream_adapter']]],
+  ['string_11',['string',['../classdoctest_1_1_contains.html#a2170129e81f070d872df8f34e07bf182',1,'doctest::Contains::string'],['../classbasic__json.html#a814cc0333d9ecea13eb0554fd35df8ec',1,'basic_json::string']]],
+  ['string_5fbuffer_12',['string_buffer',['../classdetail_1_1serializer.html#a27a61728ed0fbc65de009286531a6e70',1,'detail::serializer']]],
+  ['strip_5ffile_5fprefixes_13',['strip_file_prefixes',['../structdoctest_1_1_context_options.html#a22bc2e1541180da86e62b366a3c7583d',1,'doctest::ContextOptions']]],
+  ['subcase_5ffilter_5flevels_14',['subcase_filter_levels',['../structdoctest_1_1_context_options.html#a93281aa958eed5c2a1533d404b1ebeff',1,'doctest::ContextOptions']]],
+  ['success_15',['success',['../structdoctest_1_1_context_options.html#a5c7bc4cf57fadf73e626666a0a548b92',1,'doctest::ContextOptions']]]
+];

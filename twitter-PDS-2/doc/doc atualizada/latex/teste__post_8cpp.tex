@@ -1,0 +1,44 @@
+\doxysection{Referência ao ficheiro test/teste\+\_\+post.cpp}
+\hypertarget{teste__post_8cpp}{}\label{teste__post_8cpp}\index{test/teste\_post.cpp@{test/teste\_post.cpp}}
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$time.\+h$>$}\newline
+{\ttfamily \#include $<$mutex$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include "{}doctest.\+h"{}}\newline
+{\ttfamily \#include "{}post.\+hpp"{}}\newline
+{\ttfamily \#include "{}comentario.\+hpp"{}}\newline
+\doxysubsubsection*{Funções}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{teste__post_8cpp_af4a6302c9baa9d67498dfc65b10a81ff}{TEST\+\_\+\+CASE}} ("{}Testes da Classe Post"{})
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{teste__post_8cpp_doc-func-members}
+\doxysubsection{Documentação das funções}
+\Hypertarget{teste__post_8cpp_af4a6302c9baa9d67498dfc65b10a81ff}\index{teste\_post.cpp@{teste\_post.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!teste\_post.cpp@{teste\_post.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}}
+{\footnotesize\ttfamily \label{teste__post_8cpp_af4a6302c9baa9d67498dfc65b10a81ff} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}Testes da Classe Post"{}}]{}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00011\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \ \ \ \ \mbox{\hyperlink{doctest_8h_a4147381e5cb6f68c1a315a852c63bf70}{SUBCASE}}(\textcolor{stringliteral}{"{}Getters\ Básicos\ (ID,\ Autor,\ Conteúdo)"{}})\ \{}
+\DoxyCodeLine{00014\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_post}{Post}}\ p(1,\ 10,\ \textcolor{stringliteral}{"{}Conteúdo\ do\ Post"{}});}
+\DoxyCodeLine{00015\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{doctest_8h_a836cca6b6ed3a1706353f6d1bca0935f}{CHECK}}(p.getId()\ ==\ 1);}
+\DoxyCodeLine{00016\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{doctest_8h_a836cca6b6ed3a1706353f6d1bca0935f}{CHECK}}(p.getAutorId()\ ==\ 10);}
+\DoxyCodeLine{00017\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{doctest_8h_a836cca6b6ed3a1706353f6d1bca0935f}{CHECK}}(p.getConteudo()\ ==\ \textcolor{stringliteral}{"{}Conteúdo\ do\ Post"{}});}
+\DoxyCodeLine{00018\ \ \ \ \ \}}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \ \ \ \ \mbox{\hyperlink{doctest_8h_a4147381e5cb6f68c1a315a852c63bf70}{SUBCASE}}(\textcolor{stringliteral}{"{}Contagens\ Iniciais\ (Curtidas,\ Comentários)"{}})\ \{}
+\DoxyCodeLine{00021\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_post}{Post}}\ p(2,\ 20,\ \textcolor{stringliteral}{"{}Outro\ Post"{}});}
+\DoxyCodeLine{00022\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{doctest_8h_a836cca6b6ed3a1706353f6d1bca0935f}{CHECK}}(p.contarCurtidas()\ ==\ 0);\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{doctest_8h_a836cca6b6ed3a1706353f6d1bca0935f}{CHECK}}(p.getContagemComentarios()\ ==\ 0);\ }
+\DoxyCodeLine{00024\ \ \ \ \ \}}
+\DoxyCodeLine{00025\ \}}
+
+\end{DoxyCode}

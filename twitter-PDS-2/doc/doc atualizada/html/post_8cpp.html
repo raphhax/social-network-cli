@@ -1,0 +1,293 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Twitter PDS2: Referência ao ficheiro src/post.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Twitter PDS2<span id="projectnumber">&#160;2.0</span>
+   </div>
+   <div id="projectbrief">trabalho pds2</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.14.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Localizar',false);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrada</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div id="doc-content">
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Funções</a> &#124;
+<a href="#var-members">Variáveis</a>  </div>
+  <div class="headertitle"><div class="title">Referência ao ficheiro post.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="post_8hpp_source.html">post.hpp</a>&quot;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;stdexcept&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;ctime&gt;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funções</h2></td></tr>
+<tr class="memitem:a3ea667848fac1186c110217cbf1c52c0" id="r_a3ea667848fac1186c110217cbf1c52c0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3ea667848fac1186c110217cbf1c52c0">to_json</a> (<a class="el" href="json__fwd_8hpp.html#ae6eede511f01c9f33342044d36a388fa">nlohmann::json</a> &amp;j, const <a class="el" href="class_post.html">Post</a> &amp;p)</td></tr>
+<tr class="memitem:ae8a080131ccc1e3e58478ec06b87bc1c" id="r_ae8a080131ccc1e3e58478ec06b87bc1c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae8a080131ccc1e3e58478ec06b87bc1c">from_json</a> (const <a class="el" href="json__fwd_8hpp.html#ae6eede511f01c9f33342044d36a388fa">nlohmann::json</a> &amp;j, <a class="el" href="class_post.html">Post</a> &amp;p)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variáveis</h2></td></tr>
+<tr class="memitem:a17de94fde07e16da4a34244845d02617" id="r_a17de94fde07e16da4a34244845d02617"><td class="memItemLeft" align="right" valign="top">static const std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a17de94fde07e16da4a34244845d02617">palavroes</a> []</td></tr>
+<tr class="memitem:aed15e3634281cc126ad9123d82ba3f0c" id="r_aed15e3634281cc126ad9123d82ba3f0c"><td class="memItemLeft" align="right" valign="top">static const int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aed15e3634281cc126ad9123d82ba3f0c">MAX_CHAR_POST</a> = 280</td></tr>
+<tr class="memitem:a2e8d4eb812a24d41ad27455a8dcf97cc" id="r_a2e8d4eb812a24d41ad27455a8dcf97cc"><td class="memItemLeft" align="right" valign="top">static const int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2e8d4eb812a24d41ad27455a8dcf97cc">MIN_CHAR_POST</a> = 1</td></tr>
+</table>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentação das funções</h2>
+<a id="ae8a080131ccc1e3e58478ec06b87bc1c" name="ae8a080131ccc1e3e58478ec06b87bc1c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae8a080131ccc1e3e58478ec06b87bc1c">&#9670;&#160;</a></span>from_json()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void from_json </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="json__fwd_8hpp.html#ae6eede511f01c9f33342044d36a388fa">nlohmann::json</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>j</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="class_post.html">Post</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>p</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="fragment"><div class="line"><span class="lineno">  141</span>                                               {</div>
+<div class="line"><span class="lineno">  142</span>    j.at(<span class="stringliteral">&quot;id&quot;</span>).get_to(p.<a class="code hl_variable" href="class_post.html#aafa50b170bbe10c9bbe3ce77ce8c79e6">id</a>);</div>
+<div class="line"><span class="lineno">  143</span>    j.at(<span class="stringliteral">&quot;idAutor&quot;</span>).get_to(p.<a class="code hl_variable" href="class_post.html#ac5978ee455495382069d34dd619d6de6">idAutor</a>);</div>
+<div class="line"><span class="lineno">  144</span>    j.at(<span class="stringliteral">&quot;conteudo&quot;</span>).get_to(p.<a class="code hl_variable" href="class_post.html#a4bd313691453150a35de31f7850d4b96">conteudo</a>);</div>
+<div class="line"><span class="lineno">  145</span>    j.at(<span class="stringliteral">&quot;dataHora&quot;</span>).get_to(p.<a class="code hl_variable" href="class_post.html#a66fc428679635ebe80c6920b9336555d">dataHora</a>);</div>
+<div class="line"><span class="lineno">  146</span>    j.at(<span class="stringliteral">&quot;curtidas&quot;</span>).get_to(p.<a class="code hl_variable" href="class_post.html#aed65f2cf31d068813018dd48165acf4e">curtidas</a>);</div>
+<div class="line"><span class="lineno">  147</span>    j.at(<span class="stringliteral">&quot;comentarios&quot;</span>).get_to(p.<a class="code hl_variable" href="class_post.html#a51233702ae2275ef17a6f39642b9aed2">comentarios</a>); </div>
+<div class="line"><span class="lineno">  148</span>}</div>
+<div class="ttc" id="aclass_post_html_a4bd313691453150a35de31f7850d4b96"><div class="ttname"><a href="class_post.html#a4bd313691453150a35de31f7850d4b96">Post::conteudo</a></div><div class="ttdeci">std::string conteudo</div><div class="ttdef"><b>Definição</b> post.hpp:15</div></div>
+<div class="ttc" id="aclass_post_html_a51233702ae2275ef17a6f39642b9aed2"><div class="ttname"><a href="class_post.html#a51233702ae2275ef17a6f39642b9aed2">Post::comentarios</a></div><div class="ttdeci">std::vector&lt; Comentario &gt; comentarios</div><div class="ttdef"><b>Definição</b> post.hpp:17</div></div>
+<div class="ttc" id="aclass_post_html_a66fc428679635ebe80c6920b9336555d"><div class="ttname"><a href="class_post.html#a66fc428679635ebe80c6920b9336555d">Post::dataHora</a></div><div class="ttdeci">std::string dataHora</div><div class="ttdef"><b>Definição</b> post.hpp:18</div></div>
+<div class="ttc" id="aclass_post_html_aafa50b170bbe10c9bbe3ce77ce8c79e6"><div class="ttname"><a href="class_post.html#aafa50b170bbe10c9bbe3ce77ce8c79e6">Post::id</a></div><div class="ttdeci">int id</div><div class="ttdef"><b>Definição</b> post.hpp:13</div></div>
+<div class="ttc" id="aclass_post_html_ac5978ee455495382069d34dd619d6de6"><div class="ttname"><a href="class_post.html#ac5978ee455495382069d34dd619d6de6">Post::idAutor</a></div><div class="ttdeci">int idAutor</div><div class="ttdef"><b>Definição</b> post.hpp:14</div></div>
+<div class="ttc" id="aclass_post_html_aed65f2cf31d068813018dd48165acf4e"><div class="ttname"><a href="class_post.html#aed65f2cf31d068813018dd48165acf4e">Post::curtidas</a></div><div class="ttdeci">std::vector&lt; int &gt; curtidas</div><div class="ttdef"><b>Definição</b> post.hpp:16</div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a3ea667848fac1186c110217cbf1c52c0" name="a3ea667848fac1186c110217cbf1c52c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ea667848fac1186c110217cbf1c52c0">&#9670;&#160;</a></span>to_json()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void to_json </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="json__fwd_8hpp.html#ae6eede511f01c9f33342044d36a388fa">nlohmann::json</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>j</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="class_post.html">Post</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>p</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="fragment"><div class="line"><span class="lineno">  130</span>                                             {</div>
+<div class="line"><span class="lineno">  131</span>    j = nlohmann::json{</div>
+<div class="line"><span class="lineno">  132</span>        {<span class="stringliteral">&quot;id&quot;</span>, p.<a class="code hl_variable" href="class_post.html#aafa50b170bbe10c9bbe3ce77ce8c79e6">id</a>},</div>
+<div class="line"><span class="lineno">  133</span>        {<span class="stringliteral">&quot;idAutor&quot;</span>, p.<a class="code hl_variable" href="class_post.html#ac5978ee455495382069d34dd619d6de6">idAutor</a>},</div>
+<div class="line"><span class="lineno">  134</span>        {<span class="stringliteral">&quot;conteudo&quot;</span>, p.<a class="code hl_variable" href="class_post.html#a4bd313691453150a35de31f7850d4b96">conteudo</a>},</div>
+<div class="line"><span class="lineno">  135</span>        {<span class="stringliteral">&quot;dataHora&quot;</span>, p.<a class="code hl_variable" href="class_post.html#a66fc428679635ebe80c6920b9336555d">dataHora</a>},</div>
+<div class="line"><span class="lineno">  136</span>        {<span class="stringliteral">&quot;curtidas&quot;</span>, p.<a class="code hl_variable" href="class_post.html#aed65f2cf31d068813018dd48165acf4e">curtidas</a>},</div>
+<div class="line"><span class="lineno">  137</span>        {<span class="stringliteral">&quot;comentarios&quot;</span>, p.<a class="code hl_variable" href="class_post.html#a51233702ae2275ef17a6f39642b9aed2">comentarios</a>} </div>
+<div class="line"><span class="lineno">  138</span>    };</div>
+<div class="line"><span class="lineno">  139</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Documentação das variáveis</h2>
+<a id="aed15e3634281cc126ad9123d82ba3f0c" name="aed15e3634281cc126ad9123d82ba3f0c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed15e3634281cc126ad9123d82ba3f0c">&#9670;&#160;</a></span>MAX_CHAR_POST</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int MAX_CHAR_POST = 280</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2e8d4eb812a24d41ad27455a8dcf97cc" name="a2e8d4eb812a24d41ad27455a8dcf97cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e8d4eb812a24d41ad27455a8dcf97cc">&#9670;&#160;</a></span>MIN_CHAR_POST</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int MIN_CHAR_POST = 1</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a17de94fde07e16da4a34244845d02617" name="a17de94fde07e16da4a34244845d02617"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a17de94fde07e16da4a34244845d02617">&#9670;&#160;</a></span>palavroes</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::string palavroes[]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Valor inicial:</b><div class="fragment"><div class="line">= {</div>
+<div class="line">    <span class="stringliteral">&quot;caralho&quot;</span>, <span class="stringliteral">&quot;porra&quot;</span>, <span class="stringliteral">&quot;pika&quot;</span>, <span class="stringliteral">&quot;pica&quot;</span>, <span class="stringliteral">&quot;merda&quot;</span>, <span class="stringliteral">&quot;bosta&quot;</span>, <span class="stringliteral">&quot;desgraça&quot;</span>, <span class="stringliteral">&quot;desgraca&quot;</span>,</div>
+<div class="line">    <span class="stringliteral">&quot;inferno&quot;</span>, <span class="stringliteral">&quot;buceta&quot;</span>, <span class="stringliteral">&quot;boceta&quot;</span>, <span class="stringliteral">&quot;puta&quot;</span>, <span class="stringliteral">&quot;puto&quot;</span>, <span class="stringliteral">&quot;arrombado&quot;</span>, <span class="stringliteral">&quot;arrombada&quot;</span>,</div>
+<div class="line">    <span class="stringliteral">&quot;foda&quot;</span>, <span class="stringliteral">&quot;fodase&quot;</span>, <span class="stringliteral">&quot;foda-se&quot;</span>, <span class="stringliteral">&quot;cu&quot;</span>, <span class="stringliteral">&quot;cusao&quot;</span>, <span class="stringliteral">&quot;cuzao&quot;</span>, <span class="stringliteral">&quot;cuzão&quot;</span>, </div>
+<div class="line">    <span class="stringliteral">&quot;pau&quot;</span>, <span class="stringliteral">&quot;piroca&quot;</span>, <span class="stringliteral">&quot;cacete&quot;</span>, <span class="stringliteral">&quot;krl&quot;</span>, <span class="stringliteral">&quot;fdp&quot;</span>, <span class="stringliteral">&quot;viado&quot;</span>, <span class="stringliteral">&quot;viada&quot;</span>, <span class="stringliteral">&quot;bicha&quot;</span>,</div>
+<div class="line">    <span class="stringliteral">&quot;corno&quot;</span>, <span class="stringliteral">&quot;corna&quot;</span>, <span class="stringliteral">&quot;vadia&quot;</span>, <span class="stringliteral">&quot;vagabundo&quot;</span>, <span class="stringliteral">&quot;vagabunda&quot;</span>, <span class="stringliteral">&quot;imbecil&quot;</span>, <span class="stringliteral">&quot;idiota&quot;</span>,</div>
+<div class="line">    <span class="stringliteral">&quot;retardado&quot;</span>, <span class="stringliteral">&quot;retardada&quot;</span>, <span class="stringliteral">&quot;babaca&quot;</span>, <span class="stringliteral">&quot;otario&quot;</span>, <span class="stringliteral">&quot;otaria&quot;</span>, <span class="stringliteral">&quot;mongol&quot;</span>,</div>
+<div class="line">    <span class="stringliteral">&quot;xoxota&quot;</span>, <span class="stringliteral">&quot;grelo&quot;</span>, <span class="stringliteral">&quot;pentelho&quot;</span>, <span class="stringliteral">&quot;siririca&quot;</span>, <span class="stringliteral">&quot;punheta&quot;</span>, <span class="stringliteral">&quot;boquete&quot;</span>,</div>
+<div class="line"> </div>
+<div class="line">    <span class="stringliteral">&quot;Caralho&quot;</span>, <span class="stringliteral">&quot;Porra&quot;</span>, <span class="stringliteral">&quot;Pika&quot;</span>, <span class="stringliteral">&quot;Pica&quot;</span>, <span class="stringliteral">&quot;Merda&quot;</span>, <span class="stringliteral">&quot;Bosta&quot;</span>, <span class="stringliteral">&quot;Desgraça&quot;</span>, <span class="stringliteral">&quot;Desgraca&quot;</span>,</div>
+<div class="line">    <span class="stringliteral">&quot;Inferno&quot;</span>, <span class="stringliteral">&quot;Buceta&quot;</span>, <span class="stringliteral">&quot;Boceta&quot;</span>, <span class="stringliteral">&quot;Puta&quot;</span>, <span class="stringliteral">&quot;Puto&quot;</span>, <span class="stringliteral">&quot;Arrombado&quot;</span>, <span class="stringliteral">&quot;Arrombada&quot;</span>,</div>
+<div class="line">    <span class="stringliteral">&quot;Foda&quot;</span>, <span class="stringliteral">&quot;Fodase&quot;</span>, <span class="stringliteral">&quot;Foda-se&quot;</span>, <span class="stringliteral">&quot;Cu&quot;</span>, <span class="stringliteral">&quot;Cusao&quot;</span>, <span class="stringliteral">&quot;Cuzao&quot;</span>, <span class="stringliteral">&quot;Cuzão&quot;</span>, </div>
+<div class="line">    <span class="stringliteral">&quot;Pau&quot;</span>, <span class="stringliteral">&quot;Piroca&quot;</span>, <span class="stringliteral">&quot;Cacete&quot;</span>, <span class="stringliteral">&quot;Krl&quot;</span>, <span class="stringliteral">&quot;Fdp&quot;</span>, <span class="stringliteral">&quot;Viado&quot;</span>, <span class="stringliteral">&quot;Viada&quot;</span>, <span class="stringliteral">&quot;Bicha&quot;</span>,</div>
+<div class="line">    <span class="stringliteral">&quot;Corno&quot;</span>, <span class="stringliteral">&quot;Corna&quot;</span>, <span class="stringliteral">&quot;Vadia&quot;</span>, <span class="stringliteral">&quot;Vagabundo&quot;</span>, <span class="stringliteral">&quot;Vagabunda&quot;</span>, <span class="stringliteral">&quot;Imbecil&quot;</span>, <span class="stringliteral">&quot;Idiota&quot;</span>,</div>
+<div class="line">    <span class="stringliteral">&quot;Retardado&quot;</span>, <span class="stringliteral">&quot;Retardada&quot;</span>, <span class="stringliteral">&quot;Babaca&quot;</span>, <span class="stringliteral">&quot;Otario&quot;</span>, <span class="stringliteral">&quot;Otaria&quot;</span>, <span class="stringliteral">&quot;Mongol&quot;</span>,</div>
+<div class="line">    <span class="stringliteral">&quot;Xoxota&quot;</span>, <span class="stringliteral">&quot;Grelo&quot;</span>, <span class="stringliteral">&quot;Pentelho&quot;</span>, <span class="stringliteral">&quot;Siririca&quot;</span>, <span class="stringliteral">&quot;Punheta&quot;</span>, <span class="stringliteral">&quot;Boquete&quot;</span>,</div>
+<div class="line"> </div>
+<div class="line">    <span class="stringliteral">&quot;CARALHO&quot;</span>, <span class="stringliteral">&quot;PORRA&quot;</span>, <span class="stringliteral">&quot;PIKA&quot;</span>, <span class="stringliteral">&quot;PICA&quot;</span>, <span class="stringliteral">&quot;MERDA&quot;</span>, <span class="stringliteral">&quot;BOSTA&quot;</span>, <span class="stringliteral">&quot;DESGRAÇA&quot;</span>, <span class="stringliteral">&quot;DESGRACA&quot;</span>,</div>
+<div class="line">    <span class="stringliteral">&quot;INFERNO&quot;</span>, <span class="stringliteral">&quot;BUCETA&quot;</span>, <span class="stringliteral">&quot;BOCETA&quot;</span>, <span class="stringliteral">&quot;PUTA&quot;</span>, <span class="stringliteral">&quot;PUTO&quot;</span>, <span class="stringliteral">&quot;ARROMBADO&quot;</span>, <span class="stringliteral">&quot;ARROMBADA&quot;</span>,</div>
+<div class="line">    <span class="stringliteral">&quot;FODA&quot;</span>, <span class="stringliteral">&quot;FODASE&quot;</span>, <span class="stringliteral">&quot;FODA-SE&quot;</span>, <span class="stringliteral">&quot;CU&quot;</span>, <span class="stringliteral">&quot;CUSAO&quot;</span>, <span class="stringliteral">&quot;CUZAO&quot;</span>, <span class="stringliteral">&quot;CUZÃO&quot;</span>, </div>
+<div class="line">    <span class="stringliteral">&quot;PAU&quot;</span>, <span class="stringliteral">&quot;PIROCA&quot;</span>, <span class="stringliteral">&quot;CACETE&quot;</span>, <span class="stringliteral">&quot;KRL&quot;</span>, <span class="stringliteral">&quot;FDP&quot;</span>, <span class="stringliteral">&quot;VIADO&quot;</span>, <span class="stringliteral">&quot;VIADA&quot;</span>, <span class="stringliteral">&quot;BICHA&quot;</span>,</div>
+<div class="line">    <span class="stringliteral">&quot;CORNO&quot;</span>, <span class="stringliteral">&quot;CORNA&quot;</span>, <span class="stringliteral">&quot;VADIA&quot;</span>, <span class="stringliteral">&quot;VAGABUNDO&quot;</span>, <span class="stringliteral">&quot;VAGABUNDA&quot;</span>, <span class="stringliteral">&quot;IMBECIL&quot;</span>, <span class="stringliteral">&quot;IDIOTA&quot;</span>,</div>
+<div class="line">    <span class="stringliteral">&quot;RETARDADO&quot;</span>, <span class="stringliteral">&quot;RETARDADA&quot;</span>, <span class="stringliteral">&quot;BABACA&quot;</span>, <span class="stringliteral">&quot;OTARIO&quot;</span>, <span class="stringliteral">&quot;OTARIA&quot;</span>, <span class="stringliteral">&quot;MONGOL&quot;</span>,</div>
+<div class="line">    <span class="stringliteral">&quot;XOXOTA&quot;</span>, <span class="stringliteral">&quot;GRELO&quot;</span>, <span class="stringliteral">&quot;PENTELHO&quot;</span>, <span class="stringliteral">&quot;SIRIRICA&quot;</span>, <span class="stringliteral">&quot;PUNHETA&quot;</span>, <span class="stringliteral">&quot;BOQUETE&quot;</span></div>
+<div class="line">}</div>
+</div><!-- fragment --><div class="fragment"><div class="line"><span class="lineno">    7</span>                                     {</div>
+<div class="line"><span class="lineno">    8</span>    <span class="stringliteral">&quot;caralho&quot;</span>, <span class="stringliteral">&quot;porra&quot;</span>, <span class="stringliteral">&quot;pika&quot;</span>, <span class="stringliteral">&quot;pica&quot;</span>, <span class="stringliteral">&quot;merda&quot;</span>, <span class="stringliteral">&quot;bosta&quot;</span>, <span class="stringliteral">&quot;desgraça&quot;</span>, <span class="stringliteral">&quot;desgraca&quot;</span>,</div>
+<div class="line"><span class="lineno">    9</span>    <span class="stringliteral">&quot;inferno&quot;</span>, <span class="stringliteral">&quot;buceta&quot;</span>, <span class="stringliteral">&quot;boceta&quot;</span>, <span class="stringliteral">&quot;puta&quot;</span>, <span class="stringliteral">&quot;puto&quot;</span>, <span class="stringliteral">&quot;arrombado&quot;</span>, <span class="stringliteral">&quot;arrombada&quot;</span>,</div>
+<div class="line"><span class="lineno">   10</span>    <span class="stringliteral">&quot;foda&quot;</span>, <span class="stringliteral">&quot;fodase&quot;</span>, <span class="stringliteral">&quot;foda-se&quot;</span>, <span class="stringliteral">&quot;cu&quot;</span>, <span class="stringliteral">&quot;cusao&quot;</span>, <span class="stringliteral">&quot;cuzao&quot;</span>, <span class="stringliteral">&quot;cuzão&quot;</span>, </div>
+<div class="line"><span class="lineno">   11</span>    <span class="stringliteral">&quot;pau&quot;</span>, <span class="stringliteral">&quot;piroca&quot;</span>, <span class="stringliteral">&quot;cacete&quot;</span>, <span class="stringliteral">&quot;krl&quot;</span>, <span class="stringliteral">&quot;fdp&quot;</span>, <span class="stringliteral">&quot;viado&quot;</span>, <span class="stringliteral">&quot;viada&quot;</span>, <span class="stringliteral">&quot;bicha&quot;</span>,</div>
+<div class="line"><span class="lineno">   12</span>    <span class="stringliteral">&quot;corno&quot;</span>, <span class="stringliteral">&quot;corna&quot;</span>, <span class="stringliteral">&quot;vadia&quot;</span>, <span class="stringliteral">&quot;vagabundo&quot;</span>, <span class="stringliteral">&quot;vagabunda&quot;</span>, <span class="stringliteral">&quot;imbecil&quot;</span>, <span class="stringliteral">&quot;idiota&quot;</span>,</div>
+<div class="line"><span class="lineno">   13</span>    <span class="stringliteral">&quot;retardado&quot;</span>, <span class="stringliteral">&quot;retardada&quot;</span>, <span class="stringliteral">&quot;babaca&quot;</span>, <span class="stringliteral">&quot;otario&quot;</span>, <span class="stringliteral">&quot;otaria&quot;</span>, <span class="stringliteral">&quot;mongol&quot;</span>,</div>
+<div class="line"><span class="lineno">   14</span>    <span class="stringliteral">&quot;xoxota&quot;</span>, <span class="stringliteral">&quot;grelo&quot;</span>, <span class="stringliteral">&quot;pentelho&quot;</span>, <span class="stringliteral">&quot;siririca&quot;</span>, <span class="stringliteral">&quot;punheta&quot;</span>, <span class="stringliteral">&quot;boquete&quot;</span>,</div>
+<div class="line"><span class="lineno">   15</span> </div>
+<div class="line"><span class="lineno">   16</span>    <span class="stringliteral">&quot;Caralho&quot;</span>, <span class="stringliteral">&quot;Porra&quot;</span>, <span class="stringliteral">&quot;Pika&quot;</span>, <span class="stringliteral">&quot;Pica&quot;</span>, <span class="stringliteral">&quot;Merda&quot;</span>, <span class="stringliteral">&quot;Bosta&quot;</span>, <span class="stringliteral">&quot;Desgraça&quot;</span>, <span class="stringliteral">&quot;Desgraca&quot;</span>,</div>
+<div class="line"><span class="lineno">   17</span>    <span class="stringliteral">&quot;Inferno&quot;</span>, <span class="stringliteral">&quot;Buceta&quot;</span>, <span class="stringliteral">&quot;Boceta&quot;</span>, <span class="stringliteral">&quot;Puta&quot;</span>, <span class="stringliteral">&quot;Puto&quot;</span>, <span class="stringliteral">&quot;Arrombado&quot;</span>, <span class="stringliteral">&quot;Arrombada&quot;</span>,</div>
+<div class="line"><span class="lineno">   18</span>    <span class="stringliteral">&quot;Foda&quot;</span>, <span class="stringliteral">&quot;Fodase&quot;</span>, <span class="stringliteral">&quot;Foda-se&quot;</span>, <span class="stringliteral">&quot;Cu&quot;</span>, <span class="stringliteral">&quot;Cusao&quot;</span>, <span class="stringliteral">&quot;Cuzao&quot;</span>, <span class="stringliteral">&quot;Cuzão&quot;</span>, </div>
+<div class="line"><span class="lineno">   19</span>    <span class="stringliteral">&quot;Pau&quot;</span>, <span class="stringliteral">&quot;Piroca&quot;</span>, <span class="stringliteral">&quot;Cacete&quot;</span>, <span class="stringliteral">&quot;Krl&quot;</span>, <span class="stringliteral">&quot;Fdp&quot;</span>, <span class="stringliteral">&quot;Viado&quot;</span>, <span class="stringliteral">&quot;Viada&quot;</span>, <span class="stringliteral">&quot;Bicha&quot;</span>,</div>
+<div class="line"><span class="lineno">   20</span>    <span class="stringliteral">&quot;Corno&quot;</span>, <span class="stringliteral">&quot;Corna&quot;</span>, <span class="stringliteral">&quot;Vadia&quot;</span>, <span class="stringliteral">&quot;Vagabundo&quot;</span>, <span class="stringliteral">&quot;Vagabunda&quot;</span>, <span class="stringliteral">&quot;Imbecil&quot;</span>, <span class="stringliteral">&quot;Idiota&quot;</span>,</div>
+<div class="line"><span class="lineno">   21</span>    <span class="stringliteral">&quot;Retardado&quot;</span>, <span class="stringliteral">&quot;Retardada&quot;</span>, <span class="stringliteral">&quot;Babaca&quot;</span>, <span class="stringliteral">&quot;Otario&quot;</span>, <span class="stringliteral">&quot;Otaria&quot;</span>, <span class="stringliteral">&quot;Mongol&quot;</span>,</div>
+<div class="line"><span class="lineno">   22</span>    <span class="stringliteral">&quot;Xoxota&quot;</span>, <span class="stringliteral">&quot;Grelo&quot;</span>, <span class="stringliteral">&quot;Pentelho&quot;</span>, <span class="stringliteral">&quot;Siririca&quot;</span>, <span class="stringliteral">&quot;Punheta&quot;</span>, <span class="stringliteral">&quot;Boquete&quot;</span>,</div>
+<div class="line"><span class="lineno">   23</span> </div>
+<div class="line"><span class="lineno">   24</span>    <span class="stringliteral">&quot;CARALHO&quot;</span>, <span class="stringliteral">&quot;PORRA&quot;</span>, <span class="stringliteral">&quot;PIKA&quot;</span>, <span class="stringliteral">&quot;PICA&quot;</span>, <span class="stringliteral">&quot;MERDA&quot;</span>, <span class="stringliteral">&quot;BOSTA&quot;</span>, <span class="stringliteral">&quot;DESGRAÇA&quot;</span>, <span class="stringliteral">&quot;DESGRACA&quot;</span>,</div>
+<div class="line"><span class="lineno">   25</span>    <span class="stringliteral">&quot;INFERNO&quot;</span>, <span class="stringliteral">&quot;BUCETA&quot;</span>, <span class="stringliteral">&quot;BOCETA&quot;</span>, <span class="stringliteral">&quot;PUTA&quot;</span>, <span class="stringliteral">&quot;PUTO&quot;</span>, <span class="stringliteral">&quot;ARROMBADO&quot;</span>, <span class="stringliteral">&quot;ARROMBADA&quot;</span>,</div>
+<div class="line"><span class="lineno">   26</span>    <span class="stringliteral">&quot;FODA&quot;</span>, <span class="stringliteral">&quot;FODASE&quot;</span>, <span class="stringliteral">&quot;FODA-SE&quot;</span>, <span class="stringliteral">&quot;CU&quot;</span>, <span class="stringliteral">&quot;CUSAO&quot;</span>, <span class="stringliteral">&quot;CUZAO&quot;</span>, <span class="stringliteral">&quot;CUZÃO&quot;</span>, </div>
+<div class="line"><span class="lineno">   27</span>    <span class="stringliteral">&quot;PAU&quot;</span>, <span class="stringliteral">&quot;PIROCA&quot;</span>, <span class="stringliteral">&quot;CACETE&quot;</span>, <span class="stringliteral">&quot;KRL&quot;</span>, <span class="stringliteral">&quot;FDP&quot;</span>, <span class="stringliteral">&quot;VIADO&quot;</span>, <span class="stringliteral">&quot;VIADA&quot;</span>, <span class="stringliteral">&quot;BICHA&quot;</span>,</div>
+<div class="line"><span class="lineno">   28</span>    <span class="stringliteral">&quot;CORNO&quot;</span>, <span class="stringliteral">&quot;CORNA&quot;</span>, <span class="stringliteral">&quot;VADIA&quot;</span>, <span class="stringliteral">&quot;VAGABUNDO&quot;</span>, <span class="stringliteral">&quot;VAGABUNDA&quot;</span>, <span class="stringliteral">&quot;IMBECIL&quot;</span>, <span class="stringliteral">&quot;IDIOTA&quot;</span>,</div>
+<div class="line"><span class="lineno">   29</span>    <span class="stringliteral">&quot;RETARDADO&quot;</span>, <span class="stringliteral">&quot;RETARDADA&quot;</span>, <span class="stringliteral">&quot;BABACA&quot;</span>, <span class="stringliteral">&quot;OTARIO&quot;</span>, <span class="stringliteral">&quot;OTARIA&quot;</span>, <span class="stringliteral">&quot;MONGOL&quot;</span>,</div>
+<div class="line"><span class="lineno">   30</span>    <span class="stringliteral">&quot;XOXOTA&quot;</span>, <span class="stringliteral">&quot;GRELO&quot;</span>, <span class="stringliteral">&quot;PENTELHO&quot;</span>, <span class="stringliteral">&quot;SIRIRICA&quot;</span>, <span class="stringliteral">&quot;PUNHETA&quot;</span>, <span class="stringliteral">&quot;BOQUETE&quot;</span></div>
+<div class="line"><span class="lineno">   31</span>};</div>
+</div><!-- fragment -->
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Gerado por&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>

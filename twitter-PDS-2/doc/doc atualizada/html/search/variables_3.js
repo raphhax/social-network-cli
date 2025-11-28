@@ -1,0 +1,21 @@
+var searchData=
+[
+  ['callback_0',['callback',['../classdetail_1_1json__sax__dom__callback__parser.html#a5ae2a61a6608491c32c0a73924c39f6a',1,'detail::json_sax_dom_callback_parser::callback'],['../classdetail_1_1parser.html#ad8f31cd8002b1c56177afcaa9726a9cf',1,'detail::parser::callback']]],
+  ['caminhocomentarios_1',['caminhoComentarios',['../class_gerenciador_dados.html#af3c1e2ba3aaa7d87e9b173d800ff80f1',1,'GerenciadorDados']]],
+  ['caminhoposts_2',['caminhoPosts',['../class_gerenciador_dados.html#a61482a8771b4fb7690b2392153ba17bc',1,'GerenciadorDados']]],
+  ['caminhousuarios_3',['caminhoUsuarios',['../class_gerenciador_dados.html#a102e4539ce282d1bf4979dd037b991ee',1,'GerenciadorDados']]],
+  ['capacity_4',['capacity',['../structdoctest_1_1_string_1_1view.html#a8959fca28b32505b62b535634a369de3',1,'doctest::String::view']]],
+  ['case_5fsensitive_5',['case_sensitive',['../structdoctest_1_1_context_options.html#a08571475229452c2eb933da314a74dff',1,'doctest::ContextOptions']]],
+  ['chars_5fread_6',['chars_read',['../classdetail_1_1binary__reader.html#a1020433fa639ee6d3766d7f6465d7131',1,'detail::binary_reader']]],
+  ['chars_5fread_5fcurrent_5fline_7',['chars_read_current_line',['../structdetail_1_1position__t.html#a6548d584bd03d1d47bfcd7cf8b1fb0c6',1,'detail::position_t']]],
+  ['chars_5fread_5ftotal_8',['chars_read_total',['../structdetail_1_1position__t.html#ac4d220d61ce61eeffbea40985727a3b0',1,'detail::position_t']]],
+  ['comentarios_9',['comentarios',['../class_post.html#a51233702ae2275ef17a6f39642b9aed2',1,'Post']]],
+  ['container_10',['container',['../classdetail_1_1iteration__proxy.html#a0ef8ad58f5be05e31f1af50092cf94c8',1,'detail::iteration_proxy']]],
+  ['content_11',['content',['../classdoctest_1_1_assert_data_1_1_string_contains.html#a3a2d3db7290d877d30d7cfb609d521bc',1,'doctest::AssertData::StringContains']]],
+  ['conteudo_12',['conteudo',['../class_post.html#a4bd313691453150a35de31f7850d4b96',1,'Post']]],
+  ['count_13',['count',['../structdoctest_1_1_context_options.html#a4651b5efbaf2ffc03d60fb4140d21dd3',1,'doctest::ContextOptions']]],
+  ['cout_14',['cout',['../structdoctest_1_1_context_options.html#a1ee59adf440880ebd7b31516471ddcab',1,'doctest::ContextOptions']]],
+  ['current_15',['current',['../classdetail_1_1binary__reader.html#a933e3ceca7a616980ae13f3c559c84ba',1,'detail::binary_reader::current'],['../classdetail_1_1iterator__input__adapter.html#aabbd29e91a451bd3e950d909590c1e27',1,'detail::iterator_input_adapter::current'],['../classdetail_1_1lexer.html#a3b20c55a8266c1b4e43b396f00427e61',1,'detail::lexer::current']]],
+  ['currenttest_16',['currentTest',['../structdoctest_1_1_context_options.html#a11af202a87045ba03482bf65c0a7f0bb',1,'doctest::ContextOptions']]],
+  ['curtidas_17',['curtidas',['../class_post.html#aed65f2cf31d068813018dd48165acf4e',1,'Post']]]
+];

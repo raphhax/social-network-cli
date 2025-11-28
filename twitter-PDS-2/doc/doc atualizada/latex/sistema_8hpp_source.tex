@@ -1,0 +1,67 @@
+\doxysection{sistema.\+hpp}
+\hypertarget{sistema_8hpp_source}{}\label{sistema_8hpp_source}\index{include/sistema.hpp@{include/sistema.hpp}}
+\mbox{\hyperlink{sistema_8hpp}{Ir para a documentação deste ficheiro.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ SISTEMA\_HPP}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ SISTEMA\_HPP}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{usuario_8hpp}{usuario.hpp}}"{}}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{post_8hpp}{post.hpp}}"{}}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{timeline_8hpp}{timeline.hpp}}"{}}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{gerenciador_de_dados_8hpp}{gerenciadorDeDados.hpp}}"{}}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{usuario_comum_8hpp}{usuarioComum.hpp}}"{}}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{usuario_adm_8hpp}{usuarioAdm.hpp}}"{}}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{usuario_seguranca_8hpp}{usuarioSeguranca.hpp}}"{}}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_sistema_ae418a10fc95e82522290e90122777e1a}{Sistema}}\ \{}
+\DoxyCodeLine{00016\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00017\ \ \ \ \ std::vector<std::shared\_ptr<Usuario>>\ \mbox{\hyperlink{class_sistema_ae56c10bca225602a6db6fd72740964fc}{usuarios}};}
+\DoxyCodeLine{00018\ \ \ \ \ \mbox{\hyperlink{class_gerenciador_dados}{GerenciadorDados}}\ \mbox{\hyperlink{class_sistema_ac2bf54566741fa76934a643502801e51}{gerenciador}};}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \ \ \ \ \mbox{\hyperlink{class_timeline}{Timeline}}\ \mbox{\hyperlink{class_sistema_a69be93d4832e38587966fb475b72361a}{timeline}};\ }
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_sistema_a89244c90119f59260daae659ea27ff4a}{idUsuarioAtivo}}\ =\ 0;}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_sistema_a0b39cff72244b8c86678476fb16c559e}{idProxPost}}\ =\ 1;}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_sistema_a8f761ee2c92f7f971af3fef9c9faed9e}{menuInicial}}();}
+\DoxyCodeLine{00025\ \ \ \ \ std::string\ \mbox{\hyperlink{class_sistema_a47bc37a17c739a5a681526994b105634}{menuComandos}}();}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_sistema_a413c22bb821b20d9257d0da31dc1fa90}{registrarUsuario}}(\textcolor{keywordtype}{int}\ tipo,\ \textcolor{keyword}{const}\ std::string\&\ nome,\ \textcolor{keyword}{const}\ std::string\&\ email);}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_sistema_a68bb060c563905adbe7e150b95797e74}{criarPost}}();}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_sistema_aed1ce861b3999d40ba1efa0a225512b7}{visualizarTimeline}}();}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_sistema_af2c5a2e26e69cb3f3bfb1aa0b7ea04be}{alterarPerfil}}();}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_sistema_a7776b3871036b9af1aed50bf06b903a7}{addCurtida}}();}
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_sistema_a04600cd550f31810ddcfe4b43a676891}{addComentario}}();}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_sistema_a8b8a52c77726c7a6bc83c1458d8dd927}{visualizarPost}}();}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_sistema_ac8c022b9699268bc7a1f3dd5d5c2bfdc}{visualizarUsuarios}}();}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_sistema_a88b0fe770f7c45cf17aa2bb0d053701c}{diagnosticoSeguranca}}();}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_sistema_a7bbda34926e7c60674124969d06946fd}{buscarPalavrasChave}}();}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_sistema_a09e9e75cdf6d913b5c614b4a9ed895b1}{estatisticasSistema}}();}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_sistema_af7c044e80fa36ea42aac4e0a1e2889e5}{lerInteiroSeguro}}(\textcolor{keyword}{const}\ std::string\&\ mensagem);}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_sistema_a4d4d80eca3655b52343de0f7adbe32f9}{seguirUsuario}}();}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_sistema_a1f8673f221c57b2c1513967aae3c7de3}{deletarPost}}();}
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_sistema_ae28cdf3dbf95b264ca79736e33ab1898}{verPerfil}}();}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_sistema_a43e96d2296e1c8d8476bd02e133f779a}{esperarEnter}}();}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_sistema_a8a771934446ad4eb1e052ba540930163}{limparTela}}();}
+\DoxyCodeLine{00044\ \ \ \ \ std::string\ \mbox{\hyperlink{class_sistema_a465f6da8ea4d549e2ca708c4fb1162a8}{getNomePeloId}}(\textcolor{keywordtype}{int}\ idUsuario);}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_sistema_a41cbddae9b78f9c243f66ab228b4a2cd}{iniciarSessao}}();\ }
+\DoxyCodeLine{00047\ \ \ \ \ std::shared\_ptr<Usuario>\ \mbox{\hyperlink{class_sistema_a7ad9d999b096427ba1baca323202417f}{verificarUsuario}}(\textcolor{keyword}{const}\ std::string\&\ nome);}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00050\ \ \ \ \ \mbox{\hyperlink{class_sistema_a815b07845ef6b03247b239333fe75e28}{Sistema}}(\mbox{\hyperlink{class_gerenciador_dados}{GerenciadorDados}}\ gd);}
+\DoxyCodeLine{00051\ \ \ \ \ \mbox{\hyperlink{class_sistema_a815b07845ef6b03247b239333fe75e28}{Sistema}}();\ }
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \ \ \ \ \mbox{\hyperlink{class_sistema_aafc86e0f2c3d734fb4c0985f70c27a1a}{\string~Sistema}}();}
+\DoxyCodeLine{00054\ \ \ \ \ }
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_sistema_afe1ca030dbf34509f01afbfb02b1749f}{executar}}();}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_sistema_a515a83edd2e4316db384ffc5b1daff19}{carregarDados}}();}
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_sistema_a5339fcb70db0fed14a46e0eeee31618b}{salvarDados}}();}
+\DoxyCodeLine{00059\ \};}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

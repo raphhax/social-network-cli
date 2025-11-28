@@ -1,0 +1,43 @@
+\doxysection{string\+\_\+utils.\+hpp}
+\hypertarget{string__utils_8hpp_source}{}\label{string__utils_8hpp_source}\index{include/nlohmann/detail/string\_utils.hpp@{include/nlohmann/detail/string\_utils.hpp}}
+\mbox{\hyperlink{string__utils_8hpp}{Ir para a documentação deste ficheiro.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ \ \ \ \ \_\_\ \_\_\_\_\_\ \_\_\_\_\_\ \_\_\_\_\_}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ \ \_\_|\ \ |\ \ \ \_\_|\ \ \ \ \ |\ \ \ |\ |\ \ JSON\ for\ Modern\ C++}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ |\ \ |\ \ |\_\_\ \ \ |\ \ |\ \ |\ |\ |\ |\ \ version\ 3.12.0}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//\ |\_\_\_\_\_|\_\_\_\_\_|\_\_\_\_\_|\_|\_\_\_|\ \ https://github.com/nlohmann/json}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ SPDX-\/FileCopyrightText:\ 2013-\/2025\ Niels\ Lohmann\ <https://nlohmann.me>}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ SPDX-\/License-\/Identifier:\ MIT}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <cstddef>}\ \textcolor{comment}{//\ size\_t}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <string>}\ \textcolor{comment}{//\ string,\ to\_string}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{abi__macros_8hpp}{nlohmann/detail/abi\_macros.hpp}}>}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \mbox{\hyperlink{abi__macros_8hpp_ac7a66dcd7a3ddd51927365b7f804d95e}{NLOHMANN\_JSON\_NAMESPACE\_BEGIN}}}
+\DoxyCodeLine{00017\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespacedetail}{detail}}}
+\DoxyCodeLine{00018\ \{}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ StringType>}
+\DoxyCodeLine{00021\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{namespacedetail_a5c44faccf48735587df161d056c084e5}{int\_to\_string}}(StringType\&\ target,\ \mbox{\hyperlink{namespacestd_a2a88bc267d8fe2228f9ef18e79d79268}{std::size\_t}}\ \mbox{\hyperlink{namespacedetail_a6334559c220a676ac4b953ea342f85ce}{value}})}
+\DoxyCodeLine{00022\ \{}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{comment}{//\ For\ ADL}}
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keyword}{using\ }std::to\_string;}
+\DoxyCodeLine{00025\ \ \ \ \ target\ =\ \mbox{\hyperlink{namespacedetail_a9bbdd7186f0615ca14f4f79fc41f013c}{to\_string}}(\mbox{\hyperlink{namespacedetail_a6334559c220a676ac4b953ea342f85ce}{value}});}
+\DoxyCodeLine{00026\ \}}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ StringType>}
+\DoxyCodeLine{00029\ StringType\ \mbox{\hyperlink{namespacedetail_a9bbdd7186f0615ca14f4f79fc41f013c}{to\_string}}(\mbox{\hyperlink{namespacestd_a2a88bc267d8fe2228f9ef18e79d79268}{std::size\_t}}\ \mbox{\hyperlink{namespacedetail_a6334559c220a676ac4b953ea342f85ce}{value}})}
+\DoxyCodeLine{00030\ \{}
+\DoxyCodeLine{00031\ \ \ \ \ StringType\ result;}
+\DoxyCodeLine{00032\ \ \ \ \ \mbox{\hyperlink{namespacedetail_a5c44faccf48735587df161d056c084e5}{int\_to\_string}}(result,\ \mbox{\hyperlink{namespacedetail_a6334559c220a676ac4b953ea342f85ce}{value}});}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00034\ \}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \}\ \ \textcolor{comment}{//\ namespace\ detail}}
+\DoxyCodeLine{00037\ \mbox{\hyperlink{abi__macros_8hpp_a9a4005b8c985f1d04dcc87918cab2019}{NLOHMANN\_JSON\_NAMESPACE\_END}}}
+
+\end{DoxyCode}

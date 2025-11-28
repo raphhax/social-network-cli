@@ -1,0 +1,164 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Twitter PDS2: Referência ao ficheiro src/gerenciadorDeDados.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Twitter PDS2<span id="projectnumber">&#160;2.0</span>
+   </div>
+   <div id="projectbrief">trabalho pds2</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.14.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Localizar',false);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrada</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div id="doc-content">
+<div class="header">
+  <div class="summary">
+<a href="#typedef-members">Definições de tipos</a> &#124;
+<a href="#func-members">Funções</a>  </div>
+  <div class="headertitle"><div class="title">Referência ao ficheiro gerenciadorDeDados.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="gerenciador_de_dados_8hpp_source.html">gerenciadorDeDados.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usuario_comum_8hpp_source.html">usuarioComum.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usuario_adm_8hpp_source.html">usuarioAdm.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="usuario_seguranca_8hpp_source.html">usuarioSeguranca.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="post_8hpp_source.html">post.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="comentario_8hpp_source.html">comentario.hpp</a>&quot;</code><br />
+<code>#include &lt;fstream&gt;</code><br />
+<code>#include &quot;<a class="el" href="json_8hpp_source.html">nlohmann/json.hpp</a>&quot;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Definições de tipos</h2></td></tr>
+<tr class="memitem:ab701e3ac61a85b337ec5c1abaad6742d" id="r_ab701e3ac61a85b337ec5c1abaad6742d"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab701e3ac61a85b337ec5c1abaad6742d">json</a> = nlohmann::json</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funções</h2></td></tr>
+<tr class="memitem:a867edd634d99edfe0fa39e3a56971455" id="r_a867edd634d99edfe0fa39e3a56971455"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a867edd634d99edfe0fa39e3a56971455">from_json</a> (const <a class="el" href="json__fwd_8hpp.html#ae6eede511f01c9f33342044d36a388fa">json</a> &amp;j, std::shared_ptr&lt; <a class="el" href="class_usuario.html">Usuario</a> &gt; &amp;u)</td></tr>
+</table>
+<a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Documentação dos tipos</h2>
+<a id="ab701e3ac61a85b337ec5c1abaad6742d" name="ab701e3ac61a85b337ec5c1abaad6742d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab701e3ac61a85b337ec5c1abaad6742d">&#9670;&#160;</a></span>json</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="json__fwd_8hpp.html#ae6eede511f01c9f33342044d36a388fa">json</a> = nlohmann::json</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentação das funções</h2>
+<a id="a867edd634d99edfe0fa39e3a56971455" name="a867edd634d99edfe0fa39e3a56971455"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a867edd634d99edfe0fa39e3a56971455">&#9670;&#160;</a></span>from_json()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void from_json </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="json__fwd_8hpp.html#ae6eede511f01c9f33342044d36a388fa">json</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>j</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::shared_ptr&lt; <a class="el" href="class_usuario.html">Usuario</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>u</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="fragment"><div class="line"><span class="lineno">   12</span>                                                         {</div>
+<div class="line"><span class="lineno">   13</span>    std::string type = j.<a class="code hl_function" href="classbasic__json.html#a899e4623fe377af5c9ad14c40c64280c">at</a>(<span class="stringliteral">&quot;type&quot;</span>).<a class="code hl_function" href="classbasic__json.html#a0ab31c7fdbab38898070bca01637f886">get</a>&lt;std::string&gt;();</div>
+<div class="line"><span class="lineno">   14</span>    </div>
+<div class="line"><span class="lineno">   15</span>    <span class="keywordflow">if</span> (type == <span class="stringliteral">&quot;Comum&quot;</span>) {</div>
+<div class="line"><span class="lineno">   16</span>        u = std::make_shared&lt;UsuarioComum&gt;(<span class="stringliteral">&quot;&quot;</span>, <span class="stringliteral">&quot;&quot;</span>); </div>
+<div class="line"><span class="lineno">   17</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (type == <span class="stringliteral">&quot;Admin&quot;</span>) {</div>
+<div class="line"><span class="lineno">   18</span>        u = std::make_shared&lt;UsuarioAdm&gt;(<span class="stringliteral">&quot;&quot;</span>, <span class="stringliteral">&quot;&quot;</span>);</div>
+<div class="line"><span class="lineno">   19</span>    </div>
+<div class="line"><span class="lineno">   20</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (type == <span class="stringliteral">&quot;Seguranca&quot;</span>) {</div>
+<div class="line"><span class="lineno">   21</span>        u = std::make_shared&lt;UsuarioSeguranca&gt;(<span class="stringliteral">&quot;&quot;</span>, <span class="stringliteral">&quot;&quot;</span>);</div>
+<div class="line"><span class="lineno">   22</span> </div>
+<div class="line"><span class="lineno">   23</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">   24</span>        <span class="keywordflow">throw</span> std::runtime_error(<span class="stringliteral">&quot;Tipo de usuario desconhecido no JSON: &quot;</span> + type);</div>
+<div class="line"><span class="lineno">   25</span>    }</div>
+<div class="line"><span class="lineno">   26</span>    u-&gt;from_json(j);</div>
+<div class="line"><span class="lineno">   27</span>}</div>
+<div class="ttc" id="aclassbasic__json_html_a0ab31c7fdbab38898070bca01637f886"><div class="ttname"><a href="classbasic__json.html#a0ab31c7fdbab38898070bca01637f886">basic_json::get</a></div><div class="ttdeci">auto get() const noexcept(noexcept(std::declval&lt; const basic_json_t &amp; &gt;().template get_impl&lt; ValueType &gt;(detail::priority_tag&lt; 4 &gt; {}))) -&gt; decltype(std::declval&lt; const basic_json_t &amp; &gt;().template get_impl&lt; ValueType &gt;(detail::priority_tag&lt; 4 &gt; {}))</div><div class="ttdoc">get a (pointer) value (explicit)</div><div class="ttdef"><b>Definição</b> json.hpp:1772</div></div>
+<div class="ttc" id="aclassbasic__json_html_a899e4623fe377af5c9ad14c40c64280c"><div class="ttname"><a href="classbasic__json.html#a899e4623fe377af5c9ad14c40c64280c">basic_json::at</a></div><div class="ttdeci">reference at(size_type idx)</div><div class="ttdoc">access specified array element with bounds checking</div><div class="ttdef"><b>Definição</b> json.hpp:1966</div></div>
+</div><!-- fragment -->
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Gerado por&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>

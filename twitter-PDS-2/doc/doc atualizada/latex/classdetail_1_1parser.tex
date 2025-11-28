@@ -1,0 +1,718 @@
+\doxysection{Referência à classe Template detail\+::parser\texorpdfstring{$<$}{<} Basic\+Json\+Type, Input\+Adapter\+Type \texorpdfstring{$>$}{>}}
+\hypertarget{classdetail_1_1parser}{}\label{classdetail_1_1parser}\index{detail::parser$<$ BasicJsonType, InputAdapterType $>$@{detail::parser$<$ BasicJsonType, InputAdapterType $>$}}
+
+
+syntax analysis  
+
+
+
+
+{\ttfamily \#include $<$parser.\+hpp$>$}
+
+\doxysubsubsection*{Membros públicos}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classdetail_1_1parser_aece4114e3dbc4a9ccc69a3614903bf45}{parser}} (Input\+Adapter\+Type \&\&adapter, \mbox{\hyperlink{namespacedetail_affc9951a9c138c79d63e6f4702e37a1a}{parser\+\_\+callback\+\_\+t}}$<$ Basic\+Json\+Type $>$ cb=nullptr, const bool allow\+\_\+exceptions\+\_\+=true, const bool ignore\+\_\+comments=false, const bool ignore\+\_\+trailing\+\_\+commas\+\_\+=false)
+\begin{DoxyCompactList}\small\item\em a parser reading from an input adapter \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classdetail_1_1parser_a59f4b745d4aa146bf7a60a30060f592f}{parse}} (const bool \mbox{\hyperlink{namespacedetail_abe7cfa1fd8fa706ff4392bff9d1a8298a2133fd717402a7966ee88d06f9e0b792}{strict}}, Basic\+Json\+Type \&result)
+\begin{DoxyCompactList}\small\item\em public parser interface \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classdetail_1_1parser_ac46da3262cbe66ade670c5b4782451e6}{accept}} (const bool \mbox{\hyperlink{namespacedetail_abe7cfa1fd8fa706ff4392bff9d1a8298a2133fd717402a7966ee88d06f9e0b792}{strict}}=true)
+\begin{DoxyCompactList}\small\item\em public accept interface \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename SAX$>$ }\\bool \mbox{\hyperlink{classdetail_1_1parser_ae9084759356689163fee9ae37e69b050}{sax\+\_\+parse}} (SAX \texorpdfstring{$\ast$}{*}sax, const bool \mbox{\hyperlink{namespacedetail_abe7cfa1fd8fa706ff4392bff9d1a8298a2133fd717402a7966ee88d06f9e0b792}{strict}}=true)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Tipos Privados}
+\begin{DoxyCompactItemize}
+\item 
+using \mbox{\hyperlink{classdetail_1_1parser_a7683a9158ce4bce1230abf48d15c1da0}{number\+\_\+integer\+\_\+t}} = typename Basic\+Json\+Type\+::number\+\_\+integer\+\_\+t
+\item 
+using \mbox{\hyperlink{classdetail_1_1parser_a6acd62446c1f88b574fb4d7e27b887ab}{number\+\_\+unsigned\+\_\+t}} = typename Basic\+Json\+Type\+::number\+\_\+unsigned\+\_\+t
+\item 
+using \mbox{\hyperlink{classdetail_1_1parser_ad763b74978590fc53a665b2a78ca766d}{number\+\_\+float\+\_\+t}} = typename Basic\+Json\+Type\+::number\+\_\+float\+\_\+t
+\item 
+using \mbox{\hyperlink{classdetail_1_1parser_a89e265606bf20dc438962e81fd457e24}{string\+\_\+t}} = typename Basic\+Json\+Type\+::string\+\_\+t
+\item 
+using \mbox{\hyperlink{classdetail_1_1parser_abd26815b29691d1f9f28f13695e28ca4}{lexer\+\_\+t}} = \mbox{\hyperlink{classdetail_1_1lexer}{lexer}}$<$Basic\+Json\+Type, Input\+Adapter\+Type$>$
+\item 
+using \mbox{\hyperlink{classdetail_1_1parser_a51f4e69ac70697f34de5e02e670cc057}{token\+\_\+type}} = typename \mbox{\hyperlink{classdetail_1_1lexer_a74052693c02be1a1e245295b62e5fcb6}{lexer\+\_\+t\+::token\+\_\+type}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Membros privados}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename SAX$>$ }\\bool \mbox{\hyperlink{classdetail_1_1parser_a362fc204b9a1027d6288deabc3b3360a}{sax\+\_\+parse\+\_\+internal}} (SAX \texorpdfstring{$\ast$}{*}sax)
+\item 
+\mbox{\hyperlink{classdetail_1_1parser_a51f4e69ac70697f34de5e02e670cc057}{token\+\_\+type}} \mbox{\hyperlink{classdetail_1_1parser_aea40f4e5d5dd7f2860282804e1df5a6d}{get\+\_\+token}} ()
+\begin{DoxyCompactList}\small\item\em get next token from lexer \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classdetail_1_1parser_a13621f12e55437efd6c1af970f071a92}{exception\+\_\+message}} (const \mbox{\hyperlink{classdetail_1_1parser_a51f4e69ac70697f34de5e02e670cc057}{token\+\_\+type}} expected, const std\+::string \&context)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Atributos Privados}
+\begin{DoxyCompactItemize}
+\item 
+const \mbox{\hyperlink{namespacedetail_affc9951a9c138c79d63e6f4702e37a1a}{parser\+\_\+callback\+\_\+t}}$<$ Basic\+Json\+Type $>$ \mbox{\hyperlink{classdetail_1_1parser_ad8f31cd8002b1c56177afcaa9726a9cf}{callback}} = nullptr
+\begin{DoxyCompactList}\small\item\em callback function \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classdetail_1_1parser_a51f4e69ac70697f34de5e02e670cc057}{token\+\_\+type}} \mbox{\hyperlink{classdetail_1_1parser_a654297c0dc3afa4674f41d729d97bcc8}{last\+\_\+token}} = token\+\_\+type\+::uninitialized
+\begin{DoxyCompactList}\small\item\em the type of the last read token \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classdetail_1_1parser_abd26815b29691d1f9f28f13695e28ca4}{lexer\+\_\+t}} \mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\+\_\+lexer}}
+\begin{DoxyCompactList}\small\item\em the lexer \end{DoxyCompactList}\item 
+const bool \mbox{\hyperlink{classdetail_1_1parser_a1726af146ce25841f857250fb4c832f8}{allow\+\_\+exceptions}} = true
+\begin{DoxyCompactList}\small\item\em whether to throw exceptions in case of errors \end{DoxyCompactList}\item 
+const bool \mbox{\hyperlink{classdetail_1_1parser_a95196763fd49ce85940d84079f6e8048}{ignore\+\_\+trailing\+\_\+commas}} = false
+\begin{DoxyCompactList}\small\item\em whether trailing commas in objects and arrays should be ignored (true) or signaled as errors (false) \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrição detalhada}
+\subsubsection*{template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$\newline
+class detail\+::parser$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$}
+syntax analysis 
+
+This class implements a recursive descent parser. 
+
+\label{doc-typedef-members}
+\Hypertarget{classdetail_1_1parser_doc-typedef-members}
+\doxysubsection{Documentação das definições de tipo}
+\Hypertarget{classdetail_1_1parser_abd26815b29691d1f9f28f13695e28ca4}\index{detail::parser$<$ BasicJsonType, InputAdapterType $>$@{detail::parser$<$ BasicJsonType, InputAdapterType $>$}!lexer\_t@{lexer\_t}}
+\index{lexer\_t@{lexer\_t}!detail::parser$<$ BasicJsonType, InputAdapterType $>$@{detail::parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{lexer\_t}{lexer\_t}}
+{\footnotesize\ttfamily \label{classdetail_1_1parser_abd26815b29691d1f9f28f13695e28ca4} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+using \mbox{\hyperlink{classdetail_1_1parser}{detail\+::parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::lexer\+\_\+t = \mbox{\hyperlink{classdetail_1_1lexer}{lexer}}$<$Basic\+Json\+Type, Input\+Adapter\+Type$>$\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classdetail_1_1parser_ad763b74978590fc53a665b2a78ca766d}\index{detail::parser$<$ BasicJsonType, InputAdapterType $>$@{detail::parser$<$ BasicJsonType, InputAdapterType $>$}!number\_float\_t@{number\_float\_t}}
+\index{number\_float\_t@{number\_float\_t}!detail::parser$<$ BasicJsonType, InputAdapterType $>$@{detail::parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{number\_float\_t}{number\_float\_t}}
+{\footnotesize\ttfamily \label{classdetail_1_1parser_ad763b74978590fc53a665b2a78ca766d} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+using \mbox{\hyperlink{classdetail_1_1parser}{detail\+::parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::number\+\_\+float\+\_\+t = typename Basic\+Json\+Type\+::number\+\_\+float\+\_\+t\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classdetail_1_1parser_a7683a9158ce4bce1230abf48d15c1da0}\index{detail::parser$<$ BasicJsonType, InputAdapterType $>$@{detail::parser$<$ BasicJsonType, InputAdapterType $>$}!number\_integer\_t@{number\_integer\_t}}
+\index{number\_integer\_t@{number\_integer\_t}!detail::parser$<$ BasicJsonType, InputAdapterType $>$@{detail::parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{number\_integer\_t}{number\_integer\_t}}
+{\footnotesize\ttfamily \label{classdetail_1_1parser_a7683a9158ce4bce1230abf48d15c1da0} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+using \mbox{\hyperlink{classdetail_1_1parser}{detail\+::parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::number\+\_\+integer\+\_\+t = typename Basic\+Json\+Type\+::number\+\_\+integer\+\_\+t\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classdetail_1_1parser_a6acd62446c1f88b574fb4d7e27b887ab}\index{detail::parser$<$ BasicJsonType, InputAdapterType $>$@{detail::parser$<$ BasicJsonType, InputAdapterType $>$}!number\_unsigned\_t@{number\_unsigned\_t}}
+\index{number\_unsigned\_t@{number\_unsigned\_t}!detail::parser$<$ BasicJsonType, InputAdapterType $>$@{detail::parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{number\_unsigned\_t}{number\_unsigned\_t}}
+{\footnotesize\ttfamily \label{classdetail_1_1parser_a6acd62446c1f88b574fb4d7e27b887ab} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+using \mbox{\hyperlink{classdetail_1_1parser}{detail\+::parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::number\+\_\+unsigned\+\_\+t = typename Basic\+Json\+Type\+::number\+\_\+unsigned\+\_\+t\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classdetail_1_1parser_a89e265606bf20dc438962e81fd457e24}\index{detail::parser$<$ BasicJsonType, InputAdapterType $>$@{detail::parser$<$ BasicJsonType, InputAdapterType $>$}!string\_t@{string\_t}}
+\index{string\_t@{string\_t}!detail::parser$<$ BasicJsonType, InputAdapterType $>$@{detail::parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{string\_t}{string\_t}}
+{\footnotesize\ttfamily \label{classdetail_1_1parser_a89e265606bf20dc438962e81fd457e24} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+using \mbox{\hyperlink{classdetail_1_1parser}{detail\+::parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::string\+\_\+t = typename Basic\+Json\+Type\+::string\+\_\+t\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classdetail_1_1parser_a51f4e69ac70697f34de5e02e670cc057}\index{detail::parser$<$ BasicJsonType, InputAdapterType $>$@{detail::parser$<$ BasicJsonType, InputAdapterType $>$}!token\_type@{token\_type}}
+\index{token\_type@{token\_type}!detail::parser$<$ BasicJsonType, InputAdapterType $>$@{detail::parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{token\_type}{token\_type}}
+{\footnotesize\ttfamily \label{classdetail_1_1parser_a51f4e69ac70697f34de5e02e670cc057} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+using \mbox{\hyperlink{classdetail_1_1parser}{detail\+::parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::token\+\_\+type = typename \mbox{\hyperlink{classdetail_1_1lexer_a74052693c02be1a1e245295b62e5fcb6}{lexer\+\_\+t\+::token\+\_\+type}}\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\label{doc-constructors}
+\Hypertarget{classdetail_1_1parser_doc-constructors}
+\doxysubsection{Documentação dos Construtores \& Destrutor}
+\Hypertarget{classdetail_1_1parser_aece4114e3dbc4a9ccc69a3614903bf45}\index{detail::parser$<$ BasicJsonType, InputAdapterType $>$@{detail::parser$<$ BasicJsonType, InputAdapterType $>$}!parser@{parser}}
+\index{parser@{parser}!detail::parser$<$ BasicJsonType, InputAdapterType $>$@{detail::parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{parser()}{parser()}}
+{\footnotesize\ttfamily \label{classdetail_1_1parser_aece4114e3dbc4a9ccc69a3614903bf45} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+\mbox{\hyperlink{classdetail_1_1parser}{detail\+::parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::parser (\begin{DoxyParamCaption}\item[{Input\+Adapter\+Type \&\&}]{adapter}{, }\item[{\mbox{\hyperlink{namespacedetail_affc9951a9c138c79d63e6f4702e37a1a}{parser\+\_\+callback\+\_\+t}}$<$ Basic\+Json\+Type $>$}]{cb}{ = {\ttfamily nullptr}, }\item[{const bool}]{allow\+\_\+exceptions\+\_\+}{ = {\ttfamily true}, }\item[{const bool}]{ignore\+\_\+comments}{ = {\ttfamily false}, }\item[{const bool}]{ignore\+\_\+trailing\+\_\+commas\+\_\+}{ = {\ttfamily false}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+
+
+a parser reading from an input adapter 
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ :\ \mbox{\hyperlink{classdetail_1_1parser_ad8f31cd8002b1c56177afcaa9726a9cf}{callback}}(\mbox{\hyperlink{classdetail_1_1parser}{std::move}}(\mbox{\hyperlink{classdetail_1_1parser}{cb}}))}
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ ,\ \mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}(\mbox{\hyperlink{classdetail_1_1parser}{std::move}}(\mbox{\hyperlink{classdetail_1_1parser}{adapter}}),\ \mbox{\hyperlink{classdetail_1_1parser}{ignore\_comments}})}
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ ,\ \mbox{\hyperlink{classdetail_1_1parser_a1726af146ce25841f857250fb4c832f8}{allow\_exceptions}}(\mbox{\hyperlink{classdetail_1_1parser}{allow\_exceptions\_}})}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ ,\ \mbox{\hyperlink{classdetail_1_1parser_a95196763fd49ce85940d84079f6e8048}{ignore\_trailing\_commas}}(\mbox{\hyperlink{classdetail_1_1parser}{ignore\_trailing\_commas\_}})}
+\DoxyCodeLine{00080\ \ \ \ \ \{}
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ read\ first\ token}}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser_aea40f4e5d5dd7f2860282804e1df5a6d}{get\_token}}();}
+\DoxyCodeLine{00083\ \ \ \ \ \}}
+
+\end{DoxyCode}
+
+
+\label{doc-func-members}
+\Hypertarget{classdetail_1_1parser_doc-func-members}
+\doxysubsection{Documentação das funções}
+\Hypertarget{classdetail_1_1parser_ac46da3262cbe66ade670c5b4782451e6}\index{detail::parser$<$ BasicJsonType, InputAdapterType $>$@{detail::parser$<$ BasicJsonType, InputAdapterType $>$}!accept@{accept}}
+\index{accept@{accept}!detail::parser$<$ BasicJsonType, InputAdapterType $>$@{detail::parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{accept()}{accept()}}
+{\footnotesize\ttfamily \label{classdetail_1_1parser_ac46da3262cbe66ade670c5b4782451e6} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+bool \mbox{\hyperlink{classdetail_1_1parser}{detail\+::parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::accept (\begin{DoxyParamCaption}\item[{const bool}]{strict}{ = {\ttfamily true}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+public accept interface 
+
+
+\begin{DoxyParams}[1]{Parâmetros}
+\mbox{\texttt{in}}  & {\em strict} & whether to expect the last token to be EOF \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Retorna}
+whether the input is a proper JSON text 
+\end{DoxyReturn}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00156\ \ \ \ \ \{}
+\DoxyCodeLine{00157\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser}{json\_sax\_acceptor<BasicJsonType>}}\ \mbox{\hyperlink{classdetail_1_1parser}{sax\_acceptor}};}
+\DoxyCodeLine{00158\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classdetail_1_1parser_ae9084759356689163fee9ae37e69b050}{sax\_parse}}(\&\mbox{\hyperlink{classdetail_1_1parser}{sax\_acceptor}},\ \mbox{\hyperlink{classdetail_1_1parser}{strict}});}
+\DoxyCodeLine{00159\ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{classdetail_1_1parser_a13621f12e55437efd6c1af970f071a92}\index{detail::parser$<$ BasicJsonType, InputAdapterType $>$@{detail::parser$<$ BasicJsonType, InputAdapterType $>$}!exception\_message@{exception\_message}}
+\index{exception\_message@{exception\_message}!detail::parser$<$ BasicJsonType, InputAdapterType $>$@{detail::parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{exception\_message()}{exception\_message()}}
+{\footnotesize\ttfamily \label{classdetail_1_1parser_a13621f12e55437efd6c1af970f071a92} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+std\+::string \mbox{\hyperlink{classdetail_1_1parser}{detail\+::parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::exception\+\_\+message (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classdetail_1_1parser_a51f4e69ac70697f34de5e02e670cc057}{token\+\_\+type}}}]{expected}{, }\item[{const std\+::string \&}]{context}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00494\ \ \ \ \ \{}
+\DoxyCodeLine{00495\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser}{std::string}}\ \mbox{\hyperlink{classdetail_1_1parser}{error\_msg}}\ =\ \textcolor{stringliteral}{"{}syntax\ error\ "{}};}
+\DoxyCodeLine{00496\ }
+\DoxyCodeLine{00497\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{classdetail_1_1parser}{context}}.empty())}
+\DoxyCodeLine{00498\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00499\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser}{error\_msg}}\ +=\ \mbox{\hyperlink{namespacedetail_a266fb3d4bf633ad6c506434cc91164da}{concat}}(\textcolor{stringliteral}{"{}while\ parsing\ "{}},\ \mbox{\hyperlink{classdetail_1_1parser}{context}},\ \textcolor{charliteral}{'\ '});}
+\DoxyCodeLine{00500\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00501\ }
+\DoxyCodeLine{00502\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser}{error\_msg}}\ +=\ \textcolor{stringliteral}{"{}-\/\ "{}};}
+\DoxyCodeLine{00503\ }
+\DoxyCodeLine{00504\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1parser_a654297c0dc3afa4674f41d729d97bcc8}{last\_token}}\ ==\ \mbox{\hyperlink{classdetail_1_1parser}{token\_type::parse\_error}})}
+\DoxyCodeLine{00505\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00506\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser}{error\_msg}}\ +=\ \mbox{\hyperlink{namespacedetail_a266fb3d4bf633ad6c506434cc91164da}{concat}}(\mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_error\_message(),\ \textcolor{stringliteral}{"{};\ last\ read:\ '"{}},}
+\DoxyCodeLine{00507\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_token\_string(),\ \textcolor{charliteral}{'\(\backslash\)''});}
+\DoxyCodeLine{00508\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00509\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00510\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00511\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser}{error\_msg}}\ +=\ \mbox{\hyperlink{namespacedetail_a266fb3d4bf633ad6c506434cc91164da}{concat}}(\textcolor{stringliteral}{"{}unexpected\ "{}},\ \mbox{\hyperlink{classdetail_1_1lexer__base_aadef66e89ad828e5f69479c85887fa6d}{lexer\_t::token\_type\_name}}(\mbox{\hyperlink{classdetail_1_1parser_a654297c0dc3afa4674f41d729d97bcc8}{last\_token}}));}
+\DoxyCodeLine{00512\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00513\ }
+\DoxyCodeLine{00514\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1parser}{expected}}\ !=\ \mbox{\hyperlink{classdetail_1_1parser}{token\_type::uninitialized}})}
+\DoxyCodeLine{00515\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00516\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser}{error\_msg}}\ +=\ \mbox{\hyperlink{namespacedetail_a266fb3d4bf633ad6c506434cc91164da}{concat}}(\textcolor{stringliteral}{"{};\ expected\ "{}},\ \mbox{\hyperlink{classdetail_1_1lexer__base_aadef66e89ad828e5f69479c85887fa6d}{lexer\_t::token\_type\_name}}(\mbox{\hyperlink{classdetail_1_1parser}{expected}}));}
+\DoxyCodeLine{00517\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00518\ }
+\DoxyCodeLine{00519\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classdetail_1_1parser}{error\_msg}};}
+\DoxyCodeLine{00520\ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{classdetail_1_1parser_aea40f4e5d5dd7f2860282804e1df5a6d}\index{detail::parser$<$ BasicJsonType, InputAdapterType $>$@{detail::parser$<$ BasicJsonType, InputAdapterType $>$}!get\_token@{get\_token}}
+\index{get\_token@{get\_token}!detail::parser$<$ BasicJsonType, InputAdapterType $>$@{detail::parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{get\_token()}{get\_token()}}
+{\footnotesize\ttfamily \label{classdetail_1_1parser_aea40f4e5d5dd7f2860282804e1df5a6d} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+\mbox{\hyperlink{classdetail_1_1parser_a51f4e69ac70697f34de5e02e670cc057}{token\+\_\+type}} \mbox{\hyperlink{classdetail_1_1parser}{detail\+::parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::get\+\_\+token (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+get next token from lexer 
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00489\ \ \ \ \ \{}
+\DoxyCodeLine{00490\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classdetail_1_1parser_a654297c0dc3afa4674f41d729d97bcc8}{last\_token}}\ =\ \mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.scan();}
+\DoxyCodeLine{00491\ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{classdetail_1_1parser_a59f4b745d4aa146bf7a60a30060f592f}\index{detail::parser$<$ BasicJsonType, InputAdapterType $>$@{detail::parser$<$ BasicJsonType, InputAdapterType $>$}!parse@{parse}}
+\index{parse@{parse}!detail::parser$<$ BasicJsonType, InputAdapterType $>$@{detail::parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{parse()}{parse()}}
+{\footnotesize\ttfamily \label{classdetail_1_1parser_a59f4b745d4aa146bf7a60a30060f592f} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+void \mbox{\hyperlink{classdetail_1_1parser}{detail\+::parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::parse (\begin{DoxyParamCaption}\item[{const bool}]{strict}{, }\item[{Basic\+Json\+Type \&}]{result}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+public parser interface 
+
+
+\begin{DoxyParams}[1]{Parâmetros}
+\mbox{\texttt{in}}  & {\em strict} & whether to expect the last token to be EOF \\
+\hline
+\mbox{\texttt{in,out}}  & {\em result} & parsed JSON value\\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Excepções}
+{\em parse\+\_\+error.\+101} & in case of an unexpected token \\
+\hline
+{\em parse\+\_\+error.\+102} & if to\+\_\+unicode fails or surrogate error \\
+\hline
+{\em parse\+\_\+error.\+103} & if to\+\_\+unicode fails \\
+\hline
+\end{DoxyExceptions}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00096\ \ \ \ \ \{}
+\DoxyCodeLine{00097\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1parser_ad8f31cd8002b1c56177afcaa9726a9cf}{callback}})}
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser}{json\_sax\_dom\_callback\_parser<BasicJsonType,\ InputAdapterType>}}\ \mbox{\hyperlink{classdetail_1_1parser}{sdp}}(\mbox{\hyperlink{classdetail_1_1parser}{result}},\ \mbox{\hyperlink{classdetail_1_1parser_ad8f31cd8002b1c56177afcaa9726a9cf}{callback}},\ \mbox{\hyperlink{classdetail_1_1parser_a1726af146ce25841f857250fb4c832f8}{allow\_exceptions}},\ \&\mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}});}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser_a362fc204b9a1027d6288deabc3b3360a}{sax\_parse\_internal}}(\&\mbox{\hyperlink{classdetail_1_1parser}{sdp}});}
+\DoxyCodeLine{00101\ }
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ in\ strict\ mode,\ input\ must\ be\ completely\ read}}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1parser}{strict}}\ \&\&\ (\mbox{\hyperlink{classdetail_1_1parser_aea40f4e5d5dd7f2860282804e1df5a6d}{get\_token}}()\ !=\ \mbox{\hyperlink{classdetail_1_1parser}{token\_type::end\_of\_input}}))}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser}{sdp}}.parse\_error(\mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_position(),}
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_token\_string(),}
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser}{parse\_error::create}}(101,\ \mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_position(),}
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser_a13621f12e55437efd6c1af970f071a92}{exception\_message}}(\mbox{\hyperlink{classdetail_1_1parser}{token\_type::end\_of\_input}},\ \textcolor{stringliteral}{"{}value"{}}),\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00110\ }
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ in\ case\ of\ an\ error,\ return\ a\ discarded\ value}}
+\DoxyCodeLine{00112\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1parser}{sdp}}.is\_errored())}
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser}{result}}\ =\ \mbox{\hyperlink{classdetail_1_1parser}{value\_t::discarded}};}
+\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00117\ }
+\DoxyCodeLine{00118\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ set\ top-\/level\ value\ to\ null\ if\ it\ was\ discarded\ by\ the\ callback}}
+\DoxyCodeLine{00119\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ function}}
+\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1parser}{result}}.is\_discarded())}
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00122\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser}{result}}\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00125\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00126\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser}{json\_sax\_dom\_parser<BasicJsonType,\ InputAdapterType>}}\ \mbox{\hyperlink{classdetail_1_1parser}{sdp}}(\mbox{\hyperlink{classdetail_1_1parser}{result}},\ \mbox{\hyperlink{classdetail_1_1parser_a1726af146ce25841f857250fb4c832f8}{allow\_exceptions}},\ \&\mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}});}
+\DoxyCodeLine{00128\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser_a362fc204b9a1027d6288deabc3b3360a}{sax\_parse\_internal}}(\&\mbox{\hyperlink{classdetail_1_1parser}{sdp}});}
+\DoxyCodeLine{00129\ }
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ in\ strict\ mode,\ input\ must\ be\ completely\ read}}
+\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1parser}{strict}}\ \&\&\ (\mbox{\hyperlink{classdetail_1_1parser_aea40f4e5d5dd7f2860282804e1df5a6d}{get\_token}}()\ !=\ \mbox{\hyperlink{classdetail_1_1parser}{token\_type::end\_of\_input}}))}
+\DoxyCodeLine{00132\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00133\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser}{sdp}}.parse\_error(\mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_position(),}
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_token\_string(),}
+\DoxyCodeLine{00135\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser}{parse\_error::create}}(101,\ \mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_position(),\ \mbox{\hyperlink{classdetail_1_1parser_a13621f12e55437efd6c1af970f071a92}{exception\_message}}(\mbox{\hyperlink{classdetail_1_1parser}{token\_type::end\_of\_input}},\ \textcolor{stringliteral}{"{}value"{}}),\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00136\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00138\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ in\ case\ of\ an\ error,\ return\ a\ discarded\ value}}
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1parser}{sdp}}.is\_errored())}
+\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00141\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser}{result}}\ =\ \mbox{\hyperlink{classdetail_1_1parser}{value\_t::discarded}};}
+\DoxyCodeLine{00142\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00143\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00144\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00145\ }
+\DoxyCodeLine{00146\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser}{result}}.assert\_invariant();}
+\DoxyCodeLine{00147\ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{classdetail_1_1parser_ae9084759356689163fee9ae37e69b050}\index{detail::parser$<$ BasicJsonType, InputAdapterType $>$@{detail::parser$<$ BasicJsonType, InputAdapterType $>$}!sax\_parse@{sax\_parse}}
+\index{sax\_parse@{sax\_parse}!detail::parser$<$ BasicJsonType, InputAdapterType $>$@{detail::parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{sax\_parse()}{sax\_parse()}}
+{\footnotesize\ttfamily \label{classdetail_1_1parser_ae9084759356689163fee9ae37e69b050} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+template$<$typename SAX$>$ \\
+bool \mbox{\hyperlink{classdetail_1_1parser}{detail\+::parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::sax\+\_\+parse (\begin{DoxyParamCaption}\item[{SAX \texorpdfstring{$\ast$}{*}}]{sax}{, }\item[{const bool}]{strict}{ = {\ttfamily true}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00164\ \ \ \ \ \{}
+\DoxyCodeLine{00165\ \ \ \ \ \ \ \ \ (\mbox{\hyperlink{classdetail_1_1parser}{void}})\mbox{\hyperlink{classdetail_1_1parser}{detail::is\_sax\_static\_asserts<SAX,\ BasicJsonType>}}\ \{\};}
+\DoxyCodeLine{00166\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classdetail_1_1parser}{result}}\ =\ \mbox{\hyperlink{classdetail_1_1parser_a362fc204b9a1027d6288deabc3b3360a}{sax\_parse\_internal}}(\mbox{\hyperlink{classdetail_1_1parser}{sax}});}
+\DoxyCodeLine{00167\ }
+\DoxyCodeLine{00168\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ strict\ mode:\ next\ byte\ must\ be\ EOF}}
+\DoxyCodeLine{00169\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1parser}{result}}\ \&\&\ \mbox{\hyperlink{classdetail_1_1parser}{strict}}\ \&\&\ (\mbox{\hyperlink{classdetail_1_1parser_aea40f4e5d5dd7f2860282804e1df5a6d}{get\_token}}()\ !=\ \mbox{\hyperlink{classdetail_1_1parser}{token\_type::end\_of\_input}}))}
+\DoxyCodeLine{00170\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00171\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classdetail_1_1parser}{sax}}-\/>parse\_error(\mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_position(),}
+\DoxyCodeLine{00172\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_token\_string(),}
+\DoxyCodeLine{00173\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser}{parse\_error::create}}(101,\ \mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_position(),\ \mbox{\hyperlink{classdetail_1_1parser_a13621f12e55437efd6c1af970f071a92}{exception\_message}}(\mbox{\hyperlink{classdetail_1_1parser}{token\_type::end\_of\_input}},\ \textcolor{stringliteral}{"{}value"{}}),\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00174\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00175\ }
+\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classdetail_1_1parser}{result}};}
+\DoxyCodeLine{00177\ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{classdetail_1_1parser_a362fc204b9a1027d6288deabc3b3360a}\index{detail::parser$<$ BasicJsonType, InputAdapterType $>$@{detail::parser$<$ BasicJsonType, InputAdapterType $>$}!sax\_parse\_internal@{sax\_parse\_internal}}
+\index{sax\_parse\_internal@{sax\_parse\_internal}!detail::parser$<$ BasicJsonType, InputAdapterType $>$@{detail::parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{sax\_parse\_internal()}{sax\_parse\_internal()}}
+{\footnotesize\ttfamily \label{classdetail_1_1parser_a362fc204b9a1027d6288deabc3b3360a} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+template$<$typename SAX$>$ \\
+bool \mbox{\hyperlink{classdetail_1_1parser}{detail\+::parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::sax\+\_\+parse\+\_\+internal (\begin{DoxyParamCaption}\item[{SAX \texorpdfstring{$\ast$}{*}}]{sax}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00183\ \ \ \ \ \{}
+\DoxyCodeLine{00184\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ stack\ to\ remember\ the\ hierarchy\ of\ structured\ values\ we\ are\ parsing}}
+\DoxyCodeLine{00185\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ true\ =\ array;\ false\ =\ object}}
+\DoxyCodeLine{00186\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser}{std::vector<bool>}}\ \mbox{\hyperlink{classdetail_1_1parser}{states}};}
+\DoxyCodeLine{00187\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ value\ to\ avoid\ a\ goto\ (see\ comment\ where\ set\ to\ true)}}
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classdetail_1_1parser}{skip\_to\_state\_evaluation}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00189\ }
+\DoxyCodeLine{00190\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ (\textcolor{keyword}{true})}
+\DoxyCodeLine{00191\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00192\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{classdetail_1_1parser}{skip\_to\_state\_evaluation}})}
+\DoxyCodeLine{00193\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00194\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ invariant:\ get\_token()\ was\ called\ before\ each\ iteration}}
+\DoxyCodeLine{00195\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{switch}\ (\mbox{\hyperlink{classdetail_1_1parser_a654297c0dc3afa4674f41d729d97bcc8}{last\_token}})}
+\DoxyCodeLine{00196\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00197\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{classdetail_1_1parser}{token\_type::begin\_object}}:}
+\DoxyCodeLine{00198\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00199\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hedley_8hpp_a8df7de76ab3c9445f46f6994ec205bcd}{JSON\_HEDLEY\_UNLIKELY}}(!\mbox{\hyperlink{classdetail_1_1parser}{sax}}-\/>start\_object(\mbox{\hyperlink{classdetail_1_1parser}{detail::unknown\_size}}())))}
+\DoxyCodeLine{00200\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00201\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00202\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00203\ }
+\DoxyCodeLine{00204\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ closing\ \}\ -\/>\ we\ are\ done}}
+\DoxyCodeLine{00205\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1parser_aea40f4e5d5dd7f2860282804e1df5a6d}{get\_token}}()\ ==\ \mbox{\hyperlink{classdetail_1_1parser}{token\_type::end\_object}})}
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00207\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hedley_8hpp_a8df7de76ab3c9445f46f6994ec205bcd}{JSON\_HEDLEY\_UNLIKELY}}(!\mbox{\hyperlink{classdetail_1_1parser}{sax}}-\/>end\_object()))}
+\DoxyCodeLine{00208\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00209\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00210\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00211\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00212\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00213\ }
+\DoxyCodeLine{00214\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ parse\ key}}
+\DoxyCodeLine{00215\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hedley_8hpp_a8df7de76ab3c9445f46f6994ec205bcd}{JSON\_HEDLEY\_UNLIKELY}}(\mbox{\hyperlink{classdetail_1_1parser_a654297c0dc3afa4674f41d729d97bcc8}{last\_token}}\ !=\ \mbox{\hyperlink{classdetail_1_1parser}{token\_type::value\_string}}))}
+\DoxyCodeLine{00216\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00217\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classdetail_1_1parser}{sax}}-\/>parse\_error(\mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_position(),}
+\DoxyCodeLine{00218\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_token\_string(),}
+\DoxyCodeLine{00219\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser}{parse\_error::create}}(101,\ \mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_position(),\ \mbox{\hyperlink{classdetail_1_1parser_a13621f12e55437efd6c1af970f071a92}{exception\_message}}(\mbox{\hyperlink{classdetail_1_1parser}{token\_type::value\_string}},\ \textcolor{stringliteral}{"{}object\ key"{}}),\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00220\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00221\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hedley_8hpp_a8df7de76ab3c9445f46f6994ec205bcd}{JSON\_HEDLEY\_UNLIKELY}}(!\mbox{\hyperlink{classdetail_1_1parser}{sax}}-\/>key(\mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_string())))}
+\DoxyCodeLine{00222\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00223\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00224\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00225\ }
+\DoxyCodeLine{00226\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ parse\ separator\ (:)}}
+\DoxyCodeLine{00227\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hedley_8hpp_a8df7de76ab3c9445f46f6994ec205bcd}{JSON\_HEDLEY\_UNLIKELY}}(\mbox{\hyperlink{classdetail_1_1parser_aea40f4e5d5dd7f2860282804e1df5a6d}{get\_token}}()\ !=\ \mbox{\hyperlink{classdetail_1_1parser}{token\_type::name\_separator}}))}
+\DoxyCodeLine{00228\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00229\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classdetail_1_1parser}{sax}}-\/>parse\_error(\mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_position(),}
+\DoxyCodeLine{00230\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_token\_string(),}
+\DoxyCodeLine{00231\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser}{parse\_error::create}}(101,\ \mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_position(),\ \mbox{\hyperlink{classdetail_1_1parser_a13621f12e55437efd6c1af970f071a92}{exception\_message}}(\mbox{\hyperlink{classdetail_1_1parser}{token\_type::name\_separator}},\ \textcolor{stringliteral}{"{}object\ separator"{}}),\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00232\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00233\ }
+\DoxyCodeLine{00234\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ remember\ we\ are\ now\ inside\ an\ object}}
+\DoxyCodeLine{00235\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser}{states}}.push\_back(\textcolor{keyword}{false});}
+\DoxyCodeLine{00236\ }
+\DoxyCodeLine{00237\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ parse\ values}}
+\DoxyCodeLine{00238\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser_aea40f4e5d5dd7f2860282804e1df5a6d}{get\_token}}();}
+\DoxyCodeLine{00239\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{00240\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00241\ }
+\DoxyCodeLine{00242\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{classdetail_1_1parser}{token\_type::begin\_array}}:}
+\DoxyCodeLine{00243\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00244\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hedley_8hpp_a8df7de76ab3c9445f46f6994ec205bcd}{JSON\_HEDLEY\_UNLIKELY}}(!\mbox{\hyperlink{classdetail_1_1parser}{sax}}-\/>start\_array(\mbox{\hyperlink{classdetail_1_1parser}{detail::unknown\_size}}())))}
+\DoxyCodeLine{00245\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00246\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00247\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00248\ }
+\DoxyCodeLine{00249\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ closing\ ]\ -\/>\ we\ are\ done}}
+\DoxyCodeLine{00250\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1parser_aea40f4e5d5dd7f2860282804e1df5a6d}{get\_token}}()\ ==\ \mbox{\hyperlink{classdetail_1_1parser}{token\_type::end\_array}})}
+\DoxyCodeLine{00251\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00252\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hedley_8hpp_a8df7de76ab3c9445f46f6994ec205bcd}{JSON\_HEDLEY\_UNLIKELY}}(!\mbox{\hyperlink{classdetail_1_1parser}{sax}}-\/>end\_array()))}
+\DoxyCodeLine{00253\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00254\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00255\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00256\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00257\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00258\ }
+\DoxyCodeLine{00259\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ remember\ we\ are\ now\ inside\ an\ array}}
+\DoxyCodeLine{00260\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser}{states}}.push\_back(\textcolor{keyword}{true});}
+\DoxyCodeLine{00261\ }
+\DoxyCodeLine{00262\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ parse\ values\ (no\ need\ to\ call\ get\_token)}}
+\DoxyCodeLine{00263\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{00264\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00265\ }
+\DoxyCodeLine{00266\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{classdetail_1_1parser}{token\_type::value\_float}}:}
+\DoxyCodeLine{00267\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00268\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{auto}\ \mbox{\hyperlink{classdetail_1_1parser}{res}}\ =\ \mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_number\_float();}
+\DoxyCodeLine{00269\ }
+\DoxyCodeLine{00270\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hedley_8hpp_a8df7de76ab3c9445f46f6994ec205bcd}{JSON\_HEDLEY\_UNLIKELY}}(!\mbox{\hyperlink{classdetail_1_1parser}{std::isfinite}}(\mbox{\hyperlink{classdetail_1_1parser}{res}})))}
+\DoxyCodeLine{00271\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00272\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classdetail_1_1parser}{sax}}-\/>parse\_error(\mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_position(),}
+\DoxyCodeLine{00273\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_token\_string(),}
+\DoxyCodeLine{00274\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser}{out\_of\_range::create}}(406,\ \mbox{\hyperlink{classdetail_1_1parser}{concat}}(\textcolor{stringliteral}{"{}number\ overflow\ parsing\ '"{}},\ \mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_token\_string(),\ \textcolor{charliteral}{'\(\backslash\)''}),\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00275\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00276\ }
+\DoxyCodeLine{00277\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hedley_8hpp_a8df7de76ab3c9445f46f6994ec205bcd}{JSON\_HEDLEY\_UNLIKELY}}(!\mbox{\hyperlink{classdetail_1_1parser}{sax}}-\/>number\_float(\mbox{\hyperlink{classdetail_1_1parser}{res}},\ \mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_string())))}
+\DoxyCodeLine{00278\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00279\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00280\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00281\ }
+\DoxyCodeLine{00282\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00283\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00284\ }
+\DoxyCodeLine{00285\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{classdetail_1_1parser}{token\_type::literal\_false}}:}
+\DoxyCodeLine{00286\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00287\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hedley_8hpp_a8df7de76ab3c9445f46f6994ec205bcd}{JSON\_HEDLEY\_UNLIKELY}}(!\mbox{\hyperlink{classdetail_1_1parser}{sax}}-\/>boolean(\textcolor{keyword}{false})))}
+\DoxyCodeLine{00288\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00289\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00290\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00291\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00292\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00293\ }
+\DoxyCodeLine{00294\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{classdetail_1_1parser}{token\_type::literal\_null}}:}
+\DoxyCodeLine{00295\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00296\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hedley_8hpp_a8df7de76ab3c9445f46f6994ec205bcd}{JSON\_HEDLEY\_UNLIKELY}}(!\mbox{\hyperlink{classdetail_1_1parser}{sax}}-\/>null()))}
+\DoxyCodeLine{00297\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00298\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00299\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00300\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00301\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00302\ }
+\DoxyCodeLine{00303\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{classdetail_1_1parser}{token\_type::literal\_true}}:}
+\DoxyCodeLine{00304\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00305\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hedley_8hpp_a8df7de76ab3c9445f46f6994ec205bcd}{JSON\_HEDLEY\_UNLIKELY}}(!\mbox{\hyperlink{classdetail_1_1parser}{sax}}-\/>boolean(\textcolor{keyword}{true})))}
+\DoxyCodeLine{00306\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00307\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00308\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00309\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00310\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00311\ }
+\DoxyCodeLine{00312\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{classdetail_1_1parser}{token\_type::value\_integer}}:}
+\DoxyCodeLine{00313\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00314\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hedley_8hpp_a8df7de76ab3c9445f46f6994ec205bcd}{JSON\_HEDLEY\_UNLIKELY}}(!\mbox{\hyperlink{classdetail_1_1parser}{sax}}-\/>number\_integer(\mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_number\_integer())))}
+\DoxyCodeLine{00315\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00316\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00317\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00318\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00319\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00320\ }
+\DoxyCodeLine{00321\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{classdetail_1_1parser}{token\_type::value\_string}}:}
+\DoxyCodeLine{00322\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00323\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hedley_8hpp_a8df7de76ab3c9445f46f6994ec205bcd}{JSON\_HEDLEY\_UNLIKELY}}(!\mbox{\hyperlink{classdetail_1_1parser}{sax}}-\/>string(\mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_string())))}
+\DoxyCodeLine{00324\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00325\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00326\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00327\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00328\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00329\ }
+\DoxyCodeLine{00330\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{classdetail_1_1parser}{token\_type::value\_unsigned}}:}
+\DoxyCodeLine{00331\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00332\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hedley_8hpp_a8df7de76ab3c9445f46f6994ec205bcd}{JSON\_HEDLEY\_UNLIKELY}}(!\mbox{\hyperlink{classdetail_1_1parser}{sax}}-\/>number\_unsigned(\mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_number\_unsigned())))}
+\DoxyCodeLine{00333\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00334\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00335\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00336\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00337\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00338\ }
+\DoxyCodeLine{00339\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{classdetail_1_1parser}{token\_type::parse\_error}}:}
+\DoxyCodeLine{00340\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00341\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ using\ "{}uninitialized"{}\ to\ avoid\ an\ "{}expected"{}\ message}}
+\DoxyCodeLine{00342\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classdetail_1_1parser}{sax}}-\/>parse\_error(\mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_position(),}
+\DoxyCodeLine{00343\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_token\_string(),}
+\DoxyCodeLine{00344\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser}{parse\_error::create}}(101,\ \mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_position(),\ \mbox{\hyperlink{classdetail_1_1parser_a13621f12e55437efd6c1af970f071a92}{exception\_message}}(\mbox{\hyperlink{classdetail_1_1parser}{token\_type::uninitialized}},\ \textcolor{stringliteral}{"{}value"{}}),\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00345\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00346\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{classdetail_1_1parser}{token\_type::end\_of\_input}}:}
+\DoxyCodeLine{00347\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00348\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hedley_8hpp_a8df7de76ab3c9445f46f6994ec205bcd}{JSON\_HEDLEY\_UNLIKELY}}(\mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_position().chars\_read\_total\ ==\ 1))}
+\DoxyCodeLine{00349\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00350\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classdetail_1_1parser}{sax}}-\/>parse\_error(\mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_position(),}
+\DoxyCodeLine{00351\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_token\_string(),}
+\DoxyCodeLine{00352\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser}{parse\_error::create}}(101,\ \mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_position(),}
+\DoxyCodeLine{00353\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}attempting\ to\ parse\ an\ empty\ input;\ check\ that\ your\ input\ string\ or\ stream\ contains\ the\ expected\ JSON"{}},\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00354\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00355\ }
+\DoxyCodeLine{00356\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classdetail_1_1parser}{sax}}-\/>parse\_error(\mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_position(),}
+\DoxyCodeLine{00357\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_token\_string(),}
+\DoxyCodeLine{00358\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser}{parse\_error::create}}(101,\ \mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_position(),\ \mbox{\hyperlink{classdetail_1_1parser_a13621f12e55437efd6c1af970f071a92}{exception\_message}}(\mbox{\hyperlink{classdetail_1_1parser}{token\_type::literal\_or\_value}},\ \textcolor{stringliteral}{"{}value"{}}),\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00359\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00360\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{classdetail_1_1parser}{token\_type::uninitialized}}:}
+\DoxyCodeLine{00361\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{classdetail_1_1parser}{token\_type::end\_array}}:}
+\DoxyCodeLine{00362\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{classdetail_1_1parser}{token\_type::end\_object}}:}
+\DoxyCodeLine{00363\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{classdetail_1_1parser}{token\_type::name\_separator}}:}
+\DoxyCodeLine{00364\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{classdetail_1_1parser}{token\_type::value\_separator}}:}
+\DoxyCodeLine{00365\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{classdetail_1_1parser}{token\_type::literal\_or\_value}}:}
+\DoxyCodeLine{00366\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{default}:\ \textcolor{comment}{//\ the\ last\ token\ was\ unexpected}}
+\DoxyCodeLine{00367\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00368\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classdetail_1_1parser}{sax}}-\/>parse\_error(\mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_position(),}
+\DoxyCodeLine{00369\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_token\_string(),}
+\DoxyCodeLine{00370\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser}{parse\_error::create}}(101,\ \mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_position(),\ \mbox{\hyperlink{classdetail_1_1parser_a13621f12e55437efd6c1af970f071a92}{exception\_message}}(\mbox{\hyperlink{classdetail_1_1parser}{token\_type::literal\_or\_value}},\ \textcolor{stringliteral}{"{}value"{}}),\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00371\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00372\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00373\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00374\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00375\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00376\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser}{skip\_to\_state\_evaluation}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00377\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00378\ }
+\DoxyCodeLine{00379\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ we\ reached\ this\ line\ after\ we\ successfully\ parsed\ a\ value}}
+\DoxyCodeLine{00380\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1parser}{states}}.empty())}
+\DoxyCodeLine{00381\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00382\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ empty\ stack:\ we\ reached\ the\ end\ of\ the\ hierarchy:\ done}}
+\DoxyCodeLine{00383\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00384\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00385\ }
+\DoxyCodeLine{00386\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1parser}{states}}.back())\ \ \textcolor{comment}{//\ array}}
+\DoxyCodeLine{00387\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00388\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ comma\ -\/>\ next\ value}}
+\DoxyCodeLine{00389\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ or\ end\ of\ array\ (ignore\_trailing\_commas\ =\ true)}}
+\DoxyCodeLine{00390\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1parser_aea40f4e5d5dd7f2860282804e1df5a6d}{get\_token}}()\ ==\ \mbox{\hyperlink{classdetail_1_1parser}{token\_type::value\_separator}})}
+\DoxyCodeLine{00391\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00392\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ parse\ a\ new\ value}}
+\DoxyCodeLine{00393\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser_aea40f4e5d5dd7f2860282804e1df5a6d}{get\_token}}();}
+\DoxyCodeLine{00394\ }
+\DoxyCodeLine{00395\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ if\ ignore\_trailing\_commas\ and\ last\_token\ is\ ],\ we\ can\ continue\ to\ "{}closing\ ]"{}}}
+\DoxyCodeLine{00396\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!(\mbox{\hyperlink{classdetail_1_1parser_a95196763fd49ce85940d84079f6e8048}{ignore\_trailing\_commas}}\ \&\&\ \mbox{\hyperlink{classdetail_1_1parser_a654297c0dc3afa4674f41d729d97bcc8}{last\_token}}\ ==\ \mbox{\hyperlink{classdetail_1_1parser}{token\_type::end\_array}}))}
+\DoxyCodeLine{00397\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00398\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{00399\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00400\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00401\ }
+\DoxyCodeLine{00402\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ closing\ ]}}
+\DoxyCodeLine{00403\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hedley_8hpp_a355f2770653ff7bdd5c74b204b5a3ad0}{JSON\_HEDLEY\_LIKELY}}(\mbox{\hyperlink{classdetail_1_1parser_a654297c0dc3afa4674f41d729d97bcc8}{last\_token}}\ ==\ \mbox{\hyperlink{classdetail_1_1parser}{token\_type::end\_array}}))}
+\DoxyCodeLine{00404\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00405\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hedley_8hpp_a8df7de76ab3c9445f46f6994ec205bcd}{JSON\_HEDLEY\_UNLIKELY}}(!\mbox{\hyperlink{classdetail_1_1parser}{sax}}-\/>end\_array()))}
+\DoxyCodeLine{00406\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00407\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00408\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00409\ }
+\DoxyCodeLine{00410\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ We\ are\ done\ with\ this\ array.\ Before\ we\ can\ parse\ a}}
+\DoxyCodeLine{00411\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ new\ value,\ we\ need\ to\ evaluate\ the\ new\ state\ first.}}
+\DoxyCodeLine{00412\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ By\ setting\ skip\_to\_state\_evaluation\ to\ false,\ we}}
+\DoxyCodeLine{00413\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ are\ effectively\ jumping\ to\ the\ beginning\ of\ this\ if.}}
+\DoxyCodeLine{00414\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{macro__scope_8hpp_a69f131cff49da1989667220173fbeae6}{JSON\_ASSERT}}(!\mbox{\hyperlink{classdetail_1_1parser}{states}}.empty());}
+\DoxyCodeLine{00415\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser}{states}}.pop\_back();}
+\DoxyCodeLine{00416\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser}{skip\_to\_state\_evaluation}}\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00417\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{00418\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00419\ }
+\DoxyCodeLine{00420\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classdetail_1_1parser}{sax}}-\/>parse\_error(\mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_position(),}
+\DoxyCodeLine{00421\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_token\_string(),}
+\DoxyCodeLine{00422\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser}{parse\_error::create}}(101,\ \mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_position(),\ \mbox{\hyperlink{classdetail_1_1parser_a13621f12e55437efd6c1af970f071a92}{exception\_message}}(\mbox{\hyperlink{classdetail_1_1parser}{token\_type::end\_array}},\ \textcolor{stringliteral}{"{}array"{}}),\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00423\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00424\ }
+\DoxyCodeLine{00425\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ states.back()\ is\ false\ -\/>\ object}}
+\DoxyCodeLine{00426\ }
+\DoxyCodeLine{00427\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ comma\ -\/>\ next\ value}}
+\DoxyCodeLine{00428\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ or\ end\ of\ object\ (ignore\_trailing\_commas\ =\ true)}}
+\DoxyCodeLine{00429\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classdetail_1_1parser_aea40f4e5d5dd7f2860282804e1df5a6d}{get\_token}}()\ ==\ \mbox{\hyperlink{classdetail_1_1parser}{token\_type::value\_separator}})}
+\DoxyCodeLine{00430\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00431\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser_aea40f4e5d5dd7f2860282804e1df5a6d}{get\_token}}();}
+\DoxyCodeLine{00432\ }
+\DoxyCodeLine{00433\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ if\ ignore\_trailing\_commas\ and\ last\_token\ is\ \},\ we\ can\ continue\ to\ "{}closing\ \}"{}}}
+\DoxyCodeLine{00434\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!(\mbox{\hyperlink{classdetail_1_1parser_a95196763fd49ce85940d84079f6e8048}{ignore\_trailing\_commas}}\ \&\&\ \mbox{\hyperlink{classdetail_1_1parser_a654297c0dc3afa4674f41d729d97bcc8}{last\_token}}\ ==\ \mbox{\hyperlink{classdetail_1_1parser}{token\_type::end\_object}}))}
+\DoxyCodeLine{00435\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00436\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ parse\ key}}
+\DoxyCodeLine{00437\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hedley_8hpp_a8df7de76ab3c9445f46f6994ec205bcd}{JSON\_HEDLEY\_UNLIKELY}}(\mbox{\hyperlink{classdetail_1_1parser_a654297c0dc3afa4674f41d729d97bcc8}{last\_token}}\ !=\ \mbox{\hyperlink{classdetail_1_1parser}{token\_type::value\_string}}))}
+\DoxyCodeLine{00438\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00439\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classdetail_1_1parser}{sax}}-\/>parse\_error(\mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_position(),}
+\DoxyCodeLine{00440\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_token\_string(),}
+\DoxyCodeLine{00441\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser}{parse\_error::create}}(101,\ \mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_position(),\ \mbox{\hyperlink{classdetail_1_1parser_a13621f12e55437efd6c1af970f071a92}{exception\_message}}(\mbox{\hyperlink{classdetail_1_1parser}{token\_type::value\_string}},\ \textcolor{stringliteral}{"{}object\ key"{}}),\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00442\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00443\ }
+\DoxyCodeLine{00444\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hedley_8hpp_a8df7de76ab3c9445f46f6994ec205bcd}{JSON\_HEDLEY\_UNLIKELY}}(!\mbox{\hyperlink{classdetail_1_1parser}{sax}}-\/>key(\mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_string())))}
+\DoxyCodeLine{00445\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00446\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00447\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00448\ }
+\DoxyCodeLine{00449\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ parse\ separator\ (:)}}
+\DoxyCodeLine{00450\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hedley_8hpp_a8df7de76ab3c9445f46f6994ec205bcd}{JSON\_HEDLEY\_UNLIKELY}}(\mbox{\hyperlink{classdetail_1_1parser_aea40f4e5d5dd7f2860282804e1df5a6d}{get\_token}}()\ !=\ \mbox{\hyperlink{classdetail_1_1parser}{token\_type::name\_separator}}))}
+\DoxyCodeLine{00451\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00452\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classdetail_1_1parser}{sax}}-\/>parse\_error(\mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_position(),}
+\DoxyCodeLine{00453\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_token\_string(),}
+\DoxyCodeLine{00454\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser}{parse\_error::create}}(101,\ \mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_position(),\ \mbox{\hyperlink{classdetail_1_1parser_a13621f12e55437efd6c1af970f071a92}{exception\_message}}(\mbox{\hyperlink{classdetail_1_1parser}{token\_type::name\_separator}},\ \textcolor{stringliteral}{"{}object\ separator"{}}),\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00455\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00456\ }
+\DoxyCodeLine{00457\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ parse\ values}}
+\DoxyCodeLine{00458\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser_aea40f4e5d5dd7f2860282804e1df5a6d}{get\_token}}();}
+\DoxyCodeLine{00459\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{00460\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00461\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00462\ }
+\DoxyCodeLine{00463\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ closing\ \}}}
+\DoxyCodeLine{00464\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hedley_8hpp_a355f2770653ff7bdd5c74b204b5a3ad0}{JSON\_HEDLEY\_LIKELY}}(\mbox{\hyperlink{classdetail_1_1parser_a654297c0dc3afa4674f41d729d97bcc8}{last\_token}}\ ==\ \mbox{\hyperlink{classdetail_1_1parser}{token\_type::end\_object}}))}
+\DoxyCodeLine{00465\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00466\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hedley_8hpp_a8df7de76ab3c9445f46f6994ec205bcd}{JSON\_HEDLEY\_UNLIKELY}}(!\mbox{\hyperlink{classdetail_1_1parser}{sax}}-\/>end\_object()))}
+\DoxyCodeLine{00467\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00468\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00469\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00470\ }
+\DoxyCodeLine{00471\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ We\ are\ done\ with\ this\ object.\ Before\ we\ can\ parse\ a}}
+\DoxyCodeLine{00472\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ new\ value,\ we\ need\ to\ evaluate\ the\ new\ state\ first.}}
+\DoxyCodeLine{00473\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ By\ setting\ skip\_to\_state\_evaluation\ to\ false,\ we}}
+\DoxyCodeLine{00474\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ are\ effectively\ jumping\ to\ the\ beginning\ of\ this\ if.}}
+\DoxyCodeLine{00475\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{macro__scope_8hpp_a69f131cff49da1989667220173fbeae6}{JSON\_ASSERT}}(!\mbox{\hyperlink{classdetail_1_1parser}{states}}.empty());}
+\DoxyCodeLine{00476\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser}{states}}.pop\_back();}
+\DoxyCodeLine{00477\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser}{skip\_to\_state\_evaluation}}\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00478\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{00479\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00480\ }
+\DoxyCodeLine{00481\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classdetail_1_1parser}{sax}}-\/>parse\_error(\mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_position(),}
+\DoxyCodeLine{00482\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_token\_string(),}
+\DoxyCodeLine{00483\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1parser}{parse\_error::create}}(101,\ \mbox{\hyperlink{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}{m\_lexer}}.get\_position(),\ \mbox{\hyperlink{classdetail_1_1parser_a13621f12e55437efd6c1af970f071a92}{exception\_message}}(\mbox{\hyperlink{classdetail_1_1parser}{token\_type::end\_object}},\ \textcolor{stringliteral}{"{}object"{}}),\ \textcolor{keyword}{nullptr}));}
+\DoxyCodeLine{00484\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00485\ \ \ \ \ \}}
+
+\end{DoxyCode}
+
+
+\label{doc-variable-members}
+\Hypertarget{classdetail_1_1parser_doc-variable-members}
+\doxysubsection{Documentação dos dados membro}
+\Hypertarget{classdetail_1_1parser_a1726af146ce25841f857250fb4c832f8}\index{detail::parser$<$ BasicJsonType, InputAdapterType $>$@{detail::parser$<$ BasicJsonType, InputAdapterType $>$}!allow\_exceptions@{allow\_exceptions}}
+\index{allow\_exceptions@{allow\_exceptions}!detail::parser$<$ BasicJsonType, InputAdapterType $>$@{detail::parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{allow\_exceptions}{allow\_exceptions}}
+{\footnotesize\ttfamily \label{classdetail_1_1parser_a1726af146ce25841f857250fb4c832f8} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+const bool \mbox{\hyperlink{classdetail_1_1parser}{detail\+::parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::allow\+\_\+exceptions = true\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+whether to throw exceptions in case of errors 
+
+\Hypertarget{classdetail_1_1parser_ad8f31cd8002b1c56177afcaa9726a9cf}\index{detail::parser$<$ BasicJsonType, InputAdapterType $>$@{detail::parser$<$ BasicJsonType, InputAdapterType $>$}!callback@{callback}}
+\index{callback@{callback}!detail::parser$<$ BasicJsonType, InputAdapterType $>$@{detail::parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{callback}{callback}}
+{\footnotesize\ttfamily \label{classdetail_1_1parser_ad8f31cd8002b1c56177afcaa9726a9cf} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+const \mbox{\hyperlink{namespacedetail_affc9951a9c138c79d63e6f4702e37a1a}{parser\+\_\+callback\+\_\+t}}$<$Basic\+Json\+Type$>$ \mbox{\hyperlink{classdetail_1_1parser}{detail\+::parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::callback = nullptr\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+callback function 
+
+\Hypertarget{classdetail_1_1parser_a95196763fd49ce85940d84079f6e8048}\index{detail::parser$<$ BasicJsonType, InputAdapterType $>$@{detail::parser$<$ BasicJsonType, InputAdapterType $>$}!ignore\_trailing\_commas@{ignore\_trailing\_commas}}
+\index{ignore\_trailing\_commas@{ignore\_trailing\_commas}!detail::parser$<$ BasicJsonType, InputAdapterType $>$@{detail::parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{ignore\_trailing\_commas}{ignore\_trailing\_commas}}
+{\footnotesize\ttfamily \label{classdetail_1_1parser_a95196763fd49ce85940d84079f6e8048} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+const bool \mbox{\hyperlink{classdetail_1_1parser}{detail\+::parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::ignore\+\_\+trailing\+\_\+commas = false\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+whether trailing commas in objects and arrays should be ignored (true) or signaled as errors (false) 
+
+\Hypertarget{classdetail_1_1parser_a654297c0dc3afa4674f41d729d97bcc8}\index{detail::parser$<$ BasicJsonType, InputAdapterType $>$@{detail::parser$<$ BasicJsonType, InputAdapterType $>$}!last\_token@{last\_token}}
+\index{last\_token@{last\_token}!detail::parser$<$ BasicJsonType, InputAdapterType $>$@{detail::parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{last\_token}{last\_token}}
+{\footnotesize\ttfamily \label{classdetail_1_1parser_a654297c0dc3afa4674f41d729d97bcc8} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+\mbox{\hyperlink{classdetail_1_1parser_a51f4e69ac70697f34de5e02e670cc057}{token\+\_\+type}} \mbox{\hyperlink{classdetail_1_1parser}{detail\+::parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::last\+\_\+token = token\+\_\+type\+::uninitialized\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+the type of the last read token 
+
+\Hypertarget{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6}\index{detail::parser$<$ BasicJsonType, InputAdapterType $>$@{detail::parser$<$ BasicJsonType, InputAdapterType $>$}!m\_lexer@{m\_lexer}}
+\index{m\_lexer@{m\_lexer}!detail::parser$<$ BasicJsonType, InputAdapterType $>$@{detail::parser$<$ BasicJsonType, InputAdapterType $>$}}
+\doxysubsubsection{\texorpdfstring{m\_lexer}{m\_lexer}}
+{\footnotesize\ttfamily \label{classdetail_1_1parser_a9e00bbaea167a7c7c4e6cb7b5b6ebba6} 
+template$<$typename Basic\+Json\+Type, typename Input\+Adapter\+Type$>$ \\
+\mbox{\hyperlink{classdetail_1_1parser_abd26815b29691d1f9f28f13695e28ca4}{lexer\+\_\+t}} \mbox{\hyperlink{classdetail_1_1parser}{detail\+::parser}}$<$ Basic\+Json\+Type, Input\+Adapter\+Type $>$\+::m\+\_\+lexer\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+the lexer 
+
+
+
+A documentação para esta classe foi gerada a partir do seguinte ficheiro\+:\begin{DoxyCompactItemize}
+\item 
+include/nlohmann/detail/input/\mbox{\hyperlink{parser_8hpp}{parser.\+hpp}}\end{DoxyCompactItemize}

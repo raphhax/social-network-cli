@@ -1,0 +1,26 @@
+var searchData=
+[
+  ['ia_0',['ia',['../classdetail_1_1binary__reader.html#a3d343cad08995ebeba7b0ab01cd36a66',1,'detail::binary_reader::ia'],['../classdetail_1_1span__input__adapter.html#a7ce63946a0eb5b73946580379ff566a1',1,'detail::span_input_adapter::ia'],['../classdetail_1_1lexer.html#aa4bc44e36ca96cf9ed2d6705e7ec9cab',1,'detail::lexer::ia']]],
+  ['id_1',['id',['../class_comentario.html#a77e20d8acececa4527a1fcaae929f09c',1,'Comentario::id'],['../classdetail_1_1exception.html#a63b819fbb2ef34df9dad1e309207fa24',1,'detail::exception::id'],['../class_post.html#aafa50b170bbe10c9bbe3ce77ce8c79e6',1,'Post::id'],['../class_usuario.html#aacd3685a7ff662db5c57e3e4433187ae',1,'Usuario::id']]],
+  ['id_5fusuario_2',['id_Usuario',['../class_timeline.html#a0d5e88615da058f757bf8e25153e1ab2',1,'Timeline']]],
+  ['idautor_3',['idAutor',['../class_comentario.html#add6194fc178d04e21d34cd68263b8699',1,'Comentario::idAutor'],['../class_post.html#ac5978ee455495382069d34dd619d6de6',1,'Post::idAutor']]],
+  ['idproxpost_4',['idProxPost',['../class_sistema.html#a0b39cff72244b8c86678476fb16c559e',1,'Sistema']]],
+  ['idusuarioativo_5',['idUsuarioAtivo',['../class_sistema.html#a89244c90119f59260daae659ea27ff4a',1,'Sistema']]],
+  ['ignore_5fcomments_6',['ignore_comments',['../classdetail_1_1lexer.html#a2be57fd034e07a83acdfa65c68d28d9c',1,'detail::lexer']]],
+  ['ignore_5ftrailing_5fcommas_7',['ignore_trailing_commas',['../classdetail_1_1parser.html#a95196763fd49ce85940d84079f6e8048',1,'detail::parser']]],
+  ['indent_5fchar_8',['indent_char',['../classdetail_1_1serializer.html#acf6f783e3299d8b18ce4b5d9746f39f6',1,'detail::serializer']]],
+  ['indent_5fstring_9',['indent_string',['../classdetail_1_1serializer.html#a7f6f1d36859514ab42984deb28d2521e',1,'detail::serializer']]],
+  ['input_5fformat_10',['input_format',['../classdetail_1_1binary__reader.html#afcca9f2688a382abf342e25ea63eceba',1,'detail::binary_reader']]],
+  ['inverse_11',['inverse',['../classbasic__json.html#a54aba2f4314135e3ccf511fb17ca45a5',1,'basic_json']]],
+  ['is_12',['is',['../classdetail_1_1input__stream__adapter.html#a24fdf94df68145abb59a0ada85fb692b',1,'detail::input_stream_adapter']]],
+  ['is_5fcrash_13',['is_crash',['../structdoctest_1_1_test_case_exception.html#af30d801dae6dd2f4ea01690bbf5faeca',1,'doctest::TestCaseException']]],
+  ['is_5fiterator_5fbegin_14',['is_iterator_begin',['../structdetail_1_1is__range.html#ade99f453e61d56394476506e1c563e2e',1,'detail::is_range']]],
+  ['is_5flittle_5fendian_15',['is_little_endian',['../classdetail_1_1binary__reader.html#a35e8954d616d21c153211c0e396aba97',1,'detail::binary_reader::is_little_endian'],['../classdetail_1_1binary__writer.html#af56f3d5b2ac90e06cc43ec1ff7ae4bca',1,'detail::binary_writer::is_little_endian']]],
+  ['is_5frunning_5fin_5ftest_16',['is_running_in_test',['../namespacedoctest.html#a0b03060093b3894c976b6ae84e55f3f2',1,'doctest']]],
+  ['iscontains_17',['isContains',['../classdoctest_1_1_assert_data_1_1_string_contains.html#a7814d2be785feae1103300939f477168',1,'doctest::AssertData::StringContains']]],
+  ['isnan_3c_20double_20_3e_18',['IsNaN&lt; double &gt;',['../namespacedoctest.html#a4084d3d9bcaef83013a4789c1f41666b',1,'doctest']]],
+  ['isnan_3c_20float_20_3e_19',['IsNaN&lt; float &gt;',['../namespacedoctest.html#ae635964db555b85aefd7874bc9cc7b51',1,'doctest']]],
+  ['isnan_3c_20long_20double_20_3e_20',['IsNaN&lt; long double &gt;',['../namespacedoctest.html#a82230b0925bdd6dffac05c78f8f2d1b9',1,'doctest']]],
+  ['iteration_5fproxy_3c_20iter_5fimpl_20_3e_21',['iteration_proxy&lt; iter_impl &gt;',['../classdetail_1_1iter__impl.html#a42b4badb78ca44bb03c95cb1820da526',1,'detail::iter_impl']]],
+  ['iteration_5fproxy_5fvalue_3c_20iter_5fimpl_20_3e_22',['iteration_proxy_value&lt; iter_impl &gt;',['../classdetail_1_1iter__impl.html#a956fbe3ebf9f8a3adf36373fca1aded7',1,'detail::iter_impl']]]
+];

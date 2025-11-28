@@ -1,0 +1,54 @@
+\doxysection{Referência ao ficheiro test/teste\+\_\+usuario.cpp}
+\hypertarget{teste__usuario_8cpp}{}\label{teste__usuario_8cpp}\index{test/teste\_usuario.cpp@{test/teste\_usuario.cpp}}
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$time.\+h$>$}\newline
+{\ttfamily \#include $<$mutex$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include "{}doctest.\+h"{}}\newline
+{\ttfamily \#include "{}usuario.\+hpp"{}}\newline
+\doxysubsubsection*{Funções}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{teste__usuario_8cpp_a485ab84b8d6b357b42e4d718fd7c7dba}{TEST\+\_\+\+CASE}} ("{}Testes da Classe Usuario"{})
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{teste__usuario_8cpp_doc-func-members}
+\doxysubsection{Documentação das funções}
+\Hypertarget{teste__usuario_8cpp_a485ab84b8d6b357b42e4d718fd7c7dba}\index{teste\_usuario.cpp@{teste\_usuario.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!teste\_usuario.cpp@{teste\_usuario.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}}
+{\footnotesize\ttfamily \label{teste__usuario_8cpp_a485ab84b8d6b357b42e4d718fd7c7dba} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}Testes da Classe Usuario"{}}]{}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00010\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ \ \ \ SUBCASE("{}Editar\ Perfil\ -\/\ Verifica\ Mudança\ no\ Nome"{})\ \{}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ \ \ \ \ \ \ \ Usuario\ u(1,\ "{}Joao\ Silva"{},\ "{}joao@email.com"{},\ "{}senha123"{});}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ \ \ \ \ \ \ \ std::string\ novoNome\ =\ "{}Joao\ Silva"{};}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ \ \ \ \ \ \ \ u.editarPerfil(novoNome);}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ \ \ \ \ \ \ \ CHECK(u.getNome()\ ==\ novoNome);\ }}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ \ \ \ \}}}
+\DoxyCodeLine{00019\ \textcolor{comment}{}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ \ \ \ SUBCASE("{}Criar\ e\ Remover\ Post\ -\/\ Verifica\ Chamada"{})\ \{}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ \ \ \ \ \ \ \ Usuario\ u(2,\ "{}Maria"{},\ "{}maria@email.com"{},\ "{}123"{});}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ \ \ \ \ \ \ \ CHECK\_NOTHROW(u.criarPost("{}Conteúdo\ do\ post"{}));}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ \ \ \ \ \ \ \ CHECK\_NOTHROW(u.removerPost(1));}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ \ \ \ \}}}
+\DoxyCodeLine{00025\ \textcolor{comment}{}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ \ \ \ SUBCASE("{}Seguir\ e\ Adicionar\ Seguidor\ -\/\ Verifica\ Mudança\ nas\ Contagens"{})\ \{}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ \ \ \ \ \ \ \ Usuario\ u(3,\ "{}Carlos"{},\ "{}carlos@email.com"{},\ "{}abc"{});}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ \ \ \ \ \ \ \ int\ outroUsuarioId\ =\ 10;}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ \ \ \ \ \ \ \ int\ idSeguidor\ =\ 20;}}
+\DoxyCodeLine{00030\ \textcolor{comment}{}}
+\DoxyCodeLine{00031\ \textcolor{comment}{\ \ \ \ \ \ \ \ u.seguirUsuario(outroUsuarioId);}}
+\DoxyCodeLine{00032\ \textcolor{comment}{\ \ \ \ \ \ \ \ CHECK(u.get\_num\_seguindo()\ >=\ 0);}}
+\DoxyCodeLine{00033\ \textcolor{comment}{\ \ \ \ \}}}
+\DoxyCodeLine{00034\ \textcolor{comment}{\ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00035\ \}}
+
+\end{DoxyCode}

@@ -1,0 +1,70 @@
+\doxysection{Referência ao ficheiro src/comentario.cpp}
+\hypertarget{comentario_8cpp}{}\label{comentario_8cpp}\index{src/comentario.cpp@{src/comentario.cpp}}
+{\ttfamily \#include "{}comentario.\+hpp"{}}\newline
+{\ttfamily \#include $<$algorithm$>$}\newline
+{\ttfamily \#include "{}nlohmann/json.\+hpp"{}}\newline
+\doxysubsubsection*{Funções}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{comentario_8cpp_acaff565b1c01374d20b48bb0788b8652}{to\+\_\+json}} (\mbox{\hyperlink{json__fwd_8hpp_ae6eede511f01c9f33342044d36a388fa}{nlohmann\+::json}} \&j, const \mbox{\hyperlink{class_comentario}{Comentario}} \&c)
+\item 
+void \mbox{\hyperlink{comentario_8cpp_a89d31a666f75a34591bda4d857f49a20}{from\+\_\+json}} (const \mbox{\hyperlink{json__fwd_8hpp_ae6eede511f01c9f33342044d36a388fa}{nlohmann\+::json}} \&j, \mbox{\hyperlink{class_comentario}{Comentario}} \&c)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variáveis}
+\begin{DoxyCompactItemize}
+\item 
+static const std\+::string \mbox{\hyperlink{comentario_8cpp_a17de94fde07e16da4a34244845d02617}{palavroes}} \mbox{[}$\,$\mbox{]} = \{"{}caralho"{}, "{}porra"{}, "{}pika"{}, "{}merda"{}, "{}bosta"{}, "{}desgraça"{}, "{}inferno"{}, "{}buceta"{}, "{}puta"{}, "{}arrombado"{}, "{}foda"{}, "{}fodase"{}\}
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{comentario_8cpp_doc-func-members}
+\doxysubsection{Documentação das funções}
+\Hypertarget{comentario_8cpp_a89d31a666f75a34591bda4d857f49a20}\index{comentario.cpp@{comentario.cpp}!from\_json@{from\_json}}
+\index{from\_json@{from\_json}!comentario.cpp@{comentario.cpp}}
+\doxysubsubsection{\texorpdfstring{from\_json()}{from\_json()}}
+{\footnotesize\ttfamily \label{comentario_8cpp_a89d31a666f75a34591bda4d857f49a20} 
+void from\+\_\+json (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{json__fwd_8hpp_ae6eede511f01c9f33342044d36a388fa}{nlohmann\+::json}} \&}]{j}{, }\item[{\mbox{\hyperlink{class_comentario}{Comentario}} \&}]{c}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00042\ \ \ \ \ j.at(\textcolor{stringliteral}{"{}id"{}}).get\_to(c.\mbox{\hyperlink{class_comentario_a77e20d8acececa4527a1fcaae929f09c}{id}});}
+\DoxyCodeLine{00043\ \ \ \ \ j.at(\textcolor{stringliteral}{"{}idAutor"{}}).get\_to(c.\mbox{\hyperlink{class_comentario_add6194fc178d04e21d34cd68263b8699}{idAutor}});}
+\DoxyCodeLine{00044\ \ \ \ \ j.at(\textcolor{stringliteral}{"{}texto"{}}).get\_to(c.\mbox{\hyperlink{class_comentario_a06d247737be3f9d87d901ea24bde79f7}{texto}});}
+\DoxyCodeLine{00045\ \}}
+
+\end{DoxyCode}
+\Hypertarget{comentario_8cpp_acaff565b1c01374d20b48bb0788b8652}\index{comentario.cpp@{comentario.cpp}!to\_json@{to\_json}}
+\index{to\_json@{to\_json}!comentario.cpp@{comentario.cpp}}
+\doxysubsubsection{\texorpdfstring{to\_json()}{to\_json()}}
+{\footnotesize\ttfamily \label{comentario_8cpp_acaff565b1c01374d20b48bb0788b8652} 
+void to\+\_\+json (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{json__fwd_8hpp_ae6eede511f01c9f33342044d36a388fa}{nlohmann\+::json}} \&}]{j}{, }\item[{const \mbox{\hyperlink{class_comentario}{Comentario}} \&}]{c}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00034\ \ \ \ \ j\ =\ nlohmann::json\{}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}id"{}},\ c.\mbox{\hyperlink{class_comentario_a77e20d8acececa4527a1fcaae929f09c}{id}}\},}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}idAutor"{}},\ c.\mbox{\hyperlink{class_comentario_add6194fc178d04e21d34cd68263b8699}{idAutor}}\},}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}texto"{}},\ c.\mbox{\hyperlink{class_comentario_a06d247737be3f9d87d901ea24bde79f7}{texto}}\}}
+\DoxyCodeLine{00038\ \ \ \ \ \};}
+\DoxyCodeLine{00039\ \}}
+
+\end{DoxyCode}
+
+
+\label{doc-var-members}
+\Hypertarget{comentario_8cpp_doc-var-members}
+\doxysubsection{Documentação das variáveis}
+\Hypertarget{comentario_8cpp_a17de94fde07e16da4a34244845d02617}\index{comentario.cpp@{comentario.cpp}!palavroes@{palavroes}}
+\index{palavroes@{palavroes}!comentario.cpp@{comentario.cpp}}
+\doxysubsubsection{\texorpdfstring{palavroes}{palavroes}}
+{\footnotesize\ttfamily \label{comentario_8cpp_a17de94fde07e16da4a34244845d02617} 
+const std\+::string palavroes\mbox{[}$\,$\mbox{]} = \{"{}caralho"{}, "{}porra"{}, "{}pika"{}, "{}merda"{}, "{}bosta"{}, "{}desgraça"{}, "{}inferno"{}, "{}buceta"{}, "{}puta"{}, "{}arrombado"{}, "{}foda"{}, "{}fodase"{}\}\hspace{0.3cm}{\ttfamily [static]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00005\ \{\textcolor{stringliteral}{"{}caralho"{}},\ \textcolor{stringliteral}{"{}porra"{}},\ \textcolor{stringliteral}{"{}pika"{}},\ \textcolor{stringliteral}{"{}merda"{}},\ \textcolor{stringliteral}{"{}bosta"{}},\ \textcolor{stringliteral}{"{}desgraça"{}},\ \textcolor{stringliteral}{"{}inferno"{}},\ \textcolor{stringliteral}{"{}buceta"{}},\ \textcolor{stringliteral}{"{}puta"{}},\ \textcolor{stringliteral}{"{}arrombado"{}},\ \textcolor{stringliteral}{"{}foda"{}},\ \textcolor{stringliteral}{"{}fodase"{}}\};}
+
+\end{DoxyCode}

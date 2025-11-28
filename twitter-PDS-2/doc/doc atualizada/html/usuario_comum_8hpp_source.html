@@ -1,0 +1,119 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Twitter PDS2: Código-Fonte de include/usuarioComum.hpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Twitter PDS2<span id="projectnumber">&#160;2.0</span>
+   </div>
+   <div id="projectbrief">trabalho pds2</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.14.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Localizar',false);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrada</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div id="doc-content">
+<div class="header">
+  <div class="headertitle"><div class="title">usuarioComum.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="usuario_comum_8hpp.html">Ir para a documentação deste ficheiro.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef USUARIO_COMUM_HPP</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define USUARIO_COMUM_HPP</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &quot;<a class="code" href="usuario_8hpp.html">usuario.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="foldopen" id="foldopen00006" data-start="{" data-end="};">
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno"><a class="line" href="class_usuario_comum.html">    6</a></span><span class="keyword">class </span><a class="code hl_function" href="class_usuario_comum.html#ae71fe2de98df097158764a8d9a15c913">UsuarioComum</a> : <span class="keyword">public</span> <a class="code hl_function" href="class_usuario.html#aa85a5371a098dfba5449140d9b8a472f">Usuario</a> {</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span>    <a class="code hl_function" href="class_usuario_comum.html#ae71fe2de98df097158764a8d9a15c913">UsuarioComum</a>(std::string <a class="code hl_variable" href="class_usuario.html#a6fb4c3a94f863e6d7e12821cb2362e28">nome</a>, std::string <a class="code hl_variable" href="class_usuario.html#aa068d5dd3ec8f4cb1f45147d6ee74f1b">email</a>);</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_usuario_comum.html#aa206321c85060f75f329a57cb99ac6c6">to_json</a>(nlohmann::json&amp; j) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_usuario_comum.html#a70f9a207d2e0a8e08a9d3ff174937aee">from_json</a>(<span class="keyword">const</span> nlohmann::json&amp; j) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_usuario_comum.html#a875bf7c4f683741800bd51db76b3ab52">acessarDadosUsers</a>() <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_usuario_comum.html#afc3c18654820bc57ecd37d6ca6bcd465">acessarSegurancaDigital</a>() <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    std::string <a class="code hl_function" href="class_usuario_comum.html#aaea44ef25e368c37ed98f543f80a90c6">nivelAcesso</a>() <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>};</div>
+</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aclass_usuario_comum_html_a70f9a207d2e0a8e08a9d3ff174937aee"><div class="ttname"><a href="class_usuario_comum.html#a70f9a207d2e0a8e08a9d3ff174937aee">UsuarioComum::from_json</a></div><div class="ttdeci">void from_json(const nlohmann::json &amp;j) override</div><div class="ttdef"><b>Definição</b> usuarioComum.cpp:22</div></div>
+<div class="ttc" id="aclass_usuario_comum_html_a875bf7c4f683741800bd51db76b3ab52"><div class="ttname"><a href="class_usuario_comum.html#a875bf7c4f683741800bd51db76b3ab52">UsuarioComum::acessarDadosUsers</a></div><div class="ttdeci">bool acessarDadosUsers() const override</div><div class="ttdef"><b>Definição</b> usuarioComum.cpp:9</div></div>
+<div class="ttc" id="aclass_usuario_comum_html_aa206321c85060f75f329a57cb99ac6c6"><div class="ttname"><a href="class_usuario_comum.html#aa206321c85060f75f329a57cb99ac6c6">UsuarioComum::to_json</a></div><div class="ttdeci">void to_json(nlohmann::json &amp;j) const override</div><div class="ttdef"><b>Definição</b> usuarioComum.cpp:17</div></div>
+<div class="ttc" id="aclass_usuario_comum_html_aaea44ef25e368c37ed98f543f80a90c6"><div class="ttname"><a href="class_usuario_comum.html#aaea44ef25e368c37ed98f543f80a90c6">UsuarioComum::nivelAcesso</a></div><div class="ttdeci">std::string nivelAcesso() const override</div><div class="ttdef"><b>Definição</b> usuarioComum.cpp:13</div></div>
+<div class="ttc" id="aclass_usuario_comum_html_ae71fe2de98df097158764a8d9a15c913"><div class="ttname"><a href="class_usuario_comum.html#ae71fe2de98df097158764a8d9a15c913">UsuarioComum::UsuarioComum</a></div><div class="ttdeci">UsuarioComum(std::string nome, std::string email)</div><div class="ttdef"><b>Definição</b> usuarioComum.cpp:3</div></div>
+<div class="ttc" id="aclass_usuario_comum_html_afc3c18654820bc57ecd37d6ca6bcd465"><div class="ttname"><a href="class_usuario_comum.html#afc3c18654820bc57ecd37d6ca6bcd465">UsuarioComum::acessarSegurancaDigital</a></div><div class="ttdeci">bool acessarSegurancaDigital() const override</div><div class="ttdef"><b>Definição</b> usuarioComum.cpp:5</div></div>
+<div class="ttc" id="aclass_usuario_html_a6fb4c3a94f863e6d7e12821cb2362e28"><div class="ttname"><a href="class_usuario.html#a6fb4c3a94f863e6d7e12821cb2362e28">Usuario::nome</a></div><div class="ttdeci">std::string nome</div><div class="ttdef"><b>Definição</b> usuario.hpp:13</div></div>
+<div class="ttc" id="aclass_usuario_html_aa068d5dd3ec8f4cb1f45147d6ee74f1b"><div class="ttname"><a href="class_usuario.html#aa068d5dd3ec8f4cb1f45147d6ee74f1b">Usuario::email</a></div><div class="ttdeci">std::string email</div><div class="ttdef"><b>Definição</b> usuario.hpp:14</div></div>
+<div class="ttc" id="aclass_usuario_html_aa85a5371a098dfba5449140d9b8a472f"><div class="ttname"><a href="class_usuario.html#aa85a5371a098dfba5449140d9b8a472f">Usuario::Usuario</a></div><div class="ttdeci">Usuario()</div><div class="ttdef"><b>Definição</b> usuario.hpp:31</div></div>
+<div class="ttc" id="ausuario_8hpp_html"><div class="ttname"><a href="usuario_8hpp.html">usuario.hpp</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Gerado por&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>

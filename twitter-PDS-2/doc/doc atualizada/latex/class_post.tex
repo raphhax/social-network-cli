@@ -1,0 +1,393 @@
+\doxysection{Referência à classe Post}
+\hypertarget{class_post}{}\label{class_post}\index{Post@{Post}}
+
+
+{\ttfamily \#include $<$post.\+hpp$>$}
+
+\doxysubsubsection*{Membros públicos}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_post_a1327e448954d596eda1868d3badb5892}{Post}} ()
+\item 
+\mbox{\hyperlink{class_post_a0798af74b8ab002696fd1d42ff5a7b6a}{Post}} (int \mbox{\hyperlink{class_post_aafa50b170bbe10c9bbe3ce77ce8c79e6}{id}}, int \mbox{\hyperlink{class_post_ac5978ee455495382069d34dd619d6de6}{id\+Autor}}, const std\+::string \&\mbox{\hyperlink{class_post_a4bd313691453150a35de31f7850d4b96}{conteudo}})
+\item 
+int \mbox{\hyperlink{class_post_acd7388d6cb8c8788f908853ceba82d86}{get\+Id}} () const
+\item 
+int \mbox{\hyperlink{class_post_a0d1f17d7b2559da2dfdaddf3599ba585}{get\+Autor\+Id}} () const
+\item 
+std\+::string \mbox{\hyperlink{class_post_af0bd9ced8e896828e8672ee70b0572dc}{get\+Conteudo}} () const
+\item 
+std\+::vector$<$ int $>$ \mbox{\hyperlink{class_post_a5b1c375896886dc05f4f741edb27fdd3}{get\+Curtidas}} () const
+\item 
+std\+::vector$<$ \mbox{\hyperlink{class_comentario}{Comentario}} $>$ \mbox{\hyperlink{class_post_af6e51607ed618a9a65dcc93be2e9973b}{get\+Comentarios}} () const
+\item 
+std\+::string \mbox{\hyperlink{class_post_a1c55b14638d6e0defb366caf562e421c}{get\+Data}} () const
+\item 
+int \mbox{\hyperlink{class_post_af3840dab39e103786d269cea9d14d99f}{get\+Contagem\+Comentarios}} () const
+\item 
+void \mbox{\hyperlink{class_post_ac0b34ef646947328c2157a61da9262ab}{adicionar\+Curtida}} (int id\+Usuario)
+\item 
+void \mbox{\hyperlink{class_post_a2bce7f11d8bcd0af22935e229970f3d6}{remover\+Curtida}} (int id\+Usuario)
+\item 
+void \mbox{\hyperlink{class_post_a5bc4081b63d5f5aa6e37592d33739062}{adicionar\+Comentario}} (const \mbox{\hyperlink{class_comentario}{Comentario}} \&comentario)
+\item 
+void \mbox{\hyperlink{class_post_af3b523c51ee221109487a949049a1393}{remover\+Comentario}} (int id\+Comentario)
+\item 
+int \mbox{\hyperlink{class_post_a08fd0b420d56e5f4a08e3a628328e8e4}{contar\+Curtidas}} () const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Membros privados}
+\begin{DoxyCompactItemize}
+\item 
+std\+::string \mbox{\hyperlink{class_post_a2b6106359c4f1c6868fefe168153a5cb}{censurar}} (const std\+::string \&texto\+Original)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Atributos Privados}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{class_post_aafa50b170bbe10c9bbe3ce77ce8c79e6}{id}}
+\item 
+int \mbox{\hyperlink{class_post_ac5978ee455495382069d34dd619d6de6}{id\+Autor}}
+\item 
+std\+::string \mbox{\hyperlink{class_post_a4bd313691453150a35de31f7850d4b96}{conteudo}}
+\item 
+std\+::vector$<$ int $>$ \mbox{\hyperlink{class_post_aed65f2cf31d068813018dd48165acf4e}{curtidas}}
+\item 
+std\+::vector$<$ \mbox{\hyperlink{class_comentario}{Comentario}} $>$ \mbox{\hyperlink{class_post_a51233702ae2275ef17a6f39642b9aed2}{comentarios}}
+\item 
+std\+::string \mbox{\hyperlink{class_post_a66fc428679635ebe80c6920b9336555d}{data\+Hora}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Amigos}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{class_post_a3ea667848fac1186c110217cbf1c52c0}{to\+\_\+json}} (nlohmann\+::json \&j, const \mbox{\hyperlink{class_post}{Post}} \&p)
+\item 
+void \mbox{\hyperlink{class_post_ae8a080131ccc1e3e58478ec06b87bc1c}{from\+\_\+json}} (const nlohmann\+::json \&j, \mbox{\hyperlink{class_post}{Post}} \&p)
+\end{DoxyCompactItemize}
+
+
+\label{doc-constructors}
+\Hypertarget{class_post_doc-constructors}
+\doxysubsection{Documentação dos Construtores \& Destrutor}
+\Hypertarget{class_post_a1327e448954d596eda1868d3badb5892}\index{Post@{Post}!Post@{Post}}
+\index{Post@{Post}!Post@{Post}}
+\doxysubsubsection{\texorpdfstring{Post()}{Post()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{class_post_a1327e448954d596eda1868d3badb5892} 
+Post\+::\+Post (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00048\ :\ \mbox{\hyperlink{class_post_aafa50b170bbe10c9bbe3ce77ce8c79e6}{id}}(0),\ \mbox{\hyperlink{class_post_ac5978ee455495382069d34dd619d6de6}{idAutor}}(0)\ \{\}}
+
+\end{DoxyCode}
+\Hypertarget{class_post_a0798af74b8ab002696fd1d42ff5a7b6a}\index{Post@{Post}!Post@{Post}}
+\index{Post@{Post}!Post@{Post}}
+\doxysubsubsection{\texorpdfstring{Post()}{Post()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{class_post_a0798af74b8ab002696fd1d42ff5a7b6a} 
+Post\+::\+Post (\begin{DoxyParamCaption}\item[{int}]{id}{, }\item[{int}]{id\+Autor}{, }\item[{const std\+::string \&}]{conteudo}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ \mbox{\hyperlink{class_post_aafa50b170bbe10c9bbe3ce77ce8c79e6}{id}}(\textcolor{keywordtype}{id}),\ \mbox{\hyperlink{class_post_ac5978ee455495382069d34dd619d6de6}{idAutor}}(\mbox{\hyperlink{class_post_ac5978ee455495382069d34dd619d6de6}{idAutor}})\ }
+\DoxyCodeLine{00051\ \{}
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_post_a4bd313691453150a35de31f7850d4b96}{conteudo}}.empty()\ ||\ \mbox{\hyperlink{class_post_a4bd313691453150a35de31f7850d4b96}{conteudo}}.length()\ <\ \mbox{\hyperlink{post_8cpp_a2e8d4eb812a24d41ad27455a8dcf97cc}{MIN\_CHAR\_POST}})\ \{}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ std::invalid\_argument(\textcolor{stringliteral}{"{}O\ conteudo\ do\ post\ nao\ pode\ ser\ vazio."{}});}
+\DoxyCodeLine{00054\ \ \ \ \ \}}
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_post_a4bd313691453150a35de31f7850d4b96}{conteudo}}.length()\ >\ \mbox{\hyperlink{post_8cpp_aed15e3634281cc126ad9123d82ba3f0c}{MAX\_CHAR\_POST}})\ \{}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ std::invalid\_argument(\textcolor{stringliteral}{"{}O\ post\ ultrapassou\ o\ limite\ de\ caracteres."{}});}
+\DoxyCodeLine{00057\ \ \ \ \ \}}
+\DoxyCodeLine{00058\ \ \ \ \ this-\/>\mbox{\hyperlink{class_post_a4bd313691453150a35de31f7850d4b96}{conteudo}}\ =\ \mbox{\hyperlink{class_post_a2b6106359c4f1c6868fefe168153a5cb}{censurar}}(\mbox{\hyperlink{class_post_a4bd313691453150a35de31f7850d4b96}{conteudo}});}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \ \ \ \ std::time\_t\ agora\ =\ std::time(\textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{keywordtype}{char}\ buf[20];}
+\DoxyCodeLine{00062\ \ \ \ \ std::strftime(buf,\ \textcolor{keyword}{sizeof}(buf),\ \textcolor{stringliteral}{"{}\%Y-\/\%m-\/\%d\ \%H:\%M:\%S"{}},\ std::localtime(\&agora));}
+\DoxyCodeLine{00063\ \ \ \ \ this-\/>\mbox{\hyperlink{class_post_a66fc428679635ebe80c6920b9336555d}{dataHora}}\ =\ buf;}
+\DoxyCodeLine{00064\ \}}
+
+\end{DoxyCode}
+
+
+\label{doc-func-members}
+\Hypertarget{class_post_doc-func-members}
+\doxysubsection{Documentação das funções}
+\Hypertarget{class_post_a5bc4081b63d5f5aa6e37592d33739062}\index{Post@{Post}!adicionarComentario@{adicionarComentario}}
+\index{adicionarComentario@{adicionarComentario}!Post@{Post}}
+\doxysubsubsection{\texorpdfstring{adicionarComentario()}{adicionarComentario()}}
+{\footnotesize\ttfamily \label{class_post_a5bc4081b63d5f5aa6e37592d33739062} 
+void Post\+::adicionar\+Comentario (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{class_comentario}{Comentario}} \&}]{comentario}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00099\ \ \ \ \ \mbox{\hyperlink{class_post_a51233702ae2275ef17a6f39642b9aed2}{comentarios}}.push\_back(comentario);}
+\DoxyCodeLine{00100\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_post_ac0b34ef646947328c2157a61da9262ab}\index{Post@{Post}!adicionarCurtida@{adicionarCurtida}}
+\index{adicionarCurtida@{adicionarCurtida}!Post@{Post}}
+\doxysubsubsection{\texorpdfstring{adicionarCurtida()}{adicionarCurtida()}}
+{\footnotesize\ttfamily \label{class_post_ac0b34ef646947328c2157a61da9262ab} 
+void Post\+::adicionar\+Curtida (\begin{DoxyParamCaption}\item[{int}]{id\+Usuario}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00083\ \ \ \ \ \textcolor{keyword}{auto}\ it\ =\ std::find(\mbox{\hyperlink{class_post_aed65f2cf31d068813018dd48165acf4e}{curtidas}}.begin(),\ \mbox{\hyperlink{class_post_aed65f2cf31d068813018dd48165acf4e}{curtidas}}.end(),\ idUsuario);}
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{keywordflow}{if}\ (it\ !=\ \mbox{\hyperlink{class_post_aed65f2cf31d068813018dd48165acf4e}{curtidas}}.end())\ \{}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ std::invalid\_argument(\textcolor{stringliteral}{"{}O\ usuario\ ja\ curtiu\ este\ post."{}});}
+\DoxyCodeLine{00086\ \ \ \ \ \}}
+\DoxyCodeLine{00087\ \ \ \ \ \mbox{\hyperlink{class_post_aed65f2cf31d068813018dd48165acf4e}{curtidas}}.push\_back(idUsuario);}
+\DoxyCodeLine{00088\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_post_a2b6106359c4f1c6868fefe168153a5cb}\index{Post@{Post}!censurar@{censurar}}
+\index{censurar@{censurar}!Post@{Post}}
+\doxysubsubsection{\texorpdfstring{censurar()}{censurar()}}
+{\footnotesize\ttfamily \label{class_post_a2b6106359c4f1c6868fefe168153a5cb} 
+std\+::string Post\+::censurar (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{texto\+Original}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00037\ \ \ \ \ std::string\ resultado\ =\ textoOriginal;}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ palavrao\ :\ \mbox{\hyperlink{comentario_8cpp_a17de94fde07e16da4a34244845d02617}{palavroes}})\ \{}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ pos\ =\ resultado.find(palavrao);}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ (pos\ !=\ std::string::npos)\ \{}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ \ \ \ \ resultado.replace(pos,\ palavrao.length(),\ std::string(palavrao.length(),\ \textcolor{charliteral}{'*'}));}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \ \ \ \ pos\ =\ resultado.find(palavrao,\ pos\ +\ 1);}
+\DoxyCodeLine{00043\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00044\ \ \ \ \ \}}
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordflow}{return}\ resultado;}
+\DoxyCodeLine{00046\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_post_a08fd0b420d56e5f4a08e3a628328e8e4}\index{Post@{Post}!contarCurtidas@{contarCurtidas}}
+\index{contarCurtidas@{contarCurtidas}!Post@{Post}}
+\doxysubsubsection{\texorpdfstring{contarCurtidas()}{contarCurtidas()}}
+{\footnotesize\ttfamily \label{class_post_a08fd0b420d56e5f4a08e3a628328e8e4} 
+int Post\+::contar\+Curtidas (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_post_aed65f2cf31d068813018dd48165acf4e}{curtidas}}.size();}
+\DoxyCodeLine{00080\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_post_a0d1f17d7b2559da2dfdaddf3599ba585}\index{Post@{Post}!getAutorId@{getAutorId}}
+\index{getAutorId@{getAutorId}!Post@{Post}}
+\doxysubsubsection{\texorpdfstring{getAutorId()}{getAutorId()}}
+{\footnotesize\ttfamily \label{class_post_a0d1f17d7b2559da2dfdaddf3599ba585} 
+int Post\+::get\+Autor\+Id (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_post_ac5978ee455495382069d34dd619d6de6}{idAutor}};}
+\DoxyCodeLine{00072\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_post_af6e51607ed618a9a65dcc93be2e9973b}\index{Post@{Post}!getComentarios@{getComentarios}}
+\index{getComentarios@{getComentarios}!Post@{Post}}
+\doxysubsubsection{\texorpdfstring{getComentarios()}{getComentarios()}}
+{\footnotesize\ttfamily \label{class_post_af6e51607ed618a9a65dcc93be2e9973b} 
+std\+::vector$<$ \mbox{\hyperlink{class_comentario}{Comentario}} $>$ Post\+::get\+Comentarios (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00122\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00123\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_post_a51233702ae2275ef17a6f39642b9aed2}{comentarios}};}
+\DoxyCodeLine{00124\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_post_af3840dab39e103786d269cea9d14d99f}\index{Post@{Post}!getContagemComentarios@{getContagemComentarios}}
+\index{getContagemComentarios@{getContagemComentarios}!Post@{Post}}
+\doxysubsubsection{\texorpdfstring{getContagemComentarios()}{getContagemComentarios()}}
+{\footnotesize\ttfamily \label{class_post_af3840dab39e103786d269cea9d14d99f} 
+int Post\+::get\+Contagem\+Comentarios (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00115\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_post_a51233702ae2275ef17a6f39642b9aed2}{comentarios}}.size();}
+\DoxyCodeLine{00116\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_post_af0bd9ced8e896828e8672ee70b0572dc}\index{Post@{Post}!getConteudo@{getConteudo}}
+\index{getConteudo@{getConteudo}!Post@{Post}}
+\doxysubsubsection{\texorpdfstring{getConteudo()}{getConteudo()}}
+{\footnotesize\ttfamily \label{class_post_af0bd9ced8e896828e8672ee70b0572dc} 
+std\+::string Post\+::get\+Conteudo (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00075\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_post_a4bd313691453150a35de31f7850d4b96}{conteudo}};}
+\DoxyCodeLine{00076\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_post_a5b1c375896886dc05f4f741edb27fdd3}\index{Post@{Post}!getCurtidas@{getCurtidas}}
+\index{getCurtidas@{getCurtidas}!Post@{Post}}
+\doxysubsubsection{\texorpdfstring{getCurtidas()}{getCurtidas()}}
+{\footnotesize\ttfamily \label{class_post_a5b1c375896886dc05f4f741edb27fdd3} 
+std\+::vector$<$ int $>$ Post\+::get\+Curtidas (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00118\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00119\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_post_aed65f2cf31d068813018dd48165acf4e}{curtidas}};}
+\DoxyCodeLine{00120\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_post_a1c55b14638d6e0defb366caf562e421c}\index{Post@{Post}!getData@{getData}}
+\index{getData@{getData}!Post@{Post}}
+\doxysubsubsection{\texorpdfstring{getData()}{getData()}}
+{\footnotesize\ttfamily \label{class_post_a1c55b14638d6e0defb366caf562e421c} 
+std\+::string Post\+::get\+Data (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00126\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00127\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_post_a66fc428679635ebe80c6920b9336555d}{dataHora}};}
+\DoxyCodeLine{00128\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_post_acd7388d6cb8c8788f908853ceba82d86}\index{Post@{Post}!getId@{getId}}
+\index{getId@{getId}!Post@{Post}}
+\doxysubsubsection{\texorpdfstring{getId()}{getId()}}
+{\footnotesize\ttfamily \label{class_post_acd7388d6cb8c8788f908853ceba82d86} 
+int Post\+::get\+Id (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_post_aafa50b170bbe10c9bbe3ce77ce8c79e6}{id}};}
+\DoxyCodeLine{00068\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_post_af3b523c51ee221109487a949049a1393}\index{Post@{Post}!removerComentario@{removerComentario}}
+\index{removerComentario@{removerComentario}!Post@{Post}}
+\doxysubsubsection{\texorpdfstring{removerComentario()}{removerComentario()}}
+{\footnotesize\ttfamily \label{class_post_af3b523c51ee221109487a949049a1393} 
+void Post\+::remover\+Comentario (\begin{DoxyParamCaption}\item[{int}]{id\+Comentario}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00103\ \ \ \ \ \textcolor{keyword}{auto}\ it\ =\ std::find\_if(\mbox{\hyperlink{class_post_a51233702ae2275ef17a6f39642b9aed2}{comentarios}}.begin(),\ \mbox{\hyperlink{class_post_a51233702ae2275ef17a6f39642b9aed2}{comentarios}}.end(),}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ [idComentario](\textcolor{keyword}{const}\ Comentario\&\ c)\ \{}
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ return\ c.getId()\ ==\ idComentario;}
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \});}
+\DoxyCodeLine{00107\ \ \ \ \ \textcolor{keywordflow}{if}\ (it\ !=\ \mbox{\hyperlink{class_post_a51233702ae2275ef17a6f39642b9aed2}{comentarios}}.end())\ \{}
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_post_a51233702ae2275ef17a6f39642b9aed2}{comentarios}}.erase(it);}
+\DoxyCodeLine{00109\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ std::invalid\_argument(\textcolor{stringliteral}{"{}Comentario\ com\ ID\ "{}}\ +\ std::to\_string(idComentario)\ +\ \textcolor{stringliteral}{"{}\ nao\ encontrado."{}});}
+\DoxyCodeLine{00111\ \ \ \ \ \}}
+\DoxyCodeLine{00112\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_post_a2bce7f11d8bcd0af22935e229970f3d6}\index{Post@{Post}!removerCurtida@{removerCurtida}}
+\index{removerCurtida@{removerCurtida}!Post@{Post}}
+\doxysubsubsection{\texorpdfstring{removerCurtida()}{removerCurtida()}}
+{\footnotesize\ttfamily \label{class_post_a2bce7f11d8bcd0af22935e229970f3d6} 
+void Post\+::remover\+Curtida (\begin{DoxyParamCaption}\item[{int}]{id\+Usuario}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00091\ \ \ \ \ \textcolor{keyword}{auto}\ it\ =\ std::find(\mbox{\hyperlink{class_post_aed65f2cf31d068813018dd48165acf4e}{curtidas}}.begin(),\ \mbox{\hyperlink{class_post_aed65f2cf31d068813018dd48165acf4e}{curtidas}}.end(),\ idUsuario);}
+\DoxyCodeLine{00092\ \ \ \ \ \textcolor{keywordflow}{if}\ (it\ ==\ \mbox{\hyperlink{class_post_aed65f2cf31d068813018dd48165acf4e}{curtidas}}.end())\ \{}
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ std::invalid\_argument(\textcolor{stringliteral}{"{}O\ usuario\ nao\ curtiu\ este\ post."{}});}
+\DoxyCodeLine{00094\ \ \ \ \ \}}
+\DoxyCodeLine{00095\ \ \ \ \ \mbox{\hyperlink{class_post_aed65f2cf31d068813018dd48165acf4e}{curtidas}}.erase(it);}
+\DoxyCodeLine{00096\ \}}
+
+\end{DoxyCode}
+
+
+\label{doc-related-members}
+\Hypertarget{class_post_doc-related-members}
+\doxysubsection{Documentação dos símbolos amigos e relacionados}
+\Hypertarget{class_post_ae8a080131ccc1e3e58478ec06b87bc1c}\index{Post@{Post}!from\_json@{from\_json}}
+\index{from\_json@{from\_json}!Post@{Post}}
+\doxysubsubsection{\texorpdfstring{from\_json}{from\_json}}
+{\footnotesize\ttfamily \label{class_post_ae8a080131ccc1e3e58478ec06b87bc1c} 
+void from\+\_\+json (\begin{DoxyParamCaption}\item[{const nlohmann\+::json \&}]{j}{, }\item[{\mbox{\hyperlink{class_post}{Post}} \&}]{p}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [friend]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00141\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00142\ \ \ \ \ j.at(\textcolor{stringliteral}{"{}id"{}}).get\_to(p.\mbox{\hyperlink{class_post_aafa50b170bbe10c9bbe3ce77ce8c79e6}{id}});}
+\DoxyCodeLine{00143\ \ \ \ \ j.at(\textcolor{stringliteral}{"{}idAutor"{}}).get\_to(p.\mbox{\hyperlink{class_post_ac5978ee455495382069d34dd619d6de6}{idAutor}});}
+\DoxyCodeLine{00144\ \ \ \ \ j.at(\textcolor{stringliteral}{"{}conteudo"{}}).get\_to(p.\mbox{\hyperlink{class_post_a4bd313691453150a35de31f7850d4b96}{conteudo}});}
+\DoxyCodeLine{00145\ \ \ \ \ j.at(\textcolor{stringliteral}{"{}dataHora"{}}).get\_to(p.\mbox{\hyperlink{class_post_a66fc428679635ebe80c6920b9336555d}{dataHora}});}
+\DoxyCodeLine{00146\ \ \ \ \ j.at(\textcolor{stringliteral}{"{}curtidas"{}}).get\_to(p.\mbox{\hyperlink{class_post_aed65f2cf31d068813018dd48165acf4e}{curtidas}});}
+\DoxyCodeLine{00147\ \ \ \ \ j.at(\textcolor{stringliteral}{"{}comentarios"{}}).get\_to(p.\mbox{\hyperlink{class_post_a51233702ae2275ef17a6f39642b9aed2}{comentarios}});\ }
+\DoxyCodeLine{00148\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_post_a3ea667848fac1186c110217cbf1c52c0}\index{Post@{Post}!to\_json@{to\_json}}
+\index{to\_json@{to\_json}!Post@{Post}}
+\doxysubsubsection{\texorpdfstring{to\_json}{to\_json}}
+{\footnotesize\ttfamily \label{class_post_a3ea667848fac1186c110217cbf1c52c0} 
+void to\+\_\+json (\begin{DoxyParamCaption}\item[{nlohmann\+::json \&}]{j}{, }\item[{const \mbox{\hyperlink{class_post}{Post}} \&}]{p}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [friend]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00131\ \ \ \ \ j\ =\ nlohmann::json\{}
+\DoxyCodeLine{00132\ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}id"{}},\ p.\mbox{\hyperlink{class_post_aafa50b170bbe10c9bbe3ce77ce8c79e6}{id}}\},}
+\DoxyCodeLine{00133\ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}idAutor"{}},\ p.\mbox{\hyperlink{class_post_ac5978ee455495382069d34dd619d6de6}{idAutor}}\},}
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}conteudo"{}},\ p.\mbox{\hyperlink{class_post_a4bd313691453150a35de31f7850d4b96}{conteudo}}\},}
+\DoxyCodeLine{00135\ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}dataHora"{}},\ p.\mbox{\hyperlink{class_post_a66fc428679635ebe80c6920b9336555d}{dataHora}}\},}
+\DoxyCodeLine{00136\ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}curtidas"{}},\ p.\mbox{\hyperlink{class_post_aed65f2cf31d068813018dd48165acf4e}{curtidas}}\},}
+\DoxyCodeLine{00137\ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}comentarios"{}},\ p.\mbox{\hyperlink{class_post_a51233702ae2275ef17a6f39642b9aed2}{comentarios}}\}\ }
+\DoxyCodeLine{00138\ \ \ \ \ \};}
+\DoxyCodeLine{00139\ \}}
+
+\end{DoxyCode}
+
+
+\label{doc-variable-members}
+\Hypertarget{class_post_doc-variable-members}
+\doxysubsection{Documentação dos dados membro}
+\Hypertarget{class_post_a51233702ae2275ef17a6f39642b9aed2}\index{Post@{Post}!comentarios@{comentarios}}
+\index{comentarios@{comentarios}!Post@{Post}}
+\doxysubsubsection{\texorpdfstring{comentarios}{comentarios}}
+{\footnotesize\ttfamily \label{class_post_a51233702ae2275ef17a6f39642b9aed2} 
+std\+::vector$<$\mbox{\hyperlink{class_comentario}{Comentario}}$>$ Post\+::comentarios\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_post_a4bd313691453150a35de31f7850d4b96}\index{Post@{Post}!conteudo@{conteudo}}
+\index{conteudo@{conteudo}!Post@{Post}}
+\doxysubsubsection{\texorpdfstring{conteudo}{conteudo}}
+{\footnotesize\ttfamily \label{class_post_a4bd313691453150a35de31f7850d4b96} 
+std\+::string Post\+::conteudo\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_post_aed65f2cf31d068813018dd48165acf4e}\index{Post@{Post}!curtidas@{curtidas}}
+\index{curtidas@{curtidas}!Post@{Post}}
+\doxysubsubsection{\texorpdfstring{curtidas}{curtidas}}
+{\footnotesize\ttfamily \label{class_post_aed65f2cf31d068813018dd48165acf4e} 
+std\+::vector$<$int$>$ Post\+::curtidas\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_post_a66fc428679635ebe80c6920b9336555d}\index{Post@{Post}!dataHora@{dataHora}}
+\index{dataHora@{dataHora}!Post@{Post}}
+\doxysubsubsection{\texorpdfstring{dataHora}{dataHora}}
+{\footnotesize\ttfamily \label{class_post_a66fc428679635ebe80c6920b9336555d} 
+std\+::string Post\+::data\+Hora\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_post_aafa50b170bbe10c9bbe3ce77ce8c79e6}\index{Post@{Post}!id@{id}}
+\index{id@{id}!Post@{Post}}
+\doxysubsubsection{\texorpdfstring{id}{id}}
+{\footnotesize\ttfamily \label{class_post_aafa50b170bbe10c9bbe3ce77ce8c79e6} 
+int Post\+::id\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_post_ac5978ee455495382069d34dd619d6de6}\index{Post@{Post}!idAutor@{idAutor}}
+\index{idAutor@{idAutor}!Post@{Post}}
+\doxysubsubsection{\texorpdfstring{idAutor}{idAutor}}
+{\footnotesize\ttfamily \label{class_post_ac5978ee455495382069d34dd619d6de6} 
+int Post\+::id\+Autor\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+A documentação para esta classe foi gerada a partir dos seguintes ficheiros\+:\begin{DoxyCompactItemize}
+\item 
+include/\mbox{\hyperlink{post_8hpp}{post.\+hpp}}\item 
+src/\mbox{\hyperlink{post_8cpp}{post.\+cpp}}\end{DoxyCompactItemize}

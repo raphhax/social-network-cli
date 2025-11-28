@@ -1,0 +1,147 @@
+\doxysection{Referência ao ficheiro src/post.cpp}
+\hypertarget{post_8cpp}{}\label{post_8cpp}\index{src/post.cpp@{src/post.cpp}}
+{\ttfamily \#include "{}post.\+hpp"{}}\newline
+{\ttfamily \#include $<$algorithm$>$}\newline
+{\ttfamily \#include $<$stdexcept$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$ctime$>$}\newline
+\doxysubsubsection*{Funções}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{post_8cpp_a3ea667848fac1186c110217cbf1c52c0}{to\+\_\+json}} (\mbox{\hyperlink{json__fwd_8hpp_ae6eede511f01c9f33342044d36a388fa}{nlohmann\+::json}} \&j, const \mbox{\hyperlink{class_post}{Post}} \&p)
+\item 
+void \mbox{\hyperlink{post_8cpp_ae8a080131ccc1e3e58478ec06b87bc1c}{from\+\_\+json}} (const \mbox{\hyperlink{json__fwd_8hpp_ae6eede511f01c9f33342044d36a388fa}{nlohmann\+::json}} \&j, \mbox{\hyperlink{class_post}{Post}} \&p)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variáveis}
+\begin{DoxyCompactItemize}
+\item 
+static const std\+::string \mbox{\hyperlink{post_8cpp_a17de94fde07e16da4a34244845d02617}{palavroes}} \mbox{[}$\,$\mbox{]}
+\item 
+static const int \mbox{\hyperlink{post_8cpp_aed15e3634281cc126ad9123d82ba3f0c}{MAX\+\_\+\+CHAR\+\_\+\+POST}} = 280
+\item 
+static const int \mbox{\hyperlink{post_8cpp_a2e8d4eb812a24d41ad27455a8dcf97cc}{MIN\+\_\+\+CHAR\+\_\+\+POST}} = 1
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{post_8cpp_doc-func-members}
+\doxysubsection{Documentação das funções}
+\Hypertarget{post_8cpp_ae8a080131ccc1e3e58478ec06b87bc1c}\index{post.cpp@{post.cpp}!from\_json@{from\_json}}
+\index{from\_json@{from\_json}!post.cpp@{post.cpp}}
+\doxysubsubsection{\texorpdfstring{from\_json()}{from\_json()}}
+{\footnotesize\ttfamily \label{post_8cpp_ae8a080131ccc1e3e58478ec06b87bc1c} 
+void from\+\_\+json (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{json__fwd_8hpp_ae6eede511f01c9f33342044d36a388fa}{nlohmann\+::json}} \&}]{j}{, }\item[{\mbox{\hyperlink{class_post}{Post}} \&}]{p}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00141\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00142\ \ \ \ \ j.at(\textcolor{stringliteral}{"{}id"{}}).get\_to(p.\mbox{\hyperlink{class_post_aafa50b170bbe10c9bbe3ce77ce8c79e6}{id}});}
+\DoxyCodeLine{00143\ \ \ \ \ j.at(\textcolor{stringliteral}{"{}idAutor"{}}).get\_to(p.\mbox{\hyperlink{class_post_ac5978ee455495382069d34dd619d6de6}{idAutor}});}
+\DoxyCodeLine{00144\ \ \ \ \ j.at(\textcolor{stringliteral}{"{}conteudo"{}}).get\_to(p.\mbox{\hyperlink{class_post_a4bd313691453150a35de31f7850d4b96}{conteudo}});}
+\DoxyCodeLine{00145\ \ \ \ \ j.at(\textcolor{stringliteral}{"{}dataHora"{}}).get\_to(p.\mbox{\hyperlink{class_post_a66fc428679635ebe80c6920b9336555d}{dataHora}});}
+\DoxyCodeLine{00146\ \ \ \ \ j.at(\textcolor{stringliteral}{"{}curtidas"{}}).get\_to(p.\mbox{\hyperlink{class_post_aed65f2cf31d068813018dd48165acf4e}{curtidas}});}
+\DoxyCodeLine{00147\ \ \ \ \ j.at(\textcolor{stringliteral}{"{}comentarios"{}}).get\_to(p.\mbox{\hyperlink{class_post_a51233702ae2275ef17a6f39642b9aed2}{comentarios}});\ }
+\DoxyCodeLine{00148\ \}}
+
+\end{DoxyCode}
+\Hypertarget{post_8cpp_a3ea667848fac1186c110217cbf1c52c0}\index{post.cpp@{post.cpp}!to\_json@{to\_json}}
+\index{to\_json@{to\_json}!post.cpp@{post.cpp}}
+\doxysubsubsection{\texorpdfstring{to\_json()}{to\_json()}}
+{\footnotesize\ttfamily \label{post_8cpp_a3ea667848fac1186c110217cbf1c52c0} 
+void to\+\_\+json (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{json__fwd_8hpp_ae6eede511f01c9f33342044d36a388fa}{nlohmann\+::json}} \&}]{j}{, }\item[{const \mbox{\hyperlink{class_post}{Post}} \&}]{p}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00131\ \ \ \ \ j\ =\ nlohmann::json\{}
+\DoxyCodeLine{00132\ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}id"{}},\ p.\mbox{\hyperlink{class_post_aafa50b170bbe10c9bbe3ce77ce8c79e6}{id}}\},}
+\DoxyCodeLine{00133\ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}idAutor"{}},\ p.\mbox{\hyperlink{class_post_ac5978ee455495382069d34dd619d6de6}{idAutor}}\},}
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}conteudo"{}},\ p.\mbox{\hyperlink{class_post_a4bd313691453150a35de31f7850d4b96}{conteudo}}\},}
+\DoxyCodeLine{00135\ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}dataHora"{}},\ p.\mbox{\hyperlink{class_post_a66fc428679635ebe80c6920b9336555d}{dataHora}}\},}
+\DoxyCodeLine{00136\ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}curtidas"{}},\ p.\mbox{\hyperlink{class_post_aed65f2cf31d068813018dd48165acf4e}{curtidas}}\},}
+\DoxyCodeLine{00137\ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}comentarios"{}},\ p.\mbox{\hyperlink{class_post_a51233702ae2275ef17a6f39642b9aed2}{comentarios}}\}\ }
+\DoxyCodeLine{00138\ \ \ \ \ \};}
+\DoxyCodeLine{00139\ \}}
+
+\end{DoxyCode}
+
+
+\label{doc-var-members}
+\Hypertarget{post_8cpp_doc-var-members}
+\doxysubsection{Documentação das variáveis}
+\Hypertarget{post_8cpp_aed15e3634281cc126ad9123d82ba3f0c}\index{post.cpp@{post.cpp}!MAX\_CHAR\_POST@{MAX\_CHAR\_POST}}
+\index{MAX\_CHAR\_POST@{MAX\_CHAR\_POST}!post.cpp@{post.cpp}}
+\doxysubsubsection{\texorpdfstring{MAX\_CHAR\_POST}{MAX\_CHAR\_POST}}
+{\footnotesize\ttfamily \label{post_8cpp_aed15e3634281cc126ad9123d82ba3f0c} 
+const int MAX\+\_\+\+CHAR\+\_\+\+POST = 280\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{post_8cpp_a2e8d4eb812a24d41ad27455a8dcf97cc}\index{post.cpp@{post.cpp}!MIN\_CHAR\_POST@{MIN\_CHAR\_POST}}
+\index{MIN\_CHAR\_POST@{MIN\_CHAR\_POST}!post.cpp@{post.cpp}}
+\doxysubsubsection{\texorpdfstring{MIN\_CHAR\_POST}{MIN\_CHAR\_POST}}
+{\footnotesize\ttfamily \label{post_8cpp_a2e8d4eb812a24d41ad27455a8dcf97cc} 
+const int MIN\+\_\+\+CHAR\+\_\+\+POST = 1\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{post_8cpp_a17de94fde07e16da4a34244845d02617}\index{post.cpp@{post.cpp}!palavroes@{palavroes}}
+\index{palavroes@{palavroes}!post.cpp@{post.cpp}}
+\doxysubsubsection{\texorpdfstring{palavroes}{palavroes}}
+{\footnotesize\ttfamily \label{post_8cpp_a17de94fde07e16da4a34244845d02617} 
+const std\+::string palavroes\mbox{[}$\,$\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
+
+{\bfseries Valor inicial\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=\ \{}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}caralho"{}},\ \textcolor{stringliteral}{"{}porra"{}},\ \textcolor{stringliteral}{"{}pika"{}},\ \textcolor{stringliteral}{"{}pica"{}},\ \textcolor{stringliteral}{"{}merda"{}},\ \textcolor{stringliteral}{"{}bosta"{}},\ \textcolor{stringliteral}{"{}desgraça"{}},\ \textcolor{stringliteral}{"{}desgraca"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}inferno"{}},\ \textcolor{stringliteral}{"{}buceta"{}},\ \textcolor{stringliteral}{"{}boceta"{}},\ \textcolor{stringliteral}{"{}puta"{}},\ \textcolor{stringliteral}{"{}puto"{}},\ \textcolor{stringliteral}{"{}arrombado"{}},\ \textcolor{stringliteral}{"{}arrombada"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}foda"{}},\ \textcolor{stringliteral}{"{}fodase"{}},\ \textcolor{stringliteral}{"{}foda-\/se"{}},\ \textcolor{stringliteral}{"{}cu"{}},\ \textcolor{stringliteral}{"{}cusao"{}},\ \textcolor{stringliteral}{"{}cuzao"{}},\ \textcolor{stringliteral}{"{}cuzão"{}},\ }
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}pau"{}},\ \textcolor{stringliteral}{"{}piroca"{}},\ \textcolor{stringliteral}{"{}cacete"{}},\ \textcolor{stringliteral}{"{}krl"{}},\ \textcolor{stringliteral}{"{}fdp"{}},\ \textcolor{stringliteral}{"{}viado"{}},\ \textcolor{stringliteral}{"{}viada"{}},\ \textcolor{stringliteral}{"{}bicha"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}corno"{}},\ \textcolor{stringliteral}{"{}corna"{}},\ \textcolor{stringliteral}{"{}vadia"{}},\ \textcolor{stringliteral}{"{}vagabundo"{}},\ \textcolor{stringliteral}{"{}vagabunda"{}},\ \textcolor{stringliteral}{"{}imbecil"{}},\ \textcolor{stringliteral}{"{}idiota"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}retardado"{}},\ \textcolor{stringliteral}{"{}retardada"{}},\ \textcolor{stringliteral}{"{}babaca"{}},\ \textcolor{stringliteral}{"{}otario"{}},\ \textcolor{stringliteral}{"{}otaria"{}},\ \textcolor{stringliteral}{"{}mongol"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}xoxota"{}},\ \textcolor{stringliteral}{"{}grelo"{}},\ \textcolor{stringliteral}{"{}pentelho"{}},\ \textcolor{stringliteral}{"{}siririca"{}},\ \textcolor{stringliteral}{"{}punheta"{}},\ \textcolor{stringliteral}{"{}boquete"{}},}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}Caralho"{}},\ \textcolor{stringliteral}{"{}Porra"{}},\ \textcolor{stringliteral}{"{}Pika"{}},\ \textcolor{stringliteral}{"{}Pica"{}},\ \textcolor{stringliteral}{"{}Merda"{}},\ \textcolor{stringliteral}{"{}Bosta"{}},\ \textcolor{stringliteral}{"{}Desgraça"{}},\ \textcolor{stringliteral}{"{}Desgraca"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}Inferno"{}},\ \textcolor{stringliteral}{"{}Buceta"{}},\ \textcolor{stringliteral}{"{}Boceta"{}},\ \textcolor{stringliteral}{"{}Puta"{}},\ \textcolor{stringliteral}{"{}Puto"{}},\ \textcolor{stringliteral}{"{}Arrombado"{}},\ \textcolor{stringliteral}{"{}Arrombada"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}Foda"{}},\ \textcolor{stringliteral}{"{}Fodase"{}},\ \textcolor{stringliteral}{"{}Foda-\/se"{}},\ \textcolor{stringliteral}{"{}Cu"{}},\ \textcolor{stringliteral}{"{}Cusao"{}},\ \textcolor{stringliteral}{"{}Cuzao"{}},\ \textcolor{stringliteral}{"{}Cuzão"{}},\ }
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}Pau"{}},\ \textcolor{stringliteral}{"{}Piroca"{}},\ \textcolor{stringliteral}{"{}Cacete"{}},\ \textcolor{stringliteral}{"{}Krl"{}},\ \textcolor{stringliteral}{"{}Fdp"{}},\ \textcolor{stringliteral}{"{}Viado"{}},\ \textcolor{stringliteral}{"{}Viada"{}},\ \textcolor{stringliteral}{"{}Bicha"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}Corno"{}},\ \textcolor{stringliteral}{"{}Corna"{}},\ \textcolor{stringliteral}{"{}Vadia"{}},\ \textcolor{stringliteral}{"{}Vagabundo"{}},\ \textcolor{stringliteral}{"{}Vagabunda"{}},\ \textcolor{stringliteral}{"{}Imbecil"{}},\ \textcolor{stringliteral}{"{}Idiota"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}Retardado"{}},\ \textcolor{stringliteral}{"{}Retardada"{}},\ \textcolor{stringliteral}{"{}Babaca"{}},\ \textcolor{stringliteral}{"{}Otario"{}},\ \textcolor{stringliteral}{"{}Otaria"{}},\ \textcolor{stringliteral}{"{}Mongol"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}Xoxota"{}},\ \textcolor{stringliteral}{"{}Grelo"{}},\ \textcolor{stringliteral}{"{}Pentelho"{}},\ \textcolor{stringliteral}{"{}Siririca"{}},\ \textcolor{stringliteral}{"{}Punheta"{}},\ \textcolor{stringliteral}{"{}Boquete"{}},}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}CARALHO"{}},\ \textcolor{stringliteral}{"{}PORRA"{}},\ \textcolor{stringliteral}{"{}PIKA"{}},\ \textcolor{stringliteral}{"{}PICA"{}},\ \textcolor{stringliteral}{"{}MERDA"{}},\ \textcolor{stringliteral}{"{}BOSTA"{}},\ \textcolor{stringliteral}{"{}DESGRAÇA"{}},\ \textcolor{stringliteral}{"{}DESGRACA"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}INFERNO"{}},\ \textcolor{stringliteral}{"{}BUCETA"{}},\ \textcolor{stringliteral}{"{}BOCETA"{}},\ \textcolor{stringliteral}{"{}PUTA"{}},\ \textcolor{stringliteral}{"{}PUTO"{}},\ \textcolor{stringliteral}{"{}ARROMBADO"{}},\ \textcolor{stringliteral}{"{}ARROMBADA"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}FODA"{}},\ \textcolor{stringliteral}{"{}FODASE"{}},\ \textcolor{stringliteral}{"{}FODA-\/SE"{}},\ \textcolor{stringliteral}{"{}CU"{}},\ \textcolor{stringliteral}{"{}CUSAO"{}},\ \textcolor{stringliteral}{"{}CUZAO"{}},\ \textcolor{stringliteral}{"{}CUZÃO"{}},\ }
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}PAU"{}},\ \textcolor{stringliteral}{"{}PIROCA"{}},\ \textcolor{stringliteral}{"{}CACETE"{}},\ \textcolor{stringliteral}{"{}KRL"{}},\ \textcolor{stringliteral}{"{}FDP"{}},\ \textcolor{stringliteral}{"{}VIADO"{}},\ \textcolor{stringliteral}{"{}VIADA"{}},\ \textcolor{stringliteral}{"{}BICHA"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}CORNO"{}},\ \textcolor{stringliteral}{"{}CORNA"{}},\ \textcolor{stringliteral}{"{}VADIA"{}},\ \textcolor{stringliteral}{"{}VAGABUNDO"{}},\ \textcolor{stringliteral}{"{}VAGABUNDA"{}},\ \textcolor{stringliteral}{"{}IMBECIL"{}},\ \textcolor{stringliteral}{"{}IDIOTA"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}RETARDADO"{}},\ \textcolor{stringliteral}{"{}RETARDADA"{}},\ \textcolor{stringliteral}{"{}BABACA"{}},\ \textcolor{stringliteral}{"{}OTARIO"{}},\ \textcolor{stringliteral}{"{}OTARIA"{}},\ \textcolor{stringliteral}{"{}MONGOL"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}XOXOTA"{}},\ \textcolor{stringliteral}{"{}GRELO"{}},\ \textcolor{stringliteral}{"{}PENTELHO"{}},\ \textcolor{stringliteral}{"{}SIRIRICA"{}},\ \textcolor{stringliteral}{"{}PUNHETA"{}},\ \textcolor{stringliteral}{"{}BOQUETE"{}}}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00007\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00008\ \ \ \ \ \textcolor{stringliteral}{"{}caralho"{}},\ \textcolor{stringliteral}{"{}porra"{}},\ \textcolor{stringliteral}{"{}pika"{}},\ \textcolor{stringliteral}{"{}pica"{}},\ \textcolor{stringliteral}{"{}merda"{}},\ \textcolor{stringliteral}{"{}bosta"{}},\ \textcolor{stringliteral}{"{}desgraça"{}},\ \textcolor{stringliteral}{"{}desgraca"{}},}
+\DoxyCodeLine{00009\ \ \ \ \ \textcolor{stringliteral}{"{}inferno"{}},\ \textcolor{stringliteral}{"{}buceta"{}},\ \textcolor{stringliteral}{"{}boceta"{}},\ \textcolor{stringliteral}{"{}puta"{}},\ \textcolor{stringliteral}{"{}puto"{}},\ \textcolor{stringliteral}{"{}arrombado"{}},\ \textcolor{stringliteral}{"{}arrombada"{}},}
+\DoxyCodeLine{00010\ \ \ \ \ \textcolor{stringliteral}{"{}foda"{}},\ \textcolor{stringliteral}{"{}fodase"{}},\ \textcolor{stringliteral}{"{}foda-\/se"{}},\ \textcolor{stringliteral}{"{}cu"{}},\ \textcolor{stringliteral}{"{}cusao"{}},\ \textcolor{stringliteral}{"{}cuzao"{}},\ \textcolor{stringliteral}{"{}cuzão"{}},\ }
+\DoxyCodeLine{00011\ \ \ \ \ \textcolor{stringliteral}{"{}pau"{}},\ \textcolor{stringliteral}{"{}piroca"{}},\ \textcolor{stringliteral}{"{}cacete"{}},\ \textcolor{stringliteral}{"{}krl"{}},\ \textcolor{stringliteral}{"{}fdp"{}},\ \textcolor{stringliteral}{"{}viado"{}},\ \textcolor{stringliteral}{"{}viada"{}},\ \textcolor{stringliteral}{"{}bicha"{}},}
+\DoxyCodeLine{00012\ \ \ \ \ \textcolor{stringliteral}{"{}corno"{}},\ \textcolor{stringliteral}{"{}corna"{}},\ \textcolor{stringliteral}{"{}vadia"{}},\ \textcolor{stringliteral}{"{}vagabundo"{}},\ \textcolor{stringliteral}{"{}vagabunda"{}},\ \textcolor{stringliteral}{"{}imbecil"{}},\ \textcolor{stringliteral}{"{}idiota"{}},}
+\DoxyCodeLine{00013\ \ \ \ \ \textcolor{stringliteral}{"{}retardado"{}},\ \textcolor{stringliteral}{"{}retardada"{}},\ \textcolor{stringliteral}{"{}babaca"{}},\ \textcolor{stringliteral}{"{}otario"{}},\ \textcolor{stringliteral}{"{}otaria"{}},\ \textcolor{stringliteral}{"{}mongol"{}},}
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{stringliteral}{"{}xoxota"{}},\ \textcolor{stringliteral}{"{}grelo"{}},\ \textcolor{stringliteral}{"{}pentelho"{}},\ \textcolor{stringliteral}{"{}siririca"{}},\ \textcolor{stringliteral}{"{}punheta"{}},\ \textcolor{stringliteral}{"{}boquete"{}},}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{stringliteral}{"{}Caralho"{}},\ \textcolor{stringliteral}{"{}Porra"{}},\ \textcolor{stringliteral}{"{}Pika"{}},\ \textcolor{stringliteral}{"{}Pica"{}},\ \textcolor{stringliteral}{"{}Merda"{}},\ \textcolor{stringliteral}{"{}Bosta"{}},\ \textcolor{stringliteral}{"{}Desgraça"{}},\ \textcolor{stringliteral}{"{}Desgraca"{}},}
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{stringliteral}{"{}Inferno"{}},\ \textcolor{stringliteral}{"{}Buceta"{}},\ \textcolor{stringliteral}{"{}Boceta"{}},\ \textcolor{stringliteral}{"{}Puta"{}},\ \textcolor{stringliteral}{"{}Puto"{}},\ \textcolor{stringliteral}{"{}Arrombado"{}},\ \textcolor{stringliteral}{"{}Arrombada"{}},}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{stringliteral}{"{}Foda"{}},\ \textcolor{stringliteral}{"{}Fodase"{}},\ \textcolor{stringliteral}{"{}Foda-\/se"{}},\ \textcolor{stringliteral}{"{}Cu"{}},\ \textcolor{stringliteral}{"{}Cusao"{}},\ \textcolor{stringliteral}{"{}Cuzao"{}},\ \textcolor{stringliteral}{"{}Cuzão"{}},\ }
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{stringliteral}{"{}Pau"{}},\ \textcolor{stringliteral}{"{}Piroca"{}},\ \textcolor{stringliteral}{"{}Cacete"{}},\ \textcolor{stringliteral}{"{}Krl"{}},\ \textcolor{stringliteral}{"{}Fdp"{}},\ \textcolor{stringliteral}{"{}Viado"{}},\ \textcolor{stringliteral}{"{}Viada"{}},\ \textcolor{stringliteral}{"{}Bicha"{}},}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{stringliteral}{"{}Corno"{}},\ \textcolor{stringliteral}{"{}Corna"{}},\ \textcolor{stringliteral}{"{}Vadia"{}},\ \textcolor{stringliteral}{"{}Vagabundo"{}},\ \textcolor{stringliteral}{"{}Vagabunda"{}},\ \textcolor{stringliteral}{"{}Imbecil"{}},\ \textcolor{stringliteral}{"{}Idiota"{}},}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{stringliteral}{"{}Retardado"{}},\ \textcolor{stringliteral}{"{}Retardada"{}},\ \textcolor{stringliteral}{"{}Babaca"{}},\ \textcolor{stringliteral}{"{}Otario"{}},\ \textcolor{stringliteral}{"{}Otaria"{}},\ \textcolor{stringliteral}{"{}Mongol"{}},}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{stringliteral}{"{}Xoxota"{}},\ \textcolor{stringliteral}{"{}Grelo"{}},\ \textcolor{stringliteral}{"{}Pentelho"{}},\ \textcolor{stringliteral}{"{}Siririca"{}},\ \textcolor{stringliteral}{"{}Punheta"{}},\ \textcolor{stringliteral}{"{}Boquete"{}},}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{stringliteral}{"{}CARALHO"{}},\ \textcolor{stringliteral}{"{}PORRA"{}},\ \textcolor{stringliteral}{"{}PIKA"{}},\ \textcolor{stringliteral}{"{}PICA"{}},\ \textcolor{stringliteral}{"{}MERDA"{}},\ \textcolor{stringliteral}{"{}BOSTA"{}},\ \textcolor{stringliteral}{"{}DESGRAÇA"{}},\ \textcolor{stringliteral}{"{}DESGRACA"{}},}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{stringliteral}{"{}INFERNO"{}},\ \textcolor{stringliteral}{"{}BUCETA"{}},\ \textcolor{stringliteral}{"{}BOCETA"{}},\ \textcolor{stringliteral}{"{}PUTA"{}},\ \textcolor{stringliteral}{"{}PUTO"{}},\ \textcolor{stringliteral}{"{}ARROMBADO"{}},\ \textcolor{stringliteral}{"{}ARROMBADA"{}},}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{stringliteral}{"{}FODA"{}},\ \textcolor{stringliteral}{"{}FODASE"{}},\ \textcolor{stringliteral}{"{}FODA-\/SE"{}},\ \textcolor{stringliteral}{"{}CU"{}},\ \textcolor{stringliteral}{"{}CUSAO"{}},\ \textcolor{stringliteral}{"{}CUZAO"{}},\ \textcolor{stringliteral}{"{}CUZÃO"{}},\ }
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{stringliteral}{"{}PAU"{}},\ \textcolor{stringliteral}{"{}PIROCA"{}},\ \textcolor{stringliteral}{"{}CACETE"{}},\ \textcolor{stringliteral}{"{}KRL"{}},\ \textcolor{stringliteral}{"{}FDP"{}},\ \textcolor{stringliteral}{"{}VIADO"{}},\ \textcolor{stringliteral}{"{}VIADA"{}},\ \textcolor{stringliteral}{"{}BICHA"{}},}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{stringliteral}{"{}CORNO"{}},\ \textcolor{stringliteral}{"{}CORNA"{}},\ \textcolor{stringliteral}{"{}VADIA"{}},\ \textcolor{stringliteral}{"{}VAGABUNDO"{}},\ \textcolor{stringliteral}{"{}VAGABUNDA"{}},\ \textcolor{stringliteral}{"{}IMBECIL"{}},\ \textcolor{stringliteral}{"{}IDIOTA"{}},}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{stringliteral}{"{}RETARDADO"{}},\ \textcolor{stringliteral}{"{}RETARDADA"{}},\ \textcolor{stringliteral}{"{}BABACA"{}},\ \textcolor{stringliteral}{"{}OTARIO"{}},\ \textcolor{stringliteral}{"{}OTARIA"{}},\ \textcolor{stringliteral}{"{}MONGOL"{}},}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{stringliteral}{"{}XOXOTA"{}},\ \textcolor{stringliteral}{"{}GRELO"{}},\ \textcolor{stringliteral}{"{}PENTELHO"{}},\ \textcolor{stringliteral}{"{}SIRIRICA"{}},\ \textcolor{stringliteral}{"{}PUNHETA"{}},\ \textcolor{stringliteral}{"{}BOQUETE"{}}}
+\DoxyCodeLine{00031\ \};}
+
+\end{DoxyCode}

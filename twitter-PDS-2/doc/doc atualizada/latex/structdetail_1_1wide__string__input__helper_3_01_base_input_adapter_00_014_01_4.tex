@@ -1,0 +1,80 @@
+\doxysection{Referência à estrutura Template detail\+::wide\+\_\+string\+\_\+input\+\_\+helper\texorpdfstring{$<$}{<} Base\+Input\+Adapter, 4 \texorpdfstring{$>$}{>}}
+\hypertarget{structdetail_1_1wide__string__input__helper_3_01_base_input_adapter_00_014_01_4}{}\label{structdetail_1_1wide__string__input__helper_3_01_base_input_adapter_00_014_01_4}\index{detail::wide\_string\_input\_helper$<$ BaseInputAdapter, 4 $>$@{detail::wide\_string\_input\_helper$<$ BaseInputAdapter, 4 $>$}}
+
+
+{\ttfamily \#include $<$input\+\_\+adapters.\+hpp$>$}
+
+\doxysubsubsection*{Membros públicos estáticos}
+\begin{DoxyCompactItemize}
+\item 
+static void \mbox{\hyperlink{structdetail_1_1wide__string__input__helper_3_01_base_input_adapter_00_014_01_4_a6a3c0ce0d623e105f012e98302bd2d8e}{fill\+\_\+buffer}} (Base\+Input\+Adapter \&input, std\+::array$<$ \mbox{\hyperlink{structstd_1_1char__traits}{std\+::char\+\_\+traits}}$<$ char $>$\+::int\+\_\+type, 4 $>$ \&utf8\+\_\+bytes, size\+\_\+t \&utf8\+\_\+bytes\+\_\+index, size\+\_\+t \&utf8\+\_\+bytes\+\_\+filled)
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{structdetail_1_1wide__string__input__helper_3_01_base_input_adapter_00_014_01_4_doc-func-members}
+\doxysubsection{Documentação das funções}
+\Hypertarget{structdetail_1_1wide__string__input__helper_3_01_base_input_adapter_00_014_01_4_a6a3c0ce0d623e105f012e98302bd2d8e}\index{detail::wide\_string\_input\_helper$<$ BaseInputAdapter, 4 $>$@{detail::wide\_string\_input\_helper$<$ BaseInputAdapter, 4 $>$}!fill\_buffer@{fill\_buffer}}
+\index{fill\_buffer@{fill\_buffer}!detail::wide\_string\_input\_helper$<$ BaseInputAdapter, 4 $>$@{detail::wide\_string\_input\_helper$<$ BaseInputAdapter, 4 $>$}}
+\doxysubsubsection{\texorpdfstring{fill\_buffer()}{fill\_buffer()}}
+{\footnotesize\ttfamily \label{structdetail_1_1wide__string__input__helper_3_01_base_input_adapter_00_014_01_4_a6a3c0ce0d623e105f012e98302bd2d8e} 
+template$<$typename Base\+Input\+Adapter$>$ \\
+void \mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{detail\+::wide\+\_\+string\+\_\+input\+\_\+helper}}$<$ Base\+Input\+Adapter, 4 $>$\+::fill\+\_\+buffer (\begin{DoxyParamCaption}\item[{Base\+Input\+Adapter \&}]{input}{, }\item[{std\+::array$<$ \mbox{\hyperlink{structstd_1_1char__traits}{std\+::char\+\_\+traits}}$<$ char $>$\+::int\+\_\+type, 4 $>$ \&}]{utf8\+\_\+bytes}{, }\item[{size\+\_\+t \&}]{utf8\+\_\+bytes\+\_\+index}{, }\item[{size\+\_\+t \&}]{utf8\+\_\+bytes\+\_\+filled}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00224\ \ \ \ \ \{}
+\DoxyCodeLine{00225\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{utf8\_bytes\_index}}\ =\ 0;}
+\DoxyCodeLine{00226\ }
+\DoxyCodeLine{00227\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hedley_8hpp_a8df7de76ab3c9445f46f6994ec205bcd}{JSON\_HEDLEY\_UNLIKELY}}(\mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{input}}.empty()))}
+\DoxyCodeLine{00228\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00229\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{utf8\_bytes}}[0]\ =\ \mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{std::char\_traits<char>::eof}}();}
+\DoxyCodeLine{00230\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{utf8\_bytes\_filled}}\ =\ 1;}
+\DoxyCodeLine{00231\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00232\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00233\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00234\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ get\ the\ current\ character}}
+\DoxyCodeLine{00235\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{auto}\ \mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{wc}}\ =\ \mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{input}}.get\_character();}
+\DoxyCodeLine{00236\ }
+\DoxyCodeLine{00237\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ UTF-\/32\ to\ UTF-\/8\ encoding}}
+\DoxyCodeLine{00238\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{wc}}\ <\ 0x80)}
+\DoxyCodeLine{00239\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00240\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{utf8\_bytes}}[0]\ =\ \textcolor{keyword}{static\_cast<}\mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{std::char\_traits<char>::int\_type}}\textcolor{keyword}{>}(\mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{wc}});}
+\DoxyCodeLine{00241\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{utf8\_bytes\_filled}}\ =\ 1;}
+\DoxyCodeLine{00242\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00243\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{wc}}\ <=\ 0x7FF)}
+\DoxyCodeLine{00244\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00245\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{utf8\_bytes}}[0]\ =\ \textcolor{keyword}{static\_cast<}\mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{std::char\_traits<char>::int\_type}}\textcolor{keyword}{>}(0xC0u\ |\ ((\textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\textcolor{keyword}{>}(\mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{wc}})\ >>\ 6u)\ \&\ 0x1Fu));}
+\DoxyCodeLine{00246\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{utf8\_bytes}}[1]\ =\ \textcolor{keyword}{static\_cast<}\mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{std::char\_traits<char>::int\_type}}\textcolor{keyword}{>}(0x80u\ |\ (\textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\textcolor{keyword}{>}(\mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{wc}})\ \&\ 0x3Fu));}
+\DoxyCodeLine{00247\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{utf8\_bytes\_filled}}\ =\ 2;}
+\DoxyCodeLine{00248\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00249\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{wc}}\ <=\ 0xFFFF)}
+\DoxyCodeLine{00250\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00251\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{utf8\_bytes}}[0]\ =\ \textcolor{keyword}{static\_cast<}\mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{std::char\_traits<char>::int\_type}}\textcolor{keyword}{>}(0xE0u\ |\ ((\textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\textcolor{keyword}{>}(\mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{wc}})\ >>\ 12u)\ \&\ 0x0Fu));}
+\DoxyCodeLine{00252\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{utf8\_bytes}}[1]\ =\ \textcolor{keyword}{static\_cast<}\mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{std::char\_traits<char>::int\_type}}\textcolor{keyword}{>}(0x80u\ |\ ((\textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\textcolor{keyword}{>}(\mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{wc}})\ >>\ 6u)\ \&\ 0x3Fu));}
+\DoxyCodeLine{00253\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{utf8\_bytes}}[2]\ =\ \textcolor{keyword}{static\_cast<}\mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{std::char\_traits<char>::int\_type}}\textcolor{keyword}{>}(0x80u\ |\ (\textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\textcolor{keyword}{>}(\mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{wc}})\ \&\ 0x3Fu));}
+\DoxyCodeLine{00254\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{utf8\_bytes\_filled}}\ =\ 3;}
+\DoxyCodeLine{00255\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00256\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{wc}}\ <=\ 0x10FFFF)}
+\DoxyCodeLine{00257\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00258\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{utf8\_bytes}}[0]\ =\ \textcolor{keyword}{static\_cast<}\mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{std::char\_traits<char>::int\_type}}\textcolor{keyword}{>}(0xF0u\ |\ ((\textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\textcolor{keyword}{>}(\mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{wc}})\ >>\ 18u)\ \&\ 0x07u));}
+\DoxyCodeLine{00259\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{utf8\_bytes}}[1]\ =\ \textcolor{keyword}{static\_cast<}\mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{std::char\_traits<char>::int\_type}}\textcolor{keyword}{>}(0x80u\ |\ ((\textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\textcolor{keyword}{>}(\mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{wc}})\ >>\ 12u)\ \&\ 0x3Fu));}
+\DoxyCodeLine{00260\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{utf8\_bytes}}[2]\ =\ \textcolor{keyword}{static\_cast<}\mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{std::char\_traits<char>::int\_type}}\textcolor{keyword}{>}(0x80u\ |\ ((\textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\textcolor{keyword}{>}(\mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{wc}})\ >>\ 6u)\ \&\ 0x3Fu));}
+\DoxyCodeLine{00261\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{utf8\_bytes}}[3]\ =\ \textcolor{keyword}{static\_cast<}\mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{std::char\_traits<char>::int\_type}}\textcolor{keyword}{>}(0x80u\ |\ (\textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\textcolor{keyword}{>}(\mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{wc}})\ \&\ 0x3Fu));}
+\DoxyCodeLine{00262\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{utf8\_bytes\_filled}}\ =\ 4;}
+\DoxyCodeLine{00263\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00264\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00265\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00266\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ unknown\ character}}
+\DoxyCodeLine{00267\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{utf8\_bytes}}[0]\ =\ \textcolor{keyword}{static\_cast<}\mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{std::char\_traits<char>::int\_type}}\textcolor{keyword}{>}(\mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{wc}});}
+\DoxyCodeLine{00268\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{utf8\_bytes\_filled}}\ =\ 1;}
+\DoxyCodeLine{00269\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00270\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00271\ \ \ \ \ \}}
+
+\end{DoxyCode}
+
+
+A documentação para esta estrutura foi gerada a partir do seguinte ficheiro\+:\begin{DoxyCompactItemize}
+\item 
+include/nlohmann/detail/input/\mbox{\hyperlink{input__adapters_8hpp}{input\+\_\+adapters.\+hpp}}\end{DoxyCompactItemize}

@@ -1,0 +1,172 @@
+\doxysection{Referência à classe Template detail\+::iterator\+\_\+input\+\_\+adapter\texorpdfstring{$<$}{<} Iterator\+Type \texorpdfstring{$>$}{>}}
+\hypertarget{classdetail_1_1iterator__input__adapter}{}\label{classdetail_1_1iterator__input__adapter}\index{detail::iterator\_input\_adapter$<$ IteratorType $>$@{detail::iterator\_input\_adapter$<$ IteratorType $>$}}
+
+
+{\ttfamily \#include $<$input\+\_\+adapters.\+hpp$>$}
+
+\doxysubsubsection*{Tipos Públicos}
+\begin{DoxyCompactItemize}
+\item 
+using \mbox{\hyperlink{classdetail_1_1iterator__input__adapter_a6c852966a1cd5719ae32e8e486691fbe}{char\+\_\+type}} = typename std\+::iterator\+\_\+traits$<$Iterator\+Type$>$\+::value\+\_\+type
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Membros públicos}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classdetail_1_1iterator__input__adapter_a6bbdb33434a11f90d6bfe2a9a71ee356}{iterator\+\_\+input\+\_\+adapter}} (Iterator\+Type first, Iterator\+Type last)
+\item 
+\mbox{\hyperlink{structdetail_1_1char__traits}{char\+\_\+traits}}$<$ \mbox{\hyperlink{classdetail_1_1iterator__input__adapter_a6c852966a1cd5719ae32e8e486691fbe}{char\+\_\+type}} $>$\+::int\+\_\+type \mbox{\hyperlink{classdetail_1_1iterator__input__adapter_a3c71e463d5ad1e7e60f83be0c0a2f3ca}{get\+\_\+character}} ()
+\item 
+{\footnotesize template$<$class T$>$ }\\\mbox{\hyperlink{namespacestd_a2a88bc267d8fe2228f9ef18e79d79268}{std\+::size\+\_\+t}} \mbox{\hyperlink{classdetail_1_1iterator__input__adapter_a8098cf8a19a71db5ba795f433d0a40a2}{get\+\_\+elements}} (T \texorpdfstring{$\ast$}{*}dest, \mbox{\hyperlink{namespacestd_a2a88bc267d8fe2228f9ef18e79d79268}{std\+::size\+\_\+t}} count=1)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Membros privados}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{classdetail_1_1iterator__input__adapter_a2d318655648b8a1afcd902fdab0b0c5c}{empty}} () const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Atributos Privados}
+\begin{DoxyCompactItemize}
+\item 
+Iterator\+Type \mbox{\hyperlink{classdetail_1_1iterator__input__adapter_aabbd29e91a451bd3e950d909590c1e27}{current}}
+\item 
+Iterator\+Type \mbox{\hyperlink{classdetail_1_1iterator__input__adapter_a06b072f92b4626d7e3774bb9dba39a2d}{end}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Amigos}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename Base\+Input\+Adapter, size\+\_\+t T$>$ }\\struct \mbox{\hyperlink{classdetail_1_1iterator__input__adapter_ab86106ba230f1542b94dcd96e6ab3221}{wide\+\_\+string\+\_\+input\+\_\+helper}}
+\end{DoxyCompactItemize}
+
+
+\label{doc-typedef-members}
+\Hypertarget{classdetail_1_1iterator__input__adapter_doc-typedef-members}
+\doxysubsection{Documentação das definições de tipo}
+\Hypertarget{classdetail_1_1iterator__input__adapter_a6c852966a1cd5719ae32e8e486691fbe}\index{detail::iterator\_input\_adapter$<$ IteratorType $>$@{detail::iterator\_input\_adapter$<$ IteratorType $>$}!char\_type@{char\_type}}
+\index{char\_type@{char\_type}!detail::iterator\_input\_adapter$<$ IteratorType $>$@{detail::iterator\_input\_adapter$<$ IteratorType $>$}}
+\doxysubsubsection{\texorpdfstring{char\_type}{char\_type}}
+{\footnotesize\ttfamily \label{classdetail_1_1iterator__input__adapter_a6c852966a1cd5719ae32e8e486691fbe} 
+template$<$typename Iterator\+Type$>$ \\
+using \mbox{\hyperlink{classdetail_1_1iterator__input__adapter}{detail\+::iterator\+\_\+input\+\_\+adapter}}$<$ Iterator\+Type $>$\+::char\+\_\+type = typename std\+::iterator\+\_\+traits$<$Iterator\+Type$>$\+::value\+\_\+type}
+
+
+
+\label{doc-constructors}
+\Hypertarget{classdetail_1_1iterator__input__adapter_doc-constructors}
+\doxysubsection{Documentação dos Construtores \& Destrutor}
+\Hypertarget{classdetail_1_1iterator__input__adapter_a6bbdb33434a11f90d6bfe2a9a71ee356}\index{detail::iterator\_input\_adapter$<$ IteratorType $>$@{detail::iterator\_input\_adapter$<$ IteratorType $>$}!iterator\_input\_adapter@{iterator\_input\_adapter}}
+\index{iterator\_input\_adapter@{iterator\_input\_adapter}!detail::iterator\_input\_adapter$<$ IteratorType $>$@{detail::iterator\_input\_adapter$<$ IteratorType $>$}}
+\doxysubsubsection{\texorpdfstring{iterator\_input\_adapter()}{iterator\_input\_adapter()}}
+{\footnotesize\ttfamily \label{classdetail_1_1iterator__input__adapter_a6bbdb33434a11f90d6bfe2a9a71ee356} 
+template$<$typename Iterator\+Type$>$ \\
+\mbox{\hyperlink{classdetail_1_1iterator__input__adapter}{detail\+::iterator\+\_\+input\+\_\+adapter}}$<$ Iterator\+Type $>$\+::iterator\+\_\+input\+\_\+adapter (\begin{DoxyParamCaption}\item[{Iterator\+Type}]{first}{, }\item[{Iterator\+Type}]{last}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00165\ \ \ \ \ \ \ \ \ :\ \mbox{\hyperlink{classdetail_1_1iterator__input__adapter_aabbd29e91a451bd3e950d909590c1e27}{current}}(\mbox{\hyperlink{classdetail_1_1iterator__input__adapter}{std::move}}(\mbox{\hyperlink{classdetail_1_1iterator__input__adapter}{first}})),\ \mbox{\hyperlink{classdetail_1_1iterator__input__adapter_a06b072f92b4626d7e3774bb9dba39a2d}{end}}(\mbox{\hyperlink{classdetail_1_1iterator__input__adapter}{std::move}}(\mbox{\hyperlink{classdetail_1_1iterator__input__adapter}{last}}))}
+\DoxyCodeLine{00166\ \ \ \ \ \{\}}
+
+\end{DoxyCode}
+
+
+\label{doc-func-members}
+\Hypertarget{classdetail_1_1iterator__input__adapter_doc-func-members}
+\doxysubsection{Documentação das funções}
+\Hypertarget{classdetail_1_1iterator__input__adapter_a2d318655648b8a1afcd902fdab0b0c5c}\index{detail::iterator\_input\_adapter$<$ IteratorType $>$@{detail::iterator\_input\_adapter$<$ IteratorType $>$}!empty@{empty}}
+\index{empty@{empty}!detail::iterator\_input\_adapter$<$ IteratorType $>$@{detail::iterator\_input\_adapter$<$ IteratorType $>$}}
+\doxysubsubsection{\texorpdfstring{empty()}{empty()}}
+{\footnotesize\ttfamily \label{classdetail_1_1iterator__input__adapter_a2d318655648b8a1afcd902fdab0b0c5c} 
+template$<$typename Iterator\+Type$>$ \\
+bool \mbox{\hyperlink{classdetail_1_1iterator__input__adapter}{detail\+::iterator\+\_\+input\+\_\+adapter}}$<$ Iterator\+Type $>$\+::empty (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00208\ \ \ \ \ \{}
+\DoxyCodeLine{00209\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classdetail_1_1iterator__input__adapter_aabbd29e91a451bd3e950d909590c1e27}{current}}\ ==\ \mbox{\hyperlink{classdetail_1_1iterator__input__adapter_a06b072f92b4626d7e3774bb9dba39a2d}{end}};}
+\DoxyCodeLine{00210\ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{classdetail_1_1iterator__input__adapter_a3c71e463d5ad1e7e60f83be0c0a2f3ca}\index{detail::iterator\_input\_adapter$<$ IteratorType $>$@{detail::iterator\_input\_adapter$<$ IteratorType $>$}!get\_character@{get\_character}}
+\index{get\_character@{get\_character}!detail::iterator\_input\_adapter$<$ IteratorType $>$@{detail::iterator\_input\_adapter$<$ IteratorType $>$}}
+\doxysubsubsection{\texorpdfstring{get\_character()}{get\_character()}}
+{\footnotesize\ttfamily \label{classdetail_1_1iterator__input__adapter_a3c71e463d5ad1e7e60f83be0c0a2f3ca} 
+template$<$typename Iterator\+Type$>$ \\
+\mbox{\hyperlink{structdetail_1_1char__traits}{char\+\_\+traits}}$<$ \mbox{\hyperlink{classdetail_1_1iterator__input__adapter_a6c852966a1cd5719ae32e8e486691fbe}{char\+\_\+type}} $>$\+::int\+\_\+type \mbox{\hyperlink{classdetail_1_1iterator__input__adapter}{detail\+::iterator\+\_\+input\+\_\+adapter}}$<$ Iterator\+Type $>$\+::get\+\_\+character (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00169\ \ \ \ \ \{}
+\DoxyCodeLine{00170\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hedley_8hpp_a355f2770653ff7bdd5c74b204b5a3ad0}{JSON\_HEDLEY\_LIKELY}}(\mbox{\hyperlink{classdetail_1_1iterator__input__adapter_aabbd29e91a451bd3e950d909590c1e27}{current}}\ !=\ \mbox{\hyperlink{classdetail_1_1iterator__input__adapter_a06b072f92b4626d7e3774bb9dba39a2d}{end}}))}
+\DoxyCodeLine{00171\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00172\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ \mbox{\hyperlink{classdetail_1_1iterator__input__adapter}{result}}\ =\ \mbox{\hyperlink{classdetail_1_1iterator__input__adapter}{char\_traits<char\_type>::to\_int\_type}}(*\mbox{\hyperlink{classdetail_1_1iterator__input__adapter_aabbd29e91a451bd3e950d909590c1e27}{current}});}
+\DoxyCodeLine{00173\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1iterator__input__adapter}{std::advance}}(\mbox{\hyperlink{classdetail_1_1iterator__input__adapter_aabbd29e91a451bd3e950d909590c1e27}{current}},\ 1);}
+\DoxyCodeLine{00174\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classdetail_1_1iterator__input__adapter}{result}};}
+\DoxyCodeLine{00175\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00176\ }
+\DoxyCodeLine{00177\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classdetail_1_1iterator__input__adapter}{char\_traits<char\_type>::eof}}();}
+\DoxyCodeLine{00178\ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{classdetail_1_1iterator__input__adapter_a8098cf8a19a71db5ba795f433d0a40a2}\index{detail::iterator\_input\_adapter$<$ IteratorType $>$@{detail::iterator\_input\_adapter$<$ IteratorType $>$}!get\_elements@{get\_elements}}
+\index{get\_elements@{get\_elements}!detail::iterator\_input\_adapter$<$ IteratorType $>$@{detail::iterator\_input\_adapter$<$ IteratorType $>$}}
+\doxysubsubsection{\texorpdfstring{get\_elements()}{get\_elements()}}
+{\footnotesize\ttfamily \label{classdetail_1_1iterator__input__adapter_a8098cf8a19a71db5ba795f433d0a40a2} 
+template$<$typename Iterator\+Type$>$ \\
+template$<$class T$>$ \\
+\mbox{\hyperlink{namespacestd_a2a88bc267d8fe2228f9ef18e79d79268}{std\+::size\+\_\+t}} \mbox{\hyperlink{classdetail_1_1iterator__input__adapter}{detail\+::iterator\+\_\+input\+\_\+adapter}}$<$ Iterator\+Type $>$\+::get\+\_\+elements (\begin{DoxyParamCaption}\item[{T \texorpdfstring{$\ast$}{*}}]{dest}{, }\item[{\mbox{\hyperlink{namespacestd_a2a88bc267d8fe2228f9ef18e79d79268}{std\+::size\+\_\+t}}}]{count}{ = {\ttfamily 1}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00183\ \ \ \ \ \{}
+\DoxyCodeLine{00184\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}*\ \mbox{\hyperlink{classdetail_1_1iterator__input__adapter}{ptr}}\ =\ \textcolor{keyword}{reinterpret\_cast<}\textcolor{keywordtype}{char}*\textcolor{keyword}{>}(\mbox{\hyperlink{classdetail_1_1iterator__input__adapter}{dest}});}
+\DoxyCodeLine{00185\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\mbox{\hyperlink{classdetail_1_1iterator__input__adapter}{std::size\_t}}\ \mbox{\hyperlink{classdetail_1_1iterator__input__adapter}{read\_index}}\ =\ 0;\ \mbox{\hyperlink{classdetail_1_1iterator__input__adapter}{read\_index}}\ <\ \mbox{\hyperlink{classdetail_1_1iterator__input__adapter}{count}}\ *\ \textcolor{keyword}{sizeof}(\mbox{\hyperlink{classdetail_1_1iterator__input__adapter}{T}});\ ++\mbox{\hyperlink{classdetail_1_1iterator__input__adapter}{read\_index}})}
+\DoxyCodeLine{00186\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00187\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{hedley_8hpp_a355f2770653ff7bdd5c74b204b5a3ad0}{JSON\_HEDLEY\_LIKELY}}(\mbox{\hyperlink{classdetail_1_1iterator__input__adapter_aabbd29e91a451bd3e950d909590c1e27}{current}}\ !=\ \mbox{\hyperlink{classdetail_1_1iterator__input__adapter_a06b072f92b4626d7e3774bb9dba39a2d}{end}}))}
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00189\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1iterator__input__adapter}{ptr}}[\mbox{\hyperlink{classdetail_1_1iterator__input__adapter}{read\_index}}]\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{char}\textcolor{keyword}{>}(*current);}
+\DoxyCodeLine{00190\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classdetail_1_1iterator__input__adapter}{std::advance}}(\mbox{\hyperlink{classdetail_1_1iterator__input__adapter_aabbd29e91a451bd3e950d909590c1e27}{current}},\ 1);}
+\DoxyCodeLine{00191\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00192\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00193\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00194\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classdetail_1_1iterator__input__adapter}{read\_index}};}
+\DoxyCodeLine{00195\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00196\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00197\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classdetail_1_1iterator__input__adapter}{count}}\ *\ \textcolor{keyword}{sizeof}(\mbox{\hyperlink{classdetail_1_1iterator__input__adapter}{T}});}
+\DoxyCodeLine{00198\ \ \ \ \ \}}
+
+\end{DoxyCode}
+
+
+\label{doc-related-members}
+\Hypertarget{classdetail_1_1iterator__input__adapter_doc-related-members}
+\doxysubsection{Documentação dos símbolos amigos e relacionados}
+\Hypertarget{classdetail_1_1iterator__input__adapter_ab86106ba230f1542b94dcd96e6ab3221}\index{detail::iterator\_input\_adapter$<$ IteratorType $>$@{detail::iterator\_input\_adapter$<$ IteratorType $>$}!wide\_string\_input\_helper@{wide\_string\_input\_helper}}
+\index{wide\_string\_input\_helper@{wide\_string\_input\_helper}!detail::iterator\_input\_adapter$<$ IteratorType $>$@{detail::iterator\_input\_adapter$<$ IteratorType $>$}}
+\doxysubsubsection{\texorpdfstring{wide\_string\_input\_helper}{wide\_string\_input\_helper}}
+{\footnotesize\ttfamily \label{classdetail_1_1iterator__input__adapter_ab86106ba230f1542b94dcd96e6ab3221} 
+template$<$typename Iterator\+Type$>$ \\
+template$<$typename Base\+Input\+Adapter, size\+\_\+t T$>$ \\
+friend struct \mbox{\hyperlink{structdetail_1_1wide__string__input__helper}{wide\+\_\+string\+\_\+input\+\_\+helper}}\hspace{0.3cm}{\ttfamily [friend]}}
+
+
+
+\label{doc-variable-members}
+\Hypertarget{classdetail_1_1iterator__input__adapter_doc-variable-members}
+\doxysubsection{Documentação dos dados membro}
+\Hypertarget{classdetail_1_1iterator__input__adapter_aabbd29e91a451bd3e950d909590c1e27}\index{detail::iterator\_input\_adapter$<$ IteratorType $>$@{detail::iterator\_input\_adapter$<$ IteratorType $>$}!current@{current}}
+\index{current@{current}!detail::iterator\_input\_adapter$<$ IteratorType $>$@{detail::iterator\_input\_adapter$<$ IteratorType $>$}}
+\doxysubsubsection{\texorpdfstring{current}{current}}
+{\footnotesize\ttfamily \label{classdetail_1_1iterator__input__adapter_aabbd29e91a451bd3e950d909590c1e27} 
+template$<$typename Iterator\+Type$>$ \\
+Iterator\+Type \mbox{\hyperlink{classdetail_1_1iterator__input__adapter}{detail\+::iterator\+\_\+input\+\_\+adapter}}$<$ Iterator\+Type $>$\+::current\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classdetail_1_1iterator__input__adapter_a06b072f92b4626d7e3774bb9dba39a2d}\index{detail::iterator\_input\_adapter$<$ IteratorType $>$@{detail::iterator\_input\_adapter$<$ IteratorType $>$}!end@{end}}
+\index{end@{end}!detail::iterator\_input\_adapter$<$ IteratorType $>$@{detail::iterator\_input\_adapter$<$ IteratorType $>$}}
+\doxysubsubsection{\texorpdfstring{end}{end}}
+{\footnotesize\ttfamily \label{classdetail_1_1iterator__input__adapter_a06b072f92b4626d7e3774bb9dba39a2d} 
+template$<$typename Iterator\+Type$>$ \\
+Iterator\+Type \mbox{\hyperlink{classdetail_1_1iterator__input__adapter}{detail\+::iterator\+\_\+input\+\_\+adapter}}$<$ Iterator\+Type $>$\+::end\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+A documentação para esta classe foi gerada a partir do seguinte ficheiro\+:\begin{DoxyCompactItemize}
+\item 
+include/nlohmann/detail/input/\mbox{\hyperlink{input__adapters_8hpp}{input\+\_\+adapters.\+hpp}}\end{DoxyCompactItemize}

@@ -1,0 +1,62 @@
+\doxysection{Referência ao ficheiro src/gerenciador\+De\+Dados.cpp}
+\hypertarget{gerenciador_de_dados_8cpp}{}\label{gerenciador_de_dados_8cpp}\index{src/gerenciadorDeDados.cpp@{src/gerenciadorDeDados.cpp}}
+{\ttfamily \#include "{}gerenciador\+De\+Dados.\+hpp"{}}\newline
+{\ttfamily \#include "{}usuario\+Comum.\+hpp"{}}\newline
+{\ttfamily \#include "{}usuario\+Adm.\+hpp"{}}\newline
+{\ttfamily \#include "{}usuario\+Seguranca.\+hpp"{}}\newline
+{\ttfamily \#include "{}post.\+hpp"{}}\newline
+{\ttfamily \#include "{}comentario.\+hpp"{}}\newline
+{\ttfamily \#include $<$fstream$>$}\newline
+{\ttfamily \#include "{}nlohmann/json.\+hpp"{}}\newline
+\doxysubsubsection*{Definições de tipos}
+\begin{DoxyCompactItemize}
+\item 
+using \mbox{\hyperlink{gerenciador_de_dados_8cpp_ab701e3ac61a85b337ec5c1abaad6742d}{json}} = nlohmann\+::json
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Funções}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{gerenciador_de_dados_8cpp_a867edd634d99edfe0fa39e3a56971455}{from\+\_\+json}} (const \mbox{\hyperlink{json__fwd_8hpp_ae6eede511f01c9f33342044d36a388fa}{json}} \&j, std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{class_usuario}{Usuario}} $>$ \&u)
+\end{DoxyCompactItemize}
+
+
+\label{doc-typedef-members}
+\Hypertarget{gerenciador_de_dados_8cpp_doc-typedef-members}
+\doxysubsection{Documentação dos tipos}
+\Hypertarget{gerenciador_de_dados_8cpp_ab701e3ac61a85b337ec5c1abaad6742d}\index{gerenciadorDeDados.cpp@{gerenciadorDeDados.cpp}!json@{json}}
+\index{json@{json}!gerenciadorDeDados.cpp@{gerenciadorDeDados.cpp}}
+\doxysubsubsection{\texorpdfstring{json}{json}}
+{\footnotesize\ttfamily \label{gerenciador_de_dados_8cpp_ab701e3ac61a85b337ec5c1abaad6742d} 
+using \mbox{\hyperlink{json__fwd_8hpp_ae6eede511f01c9f33342044d36a388fa}{json}} = nlohmann\+::json}
+
+
+
+\label{doc-func-members}
+\Hypertarget{gerenciador_de_dados_8cpp_doc-func-members}
+\doxysubsection{Documentação das funções}
+\Hypertarget{gerenciador_de_dados_8cpp_a867edd634d99edfe0fa39e3a56971455}\index{gerenciadorDeDados.cpp@{gerenciadorDeDados.cpp}!from\_json@{from\_json}}
+\index{from\_json@{from\_json}!gerenciadorDeDados.cpp@{gerenciadorDeDados.cpp}}
+\doxysubsubsection{\texorpdfstring{from\_json()}{from\_json()}}
+{\footnotesize\ttfamily \label{gerenciador_de_dados_8cpp_a867edd634d99edfe0fa39e3a56971455} 
+void from\+\_\+json (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{json__fwd_8hpp_ae6eede511f01c9f33342044d36a388fa}{json}} \&}]{j}{, }\item[{std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{class_usuario}{Usuario}} $>$ \&}]{u}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00012\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00013\ \ \ \ \ std::string\ type\ =\ j.\mbox{\hyperlink{classbasic__json_a899e4623fe377af5c9ad14c40c64280c}{at}}(\textcolor{stringliteral}{"{}type"{}}).\mbox{\hyperlink{classbasic__json_a0ab31c7fdbab38898070bca01637f886}{get}}<std::string>();}
+\DoxyCodeLine{00014\ \ \ \ \ }
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{keywordflow}{if}\ (type\ ==\ \textcolor{stringliteral}{"{}Comum"{}})\ \{}
+\DoxyCodeLine{00016\ \ \ \ \ \ \ \ \ u\ =\ std::make\_shared<UsuarioComum>(\textcolor{stringliteral}{"{}"{}},\ \textcolor{stringliteral}{"{}"{}});\ }
+\DoxyCodeLine{00017\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (type\ ==\ \textcolor{stringliteral}{"{}Admin"{}})\ \{}
+\DoxyCodeLine{00018\ \ \ \ \ \ \ \ \ u\ =\ std::make\_shared<UsuarioAdm>(\textcolor{stringliteral}{"{}"{}},\ \textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{00019\ \ \ \ \ }
+\DoxyCodeLine{00020\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (type\ ==\ \textcolor{stringliteral}{"{}Seguranca"{}})\ \{}
+\DoxyCodeLine{00021\ \ \ \ \ \ \ \ \ u\ =\ std::make\_shared<UsuarioSeguranca>(\textcolor{stringliteral}{"{}"{}},\ \textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ std::runtime\_error(\textcolor{stringliteral}{"{}Tipo\ de\ usuario\ desconhecido\ no\ JSON:\ "{}}\ +\ type);}
+\DoxyCodeLine{00025\ \ \ \ \ \}}
+\DoxyCodeLine{00026\ \ \ \ \ u-\/>from\_json(j);}
+\DoxyCodeLine{00027\ \}}
+
+\end{DoxyCode}

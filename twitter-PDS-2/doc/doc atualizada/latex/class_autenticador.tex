@@ -1,0 +1,121 @@
+\doxysection{Referência à classe Autenticador}
+\hypertarget{class_autenticador}{}\label{class_autenticador}\index{Autenticador@{Autenticador}}
+
+
+{\ttfamily \#include $<$autenticacao.\+hpp$>$}
+
+\doxysubsubsection*{Membros públicos}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_autenticador_a3596badc05fd474dc357432162e9222e}{Autenticador}} ()
+\item 
+bool \mbox{\hyperlink{class_autenticador_a669ab3c2963d0b130d33661d3fb633cb}{verificar\+Login}} () const
+\item 
+bool \mbox{\hyperlink{class_autenticador_a6fba715699f44cbf037ec069c2fcad90}{realizar\+Login}} (const std\+::string \&email, std\+::vector$<$ \mbox{\hyperlink{class_usuario}{Usuario}} $>$ \&usuarios)
+\item 
+void \mbox{\hyperlink{class_autenticador_ac7b32bfb924380b80cd6e3fc4d258ba7}{logout}} ()
+\item 
+\mbox{\hyperlink{class_usuario}{Usuario}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_autenticador_aca3a469917e072ecdc9dea832c33b840}{get\+Usuario\+Logado}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Atributos Privados}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_usuario}{Usuario}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_autenticador_af734e005bf6615761fa83338a35fc90b}{usuario\+Logado}}
+\end{DoxyCompactItemize}
+
+
+\label{doc-constructors}
+\Hypertarget{class_autenticador_doc-constructors}
+\doxysubsection{Documentação dos Construtores \& Destrutor}
+\Hypertarget{class_autenticador_a3596badc05fd474dc357432162e9222e}\index{Autenticador@{Autenticador}!Autenticador@{Autenticador}}
+\index{Autenticador@{Autenticador}!Autenticador@{Autenticador}}
+\doxysubsubsection{\texorpdfstring{Autenticador()}{Autenticador()}}
+{\footnotesize\ttfamily \label{class_autenticador_a3596badc05fd474dc357432162e9222e} 
+Autenticador\+::\+Autenticador (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00003\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \}}
+
+\end{DoxyCode}
+
+
+\label{doc-func-members}
+\Hypertarget{class_autenticador_doc-func-members}
+\doxysubsection{Documentação das funções}
+\Hypertarget{class_autenticador_aca3a469917e072ecdc9dea832c33b840}\index{Autenticador@{Autenticador}!getUsuarioLogado@{getUsuarioLogado}}
+\index{getUsuarioLogado@{getUsuarioLogado}!Autenticador@{Autenticador}}
+\doxysubsubsection{\texorpdfstring{getUsuarioLogado()}{getUsuarioLogado()}}
+{\footnotesize\ttfamily \label{class_autenticador_aca3a469917e072ecdc9dea832c33b840} 
+\mbox{\hyperlink{class_usuario}{Usuario}} \texorpdfstring{$\ast$}{*} Autenticador\+::get\+Usuario\+Logado (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00019\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\ }
+\DoxyCodeLine{00020\ \ \ \ \ }
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{nullptr};\ }
+\DoxyCodeLine{00022\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_autenticador_ac7b32bfb924380b80cd6e3fc4d258ba7}\index{Autenticador@{Autenticador}!logout@{logout}}
+\index{logout@{logout}!Autenticador@{Autenticador}}
+\doxysubsubsection{\texorpdfstring{logout()}{logout()}}
+{\footnotesize\ttfamily \label{class_autenticador_ac7b32bfb924380b80cd6e3fc4d258ba7} 
+void Autenticador\+::logout (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00016\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_autenticador_a6fba715699f44cbf037ec069c2fcad90}\index{Autenticador@{Autenticador}!realizarLogin@{realizarLogin}}
+\index{realizarLogin@{realizarLogin}!Autenticador@{Autenticador}}
+\doxysubsubsection{\texorpdfstring{realizarLogin()}{realizarLogin()}}
+{\footnotesize\ttfamily \label{class_autenticador_a6fba715699f44cbf037ec069c2fcad90} 
+bool Autenticador\+::realizar\+Login (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{email}{, }\item[{std\+::vector$<$ \mbox{\hyperlink{class_usuario}{Usuario}} $>$ \&}]{usuarios}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00011\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\ }
+\DoxyCodeLine{00012\ \ \ \ \ }
+\DoxyCodeLine{00013\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};\ }
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_autenticador_a669ab3c2963d0b130d33661d3fb633cb}\index{Autenticador@{Autenticador}!verificarLogin@{verificarLogin}}
+\index{verificarLogin@{verificarLogin}!Autenticador@{Autenticador}}
+\doxysubsubsection{\texorpdfstring{verificarLogin()}{verificarLogin()}}
+{\footnotesize\ttfamily \label{class_autenticador_a669ab3c2963d0b130d33661d3fb633cb} 
+bool Autenticador\+::verificar\+Login (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00007\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\ }
+\DoxyCodeLine{00008\ \ \ \ \ }
+\DoxyCodeLine{00009\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00010\ \}}
+
+\end{DoxyCode}
+
+
+\label{doc-variable-members}
+\Hypertarget{class_autenticador_doc-variable-members}
+\doxysubsection{Documentação dos dados membro}
+\Hypertarget{class_autenticador_af734e005bf6615761fa83338a35fc90b}\index{Autenticador@{Autenticador}!usuarioLogado@{usuarioLogado}}
+\index{usuarioLogado@{usuarioLogado}!Autenticador@{Autenticador}}
+\doxysubsubsection{\texorpdfstring{usuarioLogado}{usuarioLogado}}
+{\footnotesize\ttfamily \label{class_autenticador_af734e005bf6615761fa83338a35fc90b} 
+\mbox{\hyperlink{class_usuario}{Usuario}}\texorpdfstring{$\ast$}{*} Autenticador\+::usuario\+Logado\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+A documentação para esta classe foi gerada a partir dos seguintes ficheiros\+:\begin{DoxyCompactItemize}
+\item 
+include/\mbox{\hyperlink{autenticacao_8hpp}{autenticacao.\+hpp}}\item 
+src/\mbox{\hyperlink{autenticacao_8cpp}{autenticacao.\+cpp}}\end{DoxyCompactItemize}

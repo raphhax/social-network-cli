@@ -1,0 +1,301 @@
+\doxysection{Referência à classe Sistema\+Testavel}
+\hypertarget{class_sistema_testavel}{}\label{class_sistema_testavel}\index{SistemaTestavel@{SistemaTestavel}}
+Diagrama de heranças da classe Sistema\+Testavel\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_sistema_testavel}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membros públicos}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_sistema_testavel_a8b4d577ef4c8b1e0fb4de95807a80070}{Sistema\+Testavel}} ()
+\item 
+std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{class_usuario}{Usuario}} $>$ \mbox{\hyperlink{class_sistema_testavel_a07871d1f81a3942c30a6310c4a48d8b2}{verificar}} (const std\+::string \&nome)
+\item 
+void \mbox{\hyperlink{class_sistema_testavel_a829f4b873a8132cc325198d00bcda17b}{set\+Usuario\+Ativo}} (int id)
+\item 
+void \mbox{\hyperlink{class_sistema_testavel_ab4d15d3415a53baa7524b0c542181288}{criar\+Post\+Publico}} ()
+\item 
+std\+::vector$<$ std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{class_post}{Post}} $>$ $>$ \mbox{\hyperlink{class_sistema_testavel_a3e7a8ef466210c2e0405ed2248880c50}{get\+Posts}} ()
+\item 
+void \mbox{\hyperlink{class_sistema_testavel_ac9f54bb694d7812d5e19f5c75c866d94}{adicionar\+Usuario}} (const std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{class_usuario}{Usuario}} $>$ \&u)
+\item 
+void \mbox{\hyperlink{class_sistema_testavel_ac3971aae279a5dddd0bbf4069c2525d3}{seguir\+Usuario\+Publico}} ()
+\item 
+void \mbox{\hyperlink{class_sistema_testavel_ae4deaeefb206b9412981acf27f9221cc}{add\+Curtida\+Publico}} ()
+\item 
+void \mbox{\hyperlink{class_sistema_testavel_ac7a36a548c97487ac09c5f6bd6270a8c}{add\+Comentario\+Publico}} ()
+\item 
+void \mbox{\hyperlink{class_sistema_testavel_abf76647b0eb463b87b8b332e88b3b798}{deletar\+Post\+Publico}} ()
+\item 
+void \mbox{\hyperlink{class_sistema_testavel_aed758d048e552725949f05cc97b00210}{alterar\+Perfil\+Publico}} ()
+\item 
+void \mbox{\hyperlink{class_sistema_testavel_a4fbf78d6596cd0cf48b8b9d320214d93}{carregar\+Dados}} () override
+\item 
+void \mbox{\hyperlink{class_sistema_testavel_a7012d3733779163cb1a7f1612db82ec4}{salvar\+Dados}} () override
+\end{DoxyCompactItemize}
+\doxysubsection*{Membros públicos herdados de \mbox{\hyperlink{class_sistema}{Sistema}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_sistema_ae418a10fc95e82522290e90122777e1a}{Sistema}} (\mbox{\hyperlink{class_gerenciador_dados}{Gerenciador\+Dados}} gd)
+\item 
+\mbox{\hyperlink{class_sistema_a815b07845ef6b03247b239333fe75e28}{Sistema}} ()
+\item 
+\mbox{\hyperlink{class_sistema_aafc86e0f2c3d734fb4c0985f70c27a1a}{\texorpdfstring{$\sim$}{\string~}\+Sistema}} ()
+\item 
+void \mbox{\hyperlink{class_sistema_afe1ca030dbf34509f01afbfb02b1749f}{executar}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Outros membros herdados}
+\doxysubsection*{Membros protegidos herdados de \mbox{\hyperlink{class_sistema}{Sistema}}}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{class_sistema_a8f761ee2c92f7f971af3fef9c9faed9e}{menu\+Inicial}} ()
+\item 
+std\+::string \mbox{\hyperlink{class_sistema_a47bc37a17c739a5a681526994b105634}{menu\+Comandos}} ()
+\item 
+void \mbox{\hyperlink{class_sistema_a413c22bb821b20d9257d0da31dc1fa90}{registrar\+Usuario}} (int tipo, const std\+::string \&nome, const std\+::string \&email)
+\item 
+void \mbox{\hyperlink{class_sistema_a68bb060c563905adbe7e150b95797e74}{criar\+Post}} ()
+\item 
+void \mbox{\hyperlink{class_sistema_aed1ce861b3999d40ba1efa0a225512b7}{visualizar\+Timeline}} ()
+\item 
+void \mbox{\hyperlink{class_sistema_af2c5a2e26e69cb3f3bfb1aa0b7ea04be}{alterar\+Perfil}} ()
+\item 
+void \mbox{\hyperlink{class_sistema_a7776b3871036b9af1aed50bf06b903a7}{add\+Curtida}} ()
+\item 
+void \mbox{\hyperlink{class_sistema_a04600cd550f31810ddcfe4b43a676891}{add\+Comentario}} ()
+\item 
+void \mbox{\hyperlink{class_sistema_a8b8a52c77726c7a6bc83c1458d8dd927}{visualizar\+Post}} ()
+\item 
+void \mbox{\hyperlink{class_sistema_ac8c022b9699268bc7a1f3dd5d5c2bfdc}{visualizar\+Usuarios}} ()
+\item 
+void \mbox{\hyperlink{class_sistema_a88b0fe770f7c45cf17aa2bb0d053701c}{diagnostico\+Seguranca}} ()
+\item 
+void \mbox{\hyperlink{class_sistema_a7bbda34926e7c60674124969d06946fd}{buscar\+Palavras\+Chave}} ()
+\item 
+void \mbox{\hyperlink{class_sistema_a09e9e75cdf6d913b5c614b4a9ed895b1}{estatisticas\+Sistema}} ()
+\item 
+int \mbox{\hyperlink{class_sistema_af7c044e80fa36ea42aac4e0a1e2889e5}{ler\+Inteiro\+Seguro}} (const std\+::string \&mensagem)
+\item 
+void \mbox{\hyperlink{class_sistema_a4d4d80eca3655b52343de0f7adbe32f9}{seguir\+Usuario}} ()
+\item 
+void \mbox{\hyperlink{class_sistema_a1f8673f221c57b2c1513967aae3c7de3}{deletar\+Post}} ()
+\item 
+void \mbox{\hyperlink{class_sistema_ae28cdf3dbf95b264ca79736e33ab1898}{ver\+Perfil}} ()
+\item 
+void \mbox{\hyperlink{class_sistema_a43e96d2296e1c8d8476bd02e133f779a}{esperar\+Enter}} ()
+\item 
+void \mbox{\hyperlink{class_sistema_a8a771934446ad4eb1e052ba540930163}{limpar\+Tela}} ()
+\item 
+std\+::string \mbox{\hyperlink{class_sistema_a465f6da8ea4d549e2ca708c4fb1162a8}{get\+Nome\+Pelo\+Id}} (int id\+Usuario)
+\item 
+void \mbox{\hyperlink{class_sistema_a41cbddae9b78f9c243f66ab228b4a2cd}{iniciar\+Sessao}} ()
+\item 
+std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{class_usuario}{Usuario}} $>$ \mbox{\hyperlink{class_sistema_a7ad9d999b096427ba1baca323202417f}{verificar\+Usuario}} (const std\+::string \&nome)
+\end{DoxyCompactItemize}
+\doxysubsection*{Atributos Protegidos herdados de \mbox{\hyperlink{class_sistema}{Sistema}}}
+\begin{DoxyCompactItemize}
+\item 
+std\+::vector$<$ std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{class_usuario}{Usuario}} $>$ $>$ \mbox{\hyperlink{class_sistema_ae56c10bca225602a6db6fd72740964fc}{usuarios}}
+\item 
+\mbox{\hyperlink{class_gerenciador_dados}{Gerenciador\+Dados}} \mbox{\hyperlink{class_sistema_ac2bf54566741fa76934a643502801e51}{gerenciador}}
+\item 
+\mbox{\hyperlink{class_timeline}{Timeline}} \mbox{\hyperlink{class_sistema_a69be93d4832e38587966fb475b72361a}{timeline}}
+\item 
+int \mbox{\hyperlink{class_sistema_a89244c90119f59260daae659ea27ff4a}{id\+Usuario\+Ativo}} = 0
+\item 
+int \mbox{\hyperlink{class_sistema_a0b39cff72244b8c86678476fb16c559e}{id\+Prox\+Post}} = 1
+\end{DoxyCompactItemize}
+
+
+\label{doc-constructors}
+\Hypertarget{class_sistema_testavel_doc-constructors}
+\doxysubsection{Documentação dos Construtores \& Destrutor}
+\Hypertarget{class_sistema_testavel_a8b4d577ef4c8b1e0fb4de95807a80070}\index{SistemaTestavel@{SistemaTestavel}!SistemaTestavel@{SistemaTestavel}}
+\index{SistemaTestavel@{SistemaTestavel}!SistemaTestavel@{SistemaTestavel}}
+\doxysubsubsection{\texorpdfstring{SistemaTestavel()}{SistemaTestavel()}}
+{\footnotesize\ttfamily \label{class_sistema_testavel_a8b4d577ef4c8b1e0fb4de95807a80070} 
+Sistema\+Testavel\+::\+Sistema\+Testavel (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00013\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ \mbox{\hyperlink{class_sistema_a815b07845ef6b03247b239333fe75e28}{Sistema}}()\ \{}
+\DoxyCodeLine{00014\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00015\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_sistema_ae56c10bca225602a6db6fd72740964fc}{usuarios}}.clear();}
+\DoxyCodeLine{00016\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_sistema_a69be93d4832e38587966fb475b72361a}{timeline}}\ =\ Timeline(0);}
+\DoxyCodeLine{00017\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_sistema_a0b39cff72244b8c86678476fb16c559e}{idProxPost}}\ =\ 1;}
+\DoxyCodeLine{00018\ \ \ \ \ \}}
+
+\end{DoxyCode}
+
+
+\label{doc-func-members}
+\Hypertarget{class_sistema_testavel_doc-func-members}
+\doxysubsection{Documentação das funções}
+\Hypertarget{class_sistema_testavel_ac7a36a548c97487ac09c5f6bd6270a8c}\index{SistemaTestavel@{SistemaTestavel}!addComentarioPublico@{addComentarioPublico}}
+\index{addComentarioPublico@{addComentarioPublico}!SistemaTestavel@{SistemaTestavel}}
+\doxysubsubsection{\texorpdfstring{addComentarioPublico()}{addComentarioPublico()}}
+{\footnotesize\ttfamily \label{class_sistema_testavel_ac7a36a548c97487ac09c5f6bd6270a8c} 
+void Sistema\+Testavel\+::add\+Comentario\+Publico (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_sistema_a04600cd550f31810ddcfe4b43a676891}{addComentario}}();}
+\DoxyCodeLine{00052\ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_sistema_testavel_ae4deaeefb206b9412981acf27f9221cc}\index{SistemaTestavel@{SistemaTestavel}!addCurtidaPublico@{addCurtidaPublico}}
+\index{addCurtidaPublico@{addCurtidaPublico}!SistemaTestavel@{SistemaTestavel}}
+\doxysubsubsection{\texorpdfstring{addCurtidaPublico()}{addCurtidaPublico()}}
+{\footnotesize\ttfamily \label{class_sistema_testavel_ae4deaeefb206b9412981acf27f9221cc} 
+void Sistema\+Testavel\+::add\+Curtida\+Publico (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_sistema_a7776b3871036b9af1aed50bf06b903a7}{addCurtida}}();}
+\DoxyCodeLine{00048\ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_sistema_testavel_ac9f54bb694d7812d5e19f5c75c866d94}\index{SistemaTestavel@{SistemaTestavel}!adicionarUsuario@{adicionarUsuario}}
+\index{adicionarUsuario@{adicionarUsuario}!SistemaTestavel@{SistemaTestavel}}
+\doxysubsubsection{\texorpdfstring{adicionarUsuario()}{adicionarUsuario()}}
+{\footnotesize\ttfamily \label{class_sistema_testavel_ac9f54bb694d7812d5e19f5c75c866d94} 
+void Sistema\+Testavel\+::adicionar\+Usuario (\begin{DoxyParamCaption}\item[{const std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{class_usuario}{Usuario}} $>$ \&}]{u}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_sistema_ae56c10bca225602a6db6fd72740964fc}{usuarios}}.push\_back(u);}
+\DoxyCodeLine{00040\ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_sistema_testavel_aed758d048e552725949f05cc97b00210}\index{SistemaTestavel@{SistemaTestavel}!alterarPerfilPublico@{alterarPerfilPublico}}
+\index{alterarPerfilPublico@{alterarPerfilPublico}!SistemaTestavel@{SistemaTestavel}}
+\doxysubsubsection{\texorpdfstring{alterarPerfilPublico()}{alterarPerfilPublico()}}
+{\footnotesize\ttfamily \label{class_sistema_testavel_aed758d048e552725949f05cc97b00210} 
+void Sistema\+Testavel\+::alterar\+Perfil\+Publico (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_sistema_af2c5a2e26e69cb3f3bfb1aa0b7ea04be}{alterarPerfil}}();}
+\DoxyCodeLine{00060\ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_sistema_testavel_a4fbf78d6596cd0cf48b8b9d320214d93}\index{SistemaTestavel@{SistemaTestavel}!carregarDados@{carregarDados}}
+\index{carregarDados@{carregarDados}!SistemaTestavel@{SistemaTestavel}}
+\doxysubsubsection{\texorpdfstring{carregarDados()}{carregarDados()}}
+{\footnotesize\ttfamily \label{class_sistema_testavel_a4fbf78d6596cd0cf48b8b9d320214d93} 
+void Sistema\+Testavel\+::carregar\+Dados (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Reimplementado de \mbox{\hyperlink{class_sistema_a515a83edd2e4316db384ffc5b1daff19}{Sistema}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00063\ \{\}}
+
+\end{DoxyCode}
+\Hypertarget{class_sistema_testavel_ab4d15d3415a53baa7524b0c542181288}\index{SistemaTestavel@{SistemaTestavel}!criarPostPublico@{criarPostPublico}}
+\index{criarPostPublico@{criarPostPublico}!SistemaTestavel@{SistemaTestavel}}
+\doxysubsubsection{\texorpdfstring{criarPostPublico()}{criarPostPublico()}}
+{\footnotesize\ttfamily \label{class_sistema_testavel_ab4d15d3415a53baa7524b0c542181288} 
+void Sistema\+Testavel\+::criar\+Post\+Publico (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_sistema_a68bb060c563905adbe7e150b95797e74}{criarPost}}();}
+\DoxyCodeLine{00032\ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_sistema_testavel_abf76647b0eb463b87b8b332e88b3b798}\index{SistemaTestavel@{SistemaTestavel}!deletarPostPublico@{deletarPostPublico}}
+\index{deletarPostPublico@{deletarPostPublico}!SistemaTestavel@{SistemaTestavel}}
+\doxysubsubsection{\texorpdfstring{deletarPostPublico()}{deletarPostPublico()}}
+{\footnotesize\ttfamily \label{class_sistema_testavel_abf76647b0eb463b87b8b332e88b3b798} 
+void Sistema\+Testavel\+::deletar\+Post\+Publico (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_sistema_a1f8673f221c57b2c1513967aae3c7de3}{deletarPost}}();}
+\DoxyCodeLine{00056\ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_sistema_testavel_a3e7a8ef466210c2e0405ed2248880c50}\index{SistemaTestavel@{SistemaTestavel}!getPosts@{getPosts}}
+\index{getPosts@{getPosts}!SistemaTestavel@{SistemaTestavel}}
+\doxysubsubsection{\texorpdfstring{getPosts()}{getPosts()}}
+{\footnotesize\ttfamily \label{class_sistema_testavel_a3e7a8ef466210c2e0405ed2248880c50} 
+std\+::vector$<$ std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{class_post}{Post}} $>$ $>$ Sistema\+Testavel\+::get\+Posts (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_sistema_a69be93d4832e38587966fb475b72361a}{timeline}}.getAllPosts();}
+\DoxyCodeLine{00036\ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_sistema_testavel_a7012d3733779163cb1a7f1612db82ec4}\index{SistemaTestavel@{SistemaTestavel}!salvarDados@{salvarDados}}
+\index{salvarDados@{salvarDados}!SistemaTestavel@{SistemaTestavel}}
+\doxysubsubsection{\texorpdfstring{salvarDados()}{salvarDados()}}
+{\footnotesize\ttfamily \label{class_sistema_testavel_a7012d3733779163cb1a7f1612db82ec4} 
+void Sistema\+Testavel\+::salvar\+Dados (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Reimplementado de \mbox{\hyperlink{class_sistema_a5339fcb70db0fed14a46e0eeee31618b}{Sistema}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00064\ \{\}}
+
+\end{DoxyCode}
+\Hypertarget{class_sistema_testavel_ac3971aae279a5dddd0bbf4069c2525d3}\index{SistemaTestavel@{SistemaTestavel}!seguirUsuarioPublico@{seguirUsuarioPublico}}
+\index{seguirUsuarioPublico@{seguirUsuarioPublico}!SistemaTestavel@{SistemaTestavel}}
+\doxysubsubsection{\texorpdfstring{seguirUsuarioPublico()}{seguirUsuarioPublico()}}
+{\footnotesize\ttfamily \label{class_sistema_testavel_ac3971aae279a5dddd0bbf4069c2525d3} 
+void Sistema\+Testavel\+::seguir\+Usuario\+Publico (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00043\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_sistema_a4d4d80eca3655b52343de0f7adbe32f9}{seguirUsuario}}();}
+\DoxyCodeLine{00044\ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_sistema_testavel_a829f4b873a8132cc325198d00bcda17b}\index{SistemaTestavel@{SistemaTestavel}!setUsuarioAtivo@{setUsuarioAtivo}}
+\index{setUsuarioAtivo@{setUsuarioAtivo}!SistemaTestavel@{SistemaTestavel}}
+\doxysubsubsection{\texorpdfstring{setUsuarioAtivo()}{setUsuarioAtivo()}}
+{\footnotesize\ttfamily \label{class_sistema_testavel_a829f4b873a8132cc325198d00bcda17b} 
+void Sistema\+Testavel\+::set\+Usuario\+Ativo (\begin{DoxyParamCaption}\item[{int}]{id}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00025\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_sistema_a89244c90119f59260daae659ea27ff4a}{idUsuarioAtivo}}\ =\ id;}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_sistema_a69be93d4832e38587966fb475b72361a}{timeline}}\ =\ Timeline(\textcolor{keywordtype}{id});}
+\DoxyCodeLine{00028\ \ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{class_sistema_testavel_a07871d1f81a3942c30a6310c4a48d8b2}\index{SistemaTestavel@{SistemaTestavel}!verificar@{verificar}}
+\index{verificar@{verificar}!SistemaTestavel@{SistemaTestavel}}
+\doxysubsubsection{\texorpdfstring{verificar()}{verificar()}}
+{\footnotesize\ttfamily \label{class_sistema_testavel_a07871d1f81a3942c30a6310c4a48d8b2} 
+std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{class_usuario}{Usuario}} $>$ Sistema\+Testavel\+::verificar (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{nome}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00021\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00022\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_sistema_a7ad9d999b096427ba1baca323202417f}{verificarUsuario}}(nome);}
+\DoxyCodeLine{00023\ \ \ \ \ \}}
+
+\end{DoxyCode}
+
+
+A documentação para esta classe foi gerada a partir do seguinte ficheiro\+:\begin{DoxyCompactItemize}
+\item 
+test/\mbox{\hyperlink{teste__sistema_8cpp}{teste\+\_\+sistema.\+cpp}}\end{DoxyCompactItemize}

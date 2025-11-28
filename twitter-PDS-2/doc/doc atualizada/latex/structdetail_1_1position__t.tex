@@ -1,0 +1,90 @@
+\doxysection{Referência à estrutura detail\+::position\+\_\+t}
+\hypertarget{structdetail_1_1position__t}{}\label{structdetail_1_1position__t}\index{detail::position\_t@{detail::position\_t}}
+
+
+struct to capture the start position of the current token  
+
+
+
+
+{\ttfamily \#include $<$position\+\_\+t.\+hpp$>$}
+
+\doxysubsubsection*{Membros públicos}
+\begin{DoxyCompactItemize}
+\item 
+constexpr \mbox{\hyperlink{structdetail_1_1position__t_a1299e15d15516235772d36e077ec9741}{operator size\+\_\+t}} () const
+\begin{DoxyCompactList}\small\item\em conversion to size\+\_\+t to preserve SAX interface \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Atributos Públicos}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacestd_a2a88bc267d8fe2228f9ef18e79d79268}{std\+::size\+\_\+t}} \mbox{\hyperlink{structdetail_1_1position__t_ac4d220d61ce61eeffbea40985727a3b0}{chars\+\_\+read\+\_\+total}} = 0
+\begin{DoxyCompactList}\small\item\em the total number of characters read \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespacestd_a2a88bc267d8fe2228f9ef18e79d79268}{std\+::size\+\_\+t}} \mbox{\hyperlink{structdetail_1_1position__t_a6548d584bd03d1d47bfcd7cf8b1fb0c6}{chars\+\_\+read\+\_\+current\+\_\+line}} = 0
+\begin{DoxyCompactList}\small\item\em the number of characters read in the current line \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespacestd_a2a88bc267d8fe2228f9ef18e79d79268}{std\+::size\+\_\+t}} \mbox{\hyperlink{structdetail_1_1position__t_a9ec1ac6600d1364f4d1c9f67de6a670b}{lines\+\_\+read}} = 0
+\begin{DoxyCompactList}\small\item\em the number of lines read \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrição detalhada}
+struct to capture the start position of the current token 
+
+\label{doc-func-members}
+\Hypertarget{structdetail_1_1position__t_doc-func-members}
+\doxysubsection{Documentação das funções}
+\Hypertarget{structdetail_1_1position__t_a1299e15d15516235772d36e077ec9741}\index{detail::position\_t@{detail::position\_t}!operator size\_t@{operator size\_t}}
+\index{operator size\_t@{operator size\_t}!detail::position\_t@{detail::position\_t}}
+\doxysubsubsection{\texorpdfstring{operator size\_t()}{operator size\_t()}}
+{\footnotesize\ttfamily \label{structdetail_1_1position__t_a1299e15d15516235772d36e077ec9741} 
+detail\+::position\+\_\+t\+::operator size\+\_\+t (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [constexpr]}}
+
+
+
+conversion to size\+\_\+t to preserve SAX interface 
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00031\ \ \ \ \ \{}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{structdetail_1_1position__t_ac4d220d61ce61eeffbea40985727a3b0}{chars\_read\_total}};}
+\DoxyCodeLine{00033\ \ \ \ \ \}}
+
+\end{DoxyCode}
+
+
+\label{doc-variable-members}
+\Hypertarget{structdetail_1_1position__t_doc-variable-members}
+\doxysubsection{Documentação dos dados membro}
+\Hypertarget{structdetail_1_1position__t_a6548d584bd03d1d47bfcd7cf8b1fb0c6}\index{detail::position\_t@{detail::position\_t}!chars\_read\_current\_line@{chars\_read\_current\_line}}
+\index{chars\_read\_current\_line@{chars\_read\_current\_line}!detail::position\_t@{detail::position\_t}}
+\doxysubsubsection{\texorpdfstring{chars\_read\_current\_line}{chars\_read\_current\_line}}
+{\footnotesize\ttfamily \label{structdetail_1_1position__t_a6548d584bd03d1d47bfcd7cf8b1fb0c6} 
+\mbox{\hyperlink{namespacestd_a2a88bc267d8fe2228f9ef18e79d79268}{std\+::size\+\_\+t}} detail\+::position\+\_\+t\+::chars\+\_\+read\+\_\+current\+\_\+line = 0}
+
+
+
+the number of characters read in the current line 
+
+\Hypertarget{structdetail_1_1position__t_ac4d220d61ce61eeffbea40985727a3b0}\index{detail::position\_t@{detail::position\_t}!chars\_read\_total@{chars\_read\_total}}
+\index{chars\_read\_total@{chars\_read\_total}!detail::position\_t@{detail::position\_t}}
+\doxysubsubsection{\texorpdfstring{chars\_read\_total}{chars\_read\_total}}
+{\footnotesize\ttfamily \label{structdetail_1_1position__t_ac4d220d61ce61eeffbea40985727a3b0} 
+\mbox{\hyperlink{namespacestd_a2a88bc267d8fe2228f9ef18e79d79268}{std\+::size\+\_\+t}} detail\+::position\+\_\+t\+::chars\+\_\+read\+\_\+total = 0}
+
+
+
+the total number of characters read 
+
+\Hypertarget{structdetail_1_1position__t_a9ec1ac6600d1364f4d1c9f67de6a670b}\index{detail::position\_t@{detail::position\_t}!lines\_read@{lines\_read}}
+\index{lines\_read@{lines\_read}!detail::position\_t@{detail::position\_t}}
+\doxysubsubsection{\texorpdfstring{lines\_read}{lines\_read}}
+{\footnotesize\ttfamily \label{structdetail_1_1position__t_a9ec1ac6600d1364f4d1c9f67de6a670b} 
+\mbox{\hyperlink{namespacestd_a2a88bc267d8fe2228f9ef18e79d79268}{std\+::size\+\_\+t}} detail\+::position\+\_\+t\+::lines\+\_\+read = 0}
+
+
+
+the number of lines read 
+
+
+
+A documentação para esta estrutura foi gerada a partir do seguinte ficheiro\+:\begin{DoxyCompactItemize}
+\item 
+include/nlohmann/detail/input/\mbox{\hyperlink{position__t_8hpp}{position\+\_\+t.\+hpp}}\end{DoxyCompactItemize}

@@ -1,0 +1,47 @@
+\doxysection{gerenciador\+De\+Dados.\+hpp}
+\hypertarget{gerenciador_de_dados_8hpp_source}{}\label{gerenciador_de_dados_8hpp_source}\index{include/gerenciadorDeDados.hpp@{include/gerenciadorDeDados.hpp}}
+\mbox{\hyperlink{gerenciador_de_dados_8hpp}{Ir para a documentação deste ficheiro.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ GERENCIADOR\_DADOS\_HPP}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ GERENCIADOR\_DADOS\_HPP}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <utility>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{usuario_8hpp}{usuario.hpp}}"{}}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{post_8hpp}{post.hpp}}"{}}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{comentario_8hpp}{comentario.hpp}}"{}}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{json_8hpp}{nlohmann/json.hpp}}"{}}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{keyword}{using\ namespace\ }\mbox{\hyperlink{namespacestd}{std}};}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{gerenciador_de_dados_8hpp_af300ef7451914b766f406e46967111ce}{from\_json}}(\textcolor{keyword}{const}\ nlohmann::json\&\ j,\ std::shared\_ptr<Usuario>\&\ u);}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_gerenciador_dados_a64c529b7bb51113dc9cf04140a3dfab9}{GerenciadorDados}}\ \{}
+\DoxyCodeLine{00018\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{class_gerenciador_dados_a102e4539ce282d1bf4979dd037b991ee}{caminhoUsuarios}};}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{class_gerenciador_dados_a61482a8771b4fb7690b2392153ba17bc}{caminhoPosts}};}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{class_gerenciador_dados_af3c1e2ba3aaa7d87e9b173d800ff80f1}{caminhoComentarios}};\ }
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00024\ \ \ \ \ }
+\DoxyCodeLine{00025\ \ \ \ \ \mbox{\hyperlink{class_gerenciador_dados_a64c529b7bb51113dc9cf04140a3dfab9}{GerenciadorDados}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ \mbox{\hyperlink{class_gerenciador_dados_a102e4539ce282d1bf4979dd037b991ee}{caminhoUsuarios}},\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ \mbox{\hyperlink{class_gerenciador_dados_a61482a8771b4fb7690b2392153ba17bc}{caminhoPosts}});}
+\DoxyCodeLine{00026\ \ \ \ \ \mbox{\hyperlink{class_gerenciador_dados_a716eadd8f4bd444e86d1c4664c83066a}{GerenciadorDados}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ \mbox{\hyperlink{class_gerenciador_dados_a102e4539ce282d1bf4979dd037b991ee}{caminhoUsuarios}},\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ \mbox{\hyperlink{class_gerenciador_dados_a61482a8771b4fb7690b2392153ba17bc}{caminhoPosts}},}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ \mbox{\hyperlink{class_gerenciador_dados_af3c1e2ba3aaa7d87e9b173d800ff80f1}{caminhoComentarios}});}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_gerenciador_dados_a207ad03ff0151cf4aca1f0e0e0f57beb}{salvarUsuarios}}(\textcolor{keyword}{const}\ std::vector<std::shared\_ptr<Usuario>>\&\ usuarios);}
+\DoxyCodeLine{00030\ \ \ \ \ std::vector<std::shared\_ptr<Usuario>>\ \mbox{\hyperlink{class_gerenciador_dados_a9b2501596d0de7a51de6890067739f6c}{carregarUsuarios}}();}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_gerenciador_dados_ade43ee08fcf31b02cda2eceb562fef76}{salvarPosts}}(\textcolor{keyword}{const}\ std::vector<std::shared\_ptr<Post>>\&\ posts);}
+\DoxyCodeLine{00033\ \ \ \ \ std::vector<std::shared\_ptr<Post>>\ \mbox{\hyperlink{class_gerenciador_dados_a18a478ebe9f7ca6a4383e60db9b6319b}{carregarPosts}}();}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_gerenciador_dados_a61ea5464fd59a7acbf4db8b2ec7527d5}{salvarComentarios}}(\textcolor{keyword}{const}\ std::vector<std::pair<int,\ Comentario>>\&\ lista);}
+\DoxyCodeLine{00036\ \ \ \ \ std::vector<std::pair<int,\ Comentario>>\ \mbox{\hyperlink{class_gerenciador_dados_a0e98c2bf689648ff7a2a9bd06eb9f40c}{carregarComentarios}}();}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \ \ \ \ std::vector<std::shared\_ptr<Post>>\ \mbox{\hyperlink{class_gerenciador_dados_ad060408dd5f37ab4ec13a3c99bc7f4cb}{buscarPostsPorPalavrasChave}}(\textcolor{keyword}{const}\ std::vector<std::string>\&\ palavrasChave);}
+\DoxyCodeLine{00039\ \};}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#endif\ }}
+
+\end{DoxyCode}
