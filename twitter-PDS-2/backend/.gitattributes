@@ -1,0 +1,4 @@
+doc/** linguist-vendored
+html/** linguist-vendored
+latex/** linguist-vendored
+*.json linguist-vendored
