@@ -10,6 +10,13 @@ std::string Usuario::getNome() const { return nome; }
 
 std::string Usuario::getEmail() const { return email; }
 
+void Usuario::setId(int novoId) {
+    this->id = novoId; 
+}
+
+void Usuario::setSenha(const std::string& novaSenha) {
+    this->senha = novaSenha;
+}
 
 const std::vector<int>& Usuario::getSeguidores() const {
     return seguidores;

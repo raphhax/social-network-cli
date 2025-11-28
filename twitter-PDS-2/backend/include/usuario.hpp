@@ -19,7 +19,9 @@ protected:
 private:
 
 public:
-
+    std::string senha;
+    void setId(int novoId);
+    void setSenha(const std::string& novaSenha);
     static void atualizarProximoId(int novoId) {
         if (novoId >= proximoId) {
             proximoId = novoId + 1;
