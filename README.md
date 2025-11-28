@@ -68,7 +68,7 @@ Utilizamos as seguintes linguagem e ferramentas no desenvolvimeto do projeto:
 * Interface: CLI com códigos ANSI para cores e formatação.
 
 ## Apresentação:
-Apresentação em slides do projeto(CANVA):
+Apresentação em slides do projeto:
 https://www.canva.com/design/DAG52yRGdwI/xiQECbzQ7frjzbTbTb-a5g/edit?utm_content=DAG52yRGdwI&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton
 
 
